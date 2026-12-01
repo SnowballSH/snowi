@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from snowi.meta import CONTENT, ROOT, TESTS, ContentError, all_sections, load_sections, test_paths  # noqa: E402
 
 CXX_FLAGS = [
-    "-std=gnu++20",
+    "-std=gnu++17",
     "-O1",
     "-g",
     "-Wall",

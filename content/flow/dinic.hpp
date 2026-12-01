@@ -7,7 +7,7 @@
  *   residual graph.
  * Precondition: Vertices 0-indexed, `s != t`, capacities `>= 0`.
  *   Each `cap + rev_cap` and the total capacity out of `s` stay
- *   below $2^63$.
+ *   below $2^63$. Parallel edges and self-loops are allowed.
  * Time: $O(n^2 m)$, far faster in practice. Unit capacities:
  *   $O(m sqrt(m))$, and $O(m sqrt(n))$ if every vertex but $s$,
  *   $t$ has a single edge in or a single edge out (matching,
@@ -61,7 +61,7 @@ struct Dinic {
   Dinic(int n) : g(n), lvl(n), it(n) {}
   int add_edge(int u, int v, ll cap, ll rev_cap = 0) {
     pos.push_back({u, sz(g[u])});
-    g[u].push_back({v, sz(g[v]), cap, cap});
+    g[u].push_back({v, sz(g[v]) + (u == v), cap, cap});
     g[v].push_back({u, sz(g[u]) - 1, rev_cap, rev_cap});
     return sz(pos) - 1;
   }

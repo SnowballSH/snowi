@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import tomllib
 from dataclasses import dataclass, field
+from doctest import DocTestParser
 from pathlib import Path
 from textwrap import dedent
 
@@ -136,6 +137,11 @@ def parse_snippet(path: Path, lang: str) -> Snippet:
     lines = path.read_text().split("\n")
     inner, start = _split_header(lines, lang, path)
     fields = parse_fields(inner, path)
+    if lang == "py" and "Example" in fields:
+        try:
+            fields["Example"] = printable_example(fields["Example"])
+        except ValueError as exc:
+            raise ContentError(f"{path}: invalid Python example: {exc}") from exc
     body = lines[start:]
     uses = [u.strip() for u in fields.get("Uses", "").split(",") if u.strip()]
     if lang == "cpp":
@@ -158,6 +164,18 @@ def printable(code: str) -> str:
     code = NOQA_RE.sub("", code)
     code = re.sub(r"\n\s*\n(\s*\n)+", "\n\n", code)
     return code.strip("\n")
+
+
+def printable_example(source: str) -> str:
+    """Show Python doctests as pasteable code with expected output in comments."""
+    parts = []
+    for part in DocTestParser().parse(source):
+        if isinstance(part, str):
+            parts.append(part)
+        else:
+            parts.append(part.source)
+            parts.extend(f"# {line}\n" for line in part.want.splitlines())
+    return "".join(parts).rstrip("\n")
 
 
 def _snippet_path(section: str, name: str, lang: str) -> Path | None:

@@ -12,8 +12,8 @@ using LazySegTree = Generic<long long>::LazySegTree;
 // P::composition on the matching part; the other part is ignored. Its
 // e = LLONG_MAX and id = 0 both become W(): P::e and P::id.
 template<class P> struct W {
-  P::S s = P::e;
-  P::F f = P::id;
+  typename P::S s = P::e;
+  typename P::F f = P::id;
   constexpr W(ll = 0) {}
   friend W min(W a, W b) {
     W w;
@@ -33,7 +33,7 @@ struct SeqAffine {
   struct S {
     ll code;
     int len;
-    bool operator==(const S&) const = default;
+    bool operator==(const S& b) const { return code == b.code && len == b.len; }
   };
   struct F {
     int b, c;
@@ -77,7 +77,7 @@ struct AssignMax {
   static bool pred(S s, int k) { return s < k; }
 };
 
-template<class P> using Tree = Generic<W<P>>::LazySegTree;
+template<class P> using Tree = typename Generic<W<P>>::LazySegTree;
 
 template<class P> W<P> node(typename P::S s) {
   W<P> w;
@@ -91,7 +91,7 @@ template<class P> W<P> tag(typename P::F f) {
   return w;
 }
 
-template<class P> P::S fold(const vector<W<P>>& a, int l, int r) {
+template<class P> typename P::S fold(const vector<W<P>>& a, int l, int r) {
   auto s = P::e;
   rep(i, l, r) s = P::op(s, a[i].s);
   return s;
@@ -145,14 +145,15 @@ ll brute_min(const vector<ll>& a, int l, int r) {
   return m;
 }
 
-int brute_max_right(const vector<ll>& a, int l, auto pred) {
+template<class Pred>
+int brute_max_right(const vector<ll>& a, int l, Pred pred) {
   ll acc = LLONG_MAX;
   int r = l;
   while (r < sz(a) && pred(min(acc, a[r]))) acc = min(acc, a[r++]);
   return r;
 }
 
-int brute_min_left(const vector<ll>& a, int r, auto pred) {
+template<class Pred> int brute_min_left(const vector<ll>& a, int r, Pred pred) {
   ll acc = LLONG_MAX;
   int l = r;
   while (l > 0 && pred(min(acc, a[l - 1]))) acc = min(acc, a[--l]);

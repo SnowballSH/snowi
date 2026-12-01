@@ -29,7 +29,7 @@ vl brute_transform(const vl& a, char op) {
     rep(T, 0, n) {
       if (op == '|' && (T & ~S)) continue;
       if (op == '&' && (S & ~T)) continue;
-      ll x = op == '^' && popcount(unsigned(S & T)) % 2 ? MOD - a[T] : a[T];
+      ll x = op == '^' && __builtin_parity(unsigned(S & T)) ? MOD - a[T] : a[T];
       r[S] = (r[S] + x) % MOD;
     }
   return r;
@@ -91,7 +91,8 @@ int main() {
         ll want = 0, best = LLONG_MIN;
         rep(T, 0, n) {
           bool in = op == '|' ? !(T & ~S) : !(S & ~T);
-          if (op == '^') want += popcount(unsigned(S & T)) % 2 ? -a[T] : a[T];
+          if (op == '^')
+            want += __builtin_parity(unsigned(S & T)) ? -a[T] : a[T];
           else if (in) want += a[T], best = max(best, a[T]);
         }
         CHECK_EQ(t[S], want);

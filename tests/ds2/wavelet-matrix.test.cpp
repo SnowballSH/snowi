@@ -21,7 +21,7 @@ struct SumSmallest {
   vector<vector<ll>> ps;
   SumSmallest(vector<ll> a) : wm(a), ps(wm.lg) {
     for (int h = wm.lg; h--;) {
-      stable_partition(all(a), [&](ll x) { return ~x >> h & 1; });
+      stable_partition(all(a), [&](ll x) { return (x >> h & 1) == 0; });
       ps[h].assign(sz(a) + 1, 0);
       rep(i, 0, sz(a)) ps[h][i + 1] = ps[h][i] + a[i];
     }

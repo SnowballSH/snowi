@@ -29,7 +29,7 @@ team = "Team SnowballSH"
 # README for CXX and CPP on your own machine.
 [commands]
 cxx = "g++"          # C++ compiler
-std = "gnu++20"      # C++ standard, as in -std=...
+std = "gnu++17"      # C++ standard, as in -std=...
 cpp = "cpp"          # GCC's preprocessor for hash.sh (-fpreprocessed is GCC-only)
 pypy = "pypy3"       # PyPy interpreter
 python = "python3"   # any Python 3, for hash.py

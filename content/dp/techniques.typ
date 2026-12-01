@@ -63,10 +63,12 @@ first.]
   set $lambda$ to the ratio of a set maximising
   $sum (a - lambda b)$ until it stops growing (a few rounds).]
 #fact[(min, +) power][Shortest walks with exactly $e$ edges:
-  matrix power with `min` for $+$ and $+$ for $times$, "zero"
-  $Z = $ #cpp[`LLONG_MAX / 4`]#py[`1 << 62`] and "one" 0. An entry
-  $>= Z\/2$ means no walk, as long as every walk weighs less than
-  $Z\/4$ in absolute value.]
+  use matrix power with `min` to choose a walk and `+` to join
+  two walks. Use $Z =$ #cpp[`LLONG_MAX / 4`]#py[`1 << 62`] for
+  missing walks and 0 on the identity matrix's diagonal. Skip
+  any sum with an operand equal to $Z$. All finite costs and
+  sums must fit and stay below $Z$.#full[ See `linalg/matrix` for a recipe
+  that uses a threshold with bounded weights.]]
 #fact[Block maximum][$"dp"[j] = min_(i < j) ("dp"[i] + max(a_i,
   dots, a_(j - 1)))$ in $O(n)$: a stack of groups of $i$ that share
   the current block maximum $M$, each with its least $"dp"[i]$ and

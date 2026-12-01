@@ -7,7 +7,9 @@ struct SM {
   constexpr SM(int = 0) {}
   constexpr SM(ll s_, ll m_) : s(s_), m(m_) {}
   friend SM operator+(SM a, SM b) { return {a.s + b.s, max(a.m, b.m)}; }
-  bool operator==(const SM&) const = default;
+  bool operator==(const SM& other) const {
+    return s == other.s && m == other.m;
+  }
 };
 // The header's Example: T = (weight, edge id), op = max of pairs,
 // identity {LLONG_MIN, -1}.

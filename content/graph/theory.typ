@@ -14,10 +14,11 @@ vertex cover, minimum edge cover.
 #fact[Trails][Connected, $k > 0$ odd vertices: the edges split into
   $k\/2$ trails and no fewer (`graph/euler-path` after pairing the
   odd vertices by dummy edges). A connected digraph needs
-  $max(1, sum_v max(0, "out"(v) - "in"(v)))$ trails. Chinese
-  postman (closed walk using every edge): add a minimum-weight
-  perfect matching of the odd vertices under shortest-path
-  distances (bitmask DP for up to about 20 of them).]
+  $max(1, sum_v max(0, "out"(v) - "in"(v)))$ trails. For the
+  undirected Chinese postman problem (a cheapest closed walk using
+  every edge), pair the odd vertices by minimum-weight perfect
+  matching under shortest-path distances. Bitmask DP works for up
+  to about 20 odd vertices.]
 #fact[Parity fixing][Connected graph, $T$ a vertex set of even
   size: in a spanning tree keep the edge above $v$ iff the subtree
   of $v$ holds an odd number of vertices of $T$. Exactly the
@@ -60,8 +61,8 @@ vertex cover, minimum edge cover.
 - A digraph in which every edge lies on a cycle, for example a
   balanced one ($"in" = "out"$ everywhere), has strongly connected
   weak components.
-- Period: in a strongly connected digraph take BFS depths $d$
-  from any vertex and $g = gcd_(u -> v) (d(u) + 1 - d(v))$. Every
+- Period: in a strongly connected digraph with a cycle, take BFS
+  depths $d$ from any vertex and $g = gcd_(u -> v) (d(u) + 1 - d(v))$. Every
   closed walk has length divisible by $g$, $g$ is the gcd of the
   cycle lengths, and labels $d mod g$ make each edge go from $t$ to
   $t + 1$. A closed walk of length not divisible by $k$ exists iff
@@ -83,10 +84,12 @@ vertex cover, minimum edge cover.
 #fact[Matrix-tree][Spanning trees of an undirected multigraph:
   $det$ of the Laplacian $L = D - A$ without the row and column of
   any one vertex (parallel edges count, self-loops never do); with
-  weights, the sum over trees of the weight products. Directed,
-  arborescences out of root $r$: in-degrees on the diagonal (into
-  $r$: out-degrees), $L_(u v) = -c(u -> v)$, row and column $r$
-  deleted. $det$ mod $p$: `linalg/gauss-mod`.]
+  weights, this sums the products of the edge weights of each
+  tree. For arborescences directed away from root $r$, use
+  in-degrees on the diagonal. Use out-degrees for arborescences
+  directed toward $r$. In either case $L_(u v) = -c(u -> v)$ for
+  $u != v$. Delete row and column $r$ and take the determinant.
+  For determinants modulo $p$, use `linalg/gauss-mod`.]
 #fact[BEST][Eulerian digraph: the Euler circuits (up to rotation)
   number $t_w product_v ("out"(v) - 1)!$, with $t_w$ the spanning
   trees directed into any fixed $w$. Starting at $s$: times

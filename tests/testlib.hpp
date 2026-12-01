@@ -31,6 +31,18 @@ inline int iters(int n) {
   return max(1, (int)(n * (s ? atof(s) : 1.0)));
 }
 
+template<class Got, class Want, class = void>
+constexpr bool can_print_check_values = false;
+
+template<class Got, class Want> constexpr bool can_print_check_values<
+    Got, Want, void_t<decltype(cerr << declval<Got&>() << declval<Want&>())>> =
+    true;
+
+template<class Got, class Want> void print_check_values(Got& got, Want& want) {
+  if constexpr (can_print_check_values<Got, Want>)
+    cerr << "  got " << got << "\n  want " << want << "\n";
+}
+
 #define CHECK(cond)                                                            \
   do {                                                                         \
     if (!(cond)) {                                                             \
@@ -46,8 +58,7 @@ inline int iters(int n) {
     if (!(got_ == want_)) {                                                    \
       cerr << __FILE__ << ":" << __LINE__ << ": CHECK_EQ failed: " << #got     \
            << " != " << #want << "\n";                                         \
-      if constexpr (requires { cerr << got_ << want_; })                       \
-        cerr << "  got " << got_ << "\n  want " << want_ << "\n";              \
+      print_check_values(got_, want_);                                         \
       exit(1);                                                                 \
     }                                                                          \
   } while (0)

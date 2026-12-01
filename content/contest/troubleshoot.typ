@@ -23,6 +23,9 @@
   Floors, ceilings and comparisons of fractions: stay in integers
   (cross-multiply, divide once at the end); a double misjudges an
   exact boundary.
+- To guess a small fraction from a residue $r$ modulo $M$, try small
+  positive denominators $q$ coprime to $M$. Take the residue of $r q$
+  nearest to zero as the numerator, then check the fraction.
 - Open or closed ends, half-integer points: double every
   coordinate so that all relevant points are integers.
 - Still stuck: let a teammate read the code, take a short walk,

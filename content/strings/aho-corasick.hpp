@@ -1,19 +1,23 @@
 /**
  * Title: Aho-Corasick
- * Description: Automaton of a set of patterns on their trie.
- *   `next[v][c]` is the move on letter `c`, `link[v]` the longest
- *   proper suffix of `v` in the trie, `words[v]` the number of
- *   patterns ending at the current position in state `v`.
- * Precondition: Non-empty patterns of letters `'a'` to `'z'`;
- *   duplicates are fine.
+ * Description: Find overlapping occurrences of multiple patterns
+ *   in a text. `next[v][c]` follows letter `c` from state `v`.
+ *   `link[v]` points to the longest proper suffix of `v`'s prefix
+ *   in the trie. `words[v]` counts patterns ending at the current
+ *   text position when the automaton is in state `v`.
+ * Precondition: The text and patterns use `'a'` to `'z'`. Patterns
+ *   must be nonempty. Duplicate patterns count separately.
  * Time: $O(26 L)$ to build, $L$ the total pattern length; $O(|t| +
  *   L)$ for `count(t)`.
  * Usage:
  *   AhoCorasick ac(pats); // vector<string>
  *   vi occ = ac.count(t); // occ[i]: occurrences of pats[i]
- *   ll total = 0; // matches of all patterns in t:
- *   for (int v = 0; char ch : t)
- *     total += ac.words[v = ac.next[v][ch - 'a']];
+ *   ll total = 0; // total matches across all patterns
+ *   int state = 0;
+ *   for (char ch : t) {
+ *     state = ac.next[state][ch - 'a'];
+ *     total += ac.words[state];
+ *   }
  * Example:
  *   // Every match as (pattern, end position). out[v]: nearest
  *   // state on the link path from v, v included, that ends a

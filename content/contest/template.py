@@ -1,6 +1,7 @@
 """
 Title: Contest template
-Description: Code in `main()` runs a bit faster.
+Description: Read all input as tokens and consume them in `main()`.
+  Replace the sample sum with your solution.
 Usage:
   x = nxt()  # next int token
 Status: run on sample input by tests/contest/test_template.py

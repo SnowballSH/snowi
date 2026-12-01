@@ -1,18 +1,20 @@
 #import "/typst/notes.typ": *
 
 === Compile and run
-#cpp[#cmd("sh", "# debug build: sanitizers and a checked STL; o for timing
+Put a sample in `in` and a large input in `big`.
+#cpp[#cmd("sh", "# Debug build with sanitizers and checked containers.
 d() { {cxx} -std={std} -g -Wall -Wextra -Wshadow \\
   -D_GLIBCXX_DEBUG -fsanitize=address,undefined \\
-  -fno-sanitize-recover $1.cpp -o $1; }
-o() { {cxx} -std={std} -O2 $1.cpp -o $1; }
+  -fno-sanitize-recover=all \"$1.cpp\" -o \"$1\"; }
+o() { {cxx} -std={std} -O2 \"$1.cpp\" -o \"$1\"; }
 d {source} && ./{source} < in   # o {source} && time ./{source} < big > /dev/null")]
 #py[#cmd("sh", "{pypy} {source}.py < in
 time {pypy} {source}.py < big > /dev/null")]
 
 === Stress testing
-Until the first difference or crash:
-#cpp[#cmd("sh", "for i in $(seq 1000); do
+Stop at the first difference or crash.
+#cpp[#cmd("sh", "d {gen} && d {brute} && d {source} &&
+for i in $(seq 1000); do
   ./{gen} $i > in && ./{brute} < in > want && ./{source} < in > got &&
     diff -b want got > /dev/null ||
     { echo seed $i; cat in; break; }
@@ -22,14 +24,13 @@ done")]
     {pypy} {source}.py < in > got && diff -b want got > /dev/null ||
     { echo seed $i; cat in; break; }
 done")]
-To read a residue $r$ mod $M$ as a fraction, find a small $q$ with
-$r q mod M$ small.
 Interactive problems: connect a local judge with a named pipe,
-#cpp[#cmd-inline("mkfifo io; ./{judge} < io | ./{source} > io")]#py[#cmd-inline("mkfifo io; ./{judge} < io | {pypy} {source}.py > io")]
+#cpp[#cmd-inline("mkfifo io && ./{judge} < io | ./{source} > io")]#py[#cmd-inline("mkfifo io && ./{judge} < io | {pypy} {source}.py > io")]
 (`misc/interactive`).
 
 === Typing hash
-The hash ignores whitespace and comments#py[ (not indentation)].
+#cpp[The hash ignores whitespace and comments.]#py[The hash keeps
+indentation and statement boundaries and drops comments and blank lines.]
 Check: #cpp[#cmd-inline("sh hash.sh < {source}.cpp")]#py[#cmd-inline("{python} hash.py < {source}.py")], or in vim
 select the lines, #cpp[#cmd-inline(":w !sh hash.sh")]#py[#cmd-inline(":w !{python} hash.py")].
 #cpp[#cmd("sh", "# hash.sh

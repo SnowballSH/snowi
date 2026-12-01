@@ -2,7 +2,7 @@
 #include "../../content/offline/dynamic-connectivity.hpp"
 
 // Component label of every vertex: the smallest vertex in it.
-vi labels(int n, auto find) {
+template<class Find> vi labels(int n, Find find) {
   vi root(n), low(n, INT_MAX), res(n);
   rep(v, 0, n) root[v] = find(v), low[root[v]] = min(low[root[v]], v);
   rep(v, 0, n) res[v] = low[root[v]];

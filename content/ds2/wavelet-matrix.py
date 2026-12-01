@@ -1,11 +1,10 @@
 """
 Title: Wavelet matrix
-Description: Static array of non-negative integers answering order
-  statistics on any subarray: `kth(l, r, k)` is the `k`-th
-  smallest value (0-indexed) of `a[l:r]`;
-  `count_less(l, r, x)` counts its values `< x`,
-  `count(l, r, lo, hi)` its values in `[lo, hi)`, and
-  `rank(x, r)` the copies of `x` in `a[:r]`.
+Description: Query a static array of non-negative integers.
+  `kth(l, r, k)` finds the `k`-th smallest value in `a[l:r]`
+  (counting from zero). `count_less(l, r, x)` counts values
+  below `x`, `count(l, r, lo, hi)` counts values in `[lo, hi)`,
+  and `rank(x, r)` counts copies of `x` in `a[:r]`.
 Precondition: 0-indexed, half-open ranges, `a[i] >= 0`. `kth`
   needs `0 <= k < r - l`; any integer `x` is fine elsewhere.
 Time: $O(n log V)$ build and $O(log V)$ per query, where $V$ is
@@ -24,20 +23,19 @@ Tweak: Negative or huge values: compress to indices in `vals`
   their order after level `h`'s partition (zeros first). In `kth`,
   add the sum over `[l - l1, r - r1)` whenever the walk goes
   right; at the end add `k * res`, the copies of the result among
-  the `k` smallest. A prefix count at every position is faster in
-  PyPy than packed words with a popcount table (no
-  `int.bit_count` before Python 3.10), at 64 times the memory of
-  the C++ bit vectors.
+  the `k` smallest. This implementation keeps a prefix count
+  at every position, trading memory for fast queries in PyPy.
 Example:
   >>> wm = WaveletMatrix([5, 1, 4, 1, 3, 9])
-  >>> wm.kth(1, 5, 2)  # [1, 4, 1, 3] sorted is 1 1 3 4
+  >>> wm.kth(1, 5, 2)  # index 2 in sorted [1, 1, 3, 4]
   3
   >>> wm.count_less(1, 5, 4), wm.count(0, 6, 3, 6), wm.rank(1, 4)
   (3, 3, 2)
-  >>> l, r, x = 0, 6, 5  # largest value < x in a[l:r], if c > 0
-  >>> c = wm.count_less(l, r, x); wm.kth(l, r, c - 1)
+  >>> l, r, x = 0, 6, 5
+  >>> c = wm.count_less(l, r, x)
+  >>> if c > 0: print(wm.kth(l, r, c - 1))  # largest below x
   4
-  >>> wm.kth(l, r, c)  # smallest value >= x, if c < r - l
+  >>> if c < r - l: print(wm.kth(l, r, c))  # smallest >= x
   5
   >>> from bisect import bisect_left
   >>> a = [-7, 10**18, 3, -7]
@@ -49,9 +47,13 @@ Example:
 Notes: Think of it for static "k-th smallest in a range", "median
   of a subarray", "how many values in `[x, y)` lie in `a[l:r]`"
   and "closest value to `x` in a range", online and without
-  updates. Against a persistent segment tree in PyPy it needs
-  about half the memory and builds 3 to 4 times faster; `kth`
-  takes about as long, or 1.5 times less on compressed values.
+  updates. PyPy stores an 8-byte prefix count per position per
+  level. The C++ version uses 1 bit per position plus a 4-byte
+  count per 64 bits, so the PyPy arrays use about 43 times as much
+  memory for large inputs. Compared with a persistent segment
+  tree in PyPy, the wavelet matrix uses about half the memory
+  and builds 3 to 4 times faster. `kth` takes about as long, or
+  about two thirds as long on compressed values.
   Level `h` sends the values whose bit `h` is 0 to the front and
   the others behind all `zeros[h]` zeros, so a range maps to one
   range on either side by counting ones, and a query walks one

@@ -1,41 +1,39 @@
 /**
  * Title: Point and vector
- * Description: 2D point or vector of type `T`. `o.cross(a, b) > 0`
- *   iff `o -> a -> b` turns left. `angle_less`: polar angle order
- *   from the positive x-axis, counter-clockwise, exact for
- *   integers.
- * Precondition: `P<ll>` is exact while products of two coordinate
- *   differences fit: $|x|, |y| <= 10^9$ gives cross products up to
- *   $8 dot 10^18$. `unit` and `rotate` need floating `T`.
- *   `angle_less`: no zero vectors; equal directions tie.
+ * Description: `P<T>` stores a 2D point or vector and compares
+ *   by `x`, then `y`. `o.cross(a, b)` is positive for a left turn
+ *   from `o` through `a` to `b`. `angle_less` orders directions
+ *   counter-clockwise from the positive x-axis.
+ * Precondition: For `P<ll>`, coordinates up to $10^9$ in absolute
+ *   value keep cross products and squared distances in `ll`.
+ *   Use floating `T` for `unit` and `rotate`. `unit` and
+ *   `angle_less` need nonzero vectors. Equal directions tie.
  * Time: $O(1)$.
  * Usage:
- *   P<ll> o{}, a{3, 1}, b(x, y); // (x, y) also converts types
+ *   P<ll> o{}, a{3, 1}, b(x, y);
  *   ll c = a.cross(b), turn = o.cross(a, b), d2 = (a - b).dist2();
  *   sort(all(vecs), angle_less<ll>);
  * Tweak: To compare sums or products of cross products with
  *   coordinates near $10^9$, use `P<__int128>`.
  * Example:
- *   // Sort points around c by angle, ties by distance:
+ *   // Sort v around c by angle and then distance. v excludes c.
  *   sort(all(v), [&](P<ll> a, P<ll> b) {
  *     P<ll> u = a - c, w = b - c;
- *     if (angle_less(u, w) || angle_less(w, u))
- *       return angle_less(u, w);
+ *     if (angle_less(u, w)) return true;
+ *     if (angle_less(w, u)) return false;
  *     return u.dist2() < w.dist2();
  *   });
  *   // Same direction: u.cross(w) == 0 && u.dot(w) > 0
- * Notes: The sign of a cross product answers "left or right turn?",
- *   "which side of a line?" and "clockwise or not?"; with integer
- *   input it never needs an epsilon. Compare lengths with `dist2`
- *   to stay in integers. A cross product of differences of
- *   coordinates up to $10^9$ is just below the `ll` limit, so the
- *   sum of two of them overflows. Never sort by `atan2` when
- *   coordinates exceed about $10^7$: distinct directions can round
- *   to the same double. `angle` is in $(-pi, pi]$, except that a
- *   floating `y` of `-0.0` (as in `P<double>{1, 0} * -1.0`) gives
- *   $-pi$; `half` still treats that vector as angle $pi$. `perp`
- *   turns a quarter turn counter-clockwise; `half` is true for
- *   angles in $[pi, 2 pi)$.
+ * Notes: Use the sign of the cross product to test which side of
+ *   a directed line a point is on. With integer coordinates, use
+ *   `dist2` to compare lengths exactly and `angle_less` to sort
+ *   integer directions. With `double`, `atan2` can round distinct
+ *   directions with coordinates in the tens of millions to the
+ *   same angle. Two cross products can each fit in `ll` while
+ *   their sum overflows. See Tweak for a wider type.
+ *   `perp` rotates 90 degrees counter-clockwise. `angle` uses `atan2`
+ *   and returns a value in $[-pi, pi]$. `half` treats the negative
+ *   x-axis as angle $pi$ even if `atan2` returns $-pi$ for `-0.0`.
  * Source: kactl Point (CC0); half-plane angle order is folklore.
  * Status: stress-tested against brute force
  */
@@ -44,11 +42,24 @@
 template<class T> int sgn(T x) { return (x > 0) - (x < 0); }
 template<class T> struct P {
   T x = 0, y = 0;
+  constexpr P() = default;
+  constexpr P(T x_, T y_) : x(x_), y(y_) {}
   P operator+(P p) const { return {x + p.x, y + p.y}; }
   P operator-(P p) const { return {x - p.x, y - p.y}; }
   P operator*(T d) const { return {x * d, y * d}; }
   P operator/(T d) const { return {x / d, y / d}; }
-  auto operator<=>(const P&) const = default; // by x, then y
+  constexpr bool operator==(P p) const {
+    return x == p.x && y == p.y;
+  }
+  constexpr bool operator!=(P p) const { return !(*this == p); }
+  constexpr bool operator<(P p) const {
+    return x < p.x || (x == p.x && y < p.y);
+  }
+  constexpr bool operator>(P p) const { return p < *this; }
+  constexpr bool operator<=(P p) const {
+    return *this < p || *this == p;
+  }
+  constexpr bool operator>=(P p) const { return p <= *this; }
   T dot(P p) const { return x * p.x + y * p.y; }
   T cross(P p) const { return x * p.y - y * p.x; }
   T cross(P a, P b) const {

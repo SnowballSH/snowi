@@ -22,9 +22,10 @@ generating functions note; this note is about computing them.
   the root $g$ above. The modulus 998244353 in a statement is the
   setter's hint that NTT is welcome.
 ]
-- Any other modulus ($10^9 + 7$): `poly/fft-mod`, or three primes
-  from the table and CRT, exact while $n m^2 < 2^85$ (product of
-  the 2nd to 4th primes).
+- For a modulus $m$ such as $10^9 + 7$, use `poly/fft-mod` or
+  combine the second through fourth primes with CRT. With input
+  residues in $[0, m)$ and at most $n$ terms per coefficient,
+  $n m^2 < 2^85$ is enough for unique reconstruction.
 #full[
 - The length must be a power of two $>= |a| + |b| - 1$; shorter
   wraps around (cyclic). Reduce negative values first.
@@ -40,12 +41,15 @@ generating functions note; this note is about computing them.
   cpp: "deque<vl> q(all(P)); // multiply all polynomials in P
 while (sz(q) > 1) {
   q.push_back(conv(q[0], q[1]));
-  q.pop_front(), q.pop_front();
-}",
+  q.pop_front();
+  q.pop_front();
+}
+vl product = q.empty() ? vl{1} : q.front();",
   py: "from collections import deque
 q = deque(P)  # multiply all polynomials in P
 while len(q) > 1:
-  q.append(conv(q.popleft(), q.popleft()))",
+  q.append(conv(q.popleft(), q.popleft()))
+product = q[0] if q else [1]",
 )
 - Uses: $product_i (1 + y_i x)$ gives all elementary symmetric
   sums $e_k$; one row of Stirling numbers of the first kind is
@@ -139,8 +143,8 @@ only adds under merges replaced by a variable $z$. Further:
 - Middle product: for $a$ with $n$ and $b$ with $m >= n$
   coefficients, a cyclic convolution of any length $L >= m$ gives
   the coefficients $n - 1, dots, m - 1$ of $a b$ exactly (wrapped
-  terms land below $n - 1$), at half the NTT length of the full
-  product.
+  terms land below $n - 1$). This can halve the required NTT
+  length compared with the full product.
 - Binomial kernel: $sum_(i < h) f_i binom(h - 1 - i + t, t)$ for
   $t = 0..w$ is $1\/t!$ times coefficient $h - 1 + t$ of $U F$ with
   $U_i = f_i \/ (h - 1 - i)!$ and $F_m = m!$, $m < h + w$: a middle

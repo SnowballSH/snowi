@@ -24,9 +24,11 @@
  *   `apply(t)` joins edge `t`. Faster rounds: stop applying after
  *   the largest midpoint.
  * Example:
- *   // METEORS (POI 2011): sector j of a ring of m belongs to
- *   // state own[j]; shower t adds x[t] to sectors l[t]..r[t]
- *   // (maybe wrapping); when does state i collect need[i]?
+ *   // METEORS (POI 2011), using ds/fenwick. Read m sectors,
+ *   // Q states and T showers. Sector j belongs to state own[j].
+ *   // Shower t adds x[t] >= 0 to sectors l[t] through r[t],
+ *   // wrapping if l[t] > r[t]. Use zero-based indices. Find
+ *   // when each state i collects at least need[i].
  *   vector<vi> sec(Q);
  *   rep(j, 0, m) sec[own[j]].push_back(j);
  *   Fenwick fw(m); // differences: value of j is query(j + 1)
@@ -61,8 +63,8 @@
  */
 #pragma once
 
-vi parallel_bs(int T, int Q, auto reset, auto apply,
-               auto pred) {
+template<class Reset, class Apply, class Pred> vi
+parallel_bs(int T, int Q, Reset reset, Apply apply, Pred pred) {
   vi lo(Q, -1), hi(Q, T + 1); // answer in (lo, hi]
   while (1) {
     vector<vi> at(T + 1);

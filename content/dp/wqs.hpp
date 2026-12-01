@@ -5,18 +5,19 @@
  *   with no count limit where each item costs an extra `lam`.
  *   Finds the smallest `lam` whose solver count is at most `k`;
  *   then $F(k) = v - "lam" dot k$.
- * Precondition: `solve(lam)` returns `{v, c}`: the minimum `v` of
- *   cost + `lam` * count, and the smallest count `c` among
- *   solutions with value `v`. `k` is a feasible count, and every
- *   slope $F(j + 1) - F(j)$ lies in $[-"hi", -"lo"]$. $F$ fits in
- *   `ll`. Slopes can be as large as $F$ itself, so if
- *   `lam * count` can reach $2^63$, `v` must be `__int128`.
+ * Precondition: `solve(lam)` returns `{v, c}`. Minimise cost plus
+ *   `lam * count`, breaking ties toward the smallest count `c`.
+ *   The feasible counts form an interval containing `k`, all
+ *   costs fit in `ll`, and every slope $F(j + 1) - F(j)$ lies in
+ *   $[-"hi", -"lo"]$. Use `__int128` in `solve` if a penalised
+ *   cost or an intermediate product can overflow `ll`.
  * Time: $O(log("hi" - "lo"))$ calls to `solve`.
  * Usage:
  *   ll best = wqs(k, -C, C, solve); // |slopes| <= C
  * Tweak: Ties toward more items: search the largest `lam` with
  *   count `>= k`. At most `k` items: `lo = 0`. Smallest count in
- *   the solver: minimise $v dot 2^20 + c$ as one `ll` ($|v| < 2^42$).
+ *   the solver: minimise $v dot 2^20 + c$ as one `ll` if
+ *   $|v| < 2^42$ and $0 <= c < 2^20$.
  * Example:
  *   // Largest sum of exactly k pairwise non-adjacent a[i].
  *   // Pairs compare (value, count): min breaks ties toward
@@ -38,7 +39,8 @@
  *   increases with `lam`, and it first drops to `k` or below at
  *   $"lam" = F(k) - F(k + 1)$, where `k` and `k + 1` are both
  *   optimal. So `k` is optimal there and $F(k) = v - "lam" k$ even
- *   if the solver reports fewer items; always use `k`, not `c`.
+ *   if the solver reports fewer items. Use `k` in the formula.
+ *   For the largest feasible `k`, the search returns `lo`.
  *   Where $F$ is straight, many counts tie at one `lam`; a solver
  *   that breaks ties inconsistently (one comparison on values
  *   alone) makes the search overshoot to a `lam` where `k` is not
@@ -58,7 +60,7 @@
 
 template<class S> ll wqs(ll k, ll lo, ll hi, S solve) {
   while (lo < hi) {
-    ll lam = lo + (hi - lo) / 2;
+    ll lam = lo + ll(((__int128)hi - lo) / 2);
     if (solve(lam).second <= k) hi = lam;
     else lo = lam + 1;
   }

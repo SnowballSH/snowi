@@ -4,15 +4,15 @@
 #full[
 === Single bits
 #lang-code(
-  cpp: "x & -x                 // lowest set bit, as a number
-x & (x - 1)            // x without its lowest set bit
-x >> i & 1             // bit i; set it with x | 1LL << i
-__builtin_popcountll(x)  // set bits (without ll: 32 bits)
-__lg(x)                // index of the highest bit; x > 0
-__builtin_ctzll(x)     // index of the lowest bit; x > 0
-bit_width(ull(x))      // bits needed, 0 for 0 (<bit>)
-bit_ceil(ull(x))       // smallest power of 2 >= x
-countr_zero(ull(x))    // like ctz, but 64 for x = 0",
+  cpp: "x & -x                    // lowest set bit, as a number
+x & (x - 1)                // x without its lowest set bit
+x >> i & 1                 // bit i; set it with x | 1ULL << i
+__builtin_popcountll(x)    // number of set bits
+__lg(x)                    // highest set bit index; x > 0
+__builtin_ctzll(x)          // lowest set bit index; x > 0
+x ? __lg(x) + 1 : 0        // number of bits needed, 0 for 0
+x ? __builtin_ctzll(x) : 64 // trailing zeros, 64 for 0
+x <= 1 ? 1ULL : 2ULL << __lg(x - 1) // next power of 2 >= x",
   py: "x & -x                 # lowest set bit, as a number
 x & (x - 1)            # x without its lowest set bit
 x >> i & 1             # bit i; set it with x | 1 << i
@@ -21,10 +21,9 @@ x.bit_length() - 1     # index of the highest bit; x > 0
 x.bit_length()         # bits needed, 0 for 0
 1 << (x - 1).bit_length()  # smallest power of 2 >= x >= 1",
 )
-#cpp[The builtins are undefined for 0 (except popcount), and the
-  `<bit>` functions take only unsigned types
-  (`typedef unsigned long long ull;`, not in the template).
-  `1 << 40` overflows `int`: write `1LL << k`.]
+#cpp[Use `unsigned long long x` for these 64-bit masks. Guard
+  `__lg` and `__builtin_ctzll` against zero. Rounding up to a power
+  of two needs $x <= 2^63$. Use `1ULL << i` for $0 <= i < 64$.]
 ]
 #full[#py[`x.bit_count()` counts set bits: a 3.10 method that PyPy
   7.3.15 has too, 10 times faster than `bin(x).count("1")`. Ints
@@ -36,7 +35,7 @@ x.bit_length()         # bits needed, 0 for 0
 #full[#lang-code(
   cpp: "for (int s = m; s; s = (s - 1) & m) {} // submasks > 0 of m
 for (int s = m; s < 1 << n; s = (s + 1) | m) {} // supersets
-for (ll t = x; t; t &= t - 1) {
+for (auto t = x; t; t &= t - 1) {
   int i = __builtin_ctzll(t); // each set bit i of x
 }",
   py: "s = m                # submasks > 0 of m, decreasing
@@ -54,11 +53,12 @@ while t:
   t ^= low",
 )]
 #block(breakable: false, lang-code(
-  cpp: "ll next_comb(ll x) { // next larger with the same popcount
-  ll c = x & -x, r = x + c;
+  cpp: "using ull = unsigned long long;
+ull next_comb(ull x) { // next larger with the same popcount
+  ull c = x & -x, r = x + c;
   return (((r ^ x) >> 2) / c) | r;
-} // the k-subsets of n bits in increasing order, k >= 1:
-for (ll x = (1LL << k) - 1; x < 1LL << n; x = next_comb(x)) {}",
+} // the k-subsets of n bits, 1 <= k <= n < 64:
+for (ull x = (1ULL << k) - 1; x < 1ULL << n; x = next_comb(x)) {}",
   py: "def next_comb(x):    # next larger with the same popcount
   c = x & -x
   r = x + c
@@ -67,8 +67,9 @@ for (ll x = (1LL << k) - 1; x < 1LL << n; x = next_comb(x)) {}",
 
 === Identities
 #full[
-- $0 xor 1 xor dots xor n$ is $n, 1, n + 1, 0$ for $n mod 4 = 0,
-  1, 2, 3$; the XOR of $[l, r]$ is $f(r) xor f(l - 1)$.
+- Let $f(n) = 0 xor 1 xor dots xor n$ and $f(-1) = 0$. Then
+  $f(n)$ is $n, 1, n + 1, 0$ for $n mod 4 = 0, 1, 2, 3$,
+  respectively. The XOR of $[l, r]$ is $f(r) xor f(l - 1)$.
 ]
 - The smallest XOR of two elements of a set is attained by two
   neighbours in sorted order.#full[ Largest XOR pair: binary

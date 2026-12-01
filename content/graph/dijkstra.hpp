@@ -5,9 +5,10 @@
  *   reached; `par[v]` is the vertex before `v` on a shortest path
  *   (-1 for sources and unreachable vertices). `path(t)` lists a
  *   shortest path from a source to `t`, empty if unreachable.
- * Precondition: `adj[u]` holds pairs `(v, w)` for edges `u -> v`;
- *   0-indexed, `w >= 0`, the sum of all weights fits in `ll`.
- * Time: $O((n + m) log m)$.
+ * Precondition: Vertices are 0-indexed. `adj[u]` holds pairs
+ *   `(v, w)` for outgoing edges with nonnegative `ll` weights.
+ *   Finite shortest distances must be below `LLONG_MAX`.
+ * Time: $O(n + (m + s) log(m + s + 1))$ for $s$ source entries.
  * Usage:
  *   vector<vector<pair<int, ll>>> adj(n);
  *   adj[u].push_back({v, w});
@@ -15,7 +16,7 @@
  *   ll d = dj.dist[t]; vi p = dj.path(t);
  * Example:
  *   // Dijkstra on states (vertex, coupons used): a coupon halves
- *   // one edge, at most k coupons in total.
+ *   // one edge's cost (rounding down), at most k coupons total.
  *   auto id = [&](int v, int c) { return v * (k + 1) + c; };
  *   vector<vector<pair<int, ll>>> g(n * (k + 1));
  *   for (auto [u, v, w] : edges) rep(c, 0, k + 1) {
@@ -28,12 +29,12 @@
  * Notes: Think of it for "minimum total cost/time" with
  *   non-negative costs. Several starting points: pass them all as
  *   sources (multi-source), which also gives "distance to the
- *   nearest special vertex" for all vertices at once. Distances to
- *   one target: run
- *   on the reversed graph. Extra state (fuel left, parity, coupons
- *   used, time modulo $k$): run on pairs (vertex, state) as in the
- *   Example. Weights 0 and 1 only: 0-1 BFS with a deque (push front
- *   on weight 0, back on weight 1) is $O(n + m)$. Edge `(u, v, w)`
+ *   nearest special vertex" for all vertices at once. For distances
+ *   to one target, run from it on the reversed graph. Pair each
+ *   vertex with its extra state (fuel, parity, coupons used, time
+ *   modulo $k$) as in the example. With weights 0 and 1, use 0-1
+ *   BFS in $O(n + m)$: push to the deque's front on weight 0
+ *   and to its back on weight 1. Edge `(u, v, w)`
  *   lies on some shortest `s`-`t` walk iff
  *   $d_s (u) + w + d_t (v) = d_s (t)$ (run from `s` and, reversed,
  *   from `t`). Count shortest paths by DP over the tight edges
@@ -50,7 +51,7 @@
 struct Dijkstra {
   vector<ll> dist;
   vi par;
-  Dijkstra(const auto& adj, const vi& srcs)
+  template<class Adj> Dijkstra(const Adj& adj, const vi& srcs)
       : dist(sz(adj), LLONG_MAX), par(sz(adj), -1) {
     using P = pair<ll, int>;
     priority_queue<P, vector<P>, greater<P>> pq;
@@ -60,7 +61,7 @@ struct Dijkstra {
       pq.pop();
       if (d > dist[u]) continue;
       for (auto [v, w] : adj[u])
-        if (d + w < dist[v])
+        if (d < dist[v] && w < dist[v] - d) // avoid overflow
           pq.push({dist[v] = d + w, v}), par[v] = u;
     }
   }

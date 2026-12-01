@@ -67,7 +67,11 @@ int main() {
     }
     // Usage: total matches.
     ll total = 0;
-    for (int v = 0; char ch : t) total += ac.words[v = ac.next[v][ch - 'a']];
+    int state = 0;
+    for (char ch : t) {
+      state = ac.next[state][ch - 'a'];
+      total += ac.words[state];
+    }
     CHECK_EQ(total, want_total);
     // Example: list every (pattern, end) match.
     int m = sz(ac.next);

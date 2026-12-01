@@ -10,7 +10,8 @@ struct Calls {
 // Wraps the callbacks: counts calls and checks that apply(t)
 // comes in order 0, 1, ... after each reset and pred reads a
 // state of 0..T updates.
-vi run(int T, int Q, auto reset, auto apply, auto pred, Calls& c) {
+template<class Reset, class Apply, class Pred>
+vi run(int T, int Q, Reset reset, Apply apply, Pred pred, Calls& c) {
   int next = -1;
   vi res = parallel_bs(
       T, Q, [&] { reset(), c.resets++, next = 0; },

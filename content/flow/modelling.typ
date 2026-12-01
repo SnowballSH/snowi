@@ -71,7 +71,8 @@ negative). A feasible flow exists iff `max_flow(S, T)` saturates
 every edge out of $S$. Then `flow(ts)` is a feasible value: read
 it, then zero both capacities of `ts`. For the largest value add
 `max_flow(s, t)` to it; for the smallest subtract
-`max_flow(t, s)`. An edge carries $l$ plus its flow.
+`max_flow(t, s)`. If the solution requires nonnegative flow,
+clamp the minimum to zero. An edge carries $l$ plus its flow.
 
 === Choices as cuts
 #fact[Project selection][Item $i$ has weight $w_i$ (profit if
@@ -86,9 +87,9 @@ it, then zero both capacities of `ts`. For the largest value add
 #fact[Two labels][Each $x_v in {0, 1}$ (0 = source side). Cost $a$
   if $x_v = 1$: edge $s -> v$ with $a$. Cost $b$ if $x_v = 0$:
   $v -> t$ with $b$. Penalty $p >= 0$ if $x_u = 0$ and $x_v = 1$:
-  $u -> v$ with $p$ (both directions for "differ"). Only
-  penalties for disagreeing work; on a bipartite grid, flip the
-  labels of one color class to turn "equal" into "differ".]
+  $u -> v$ with $p$ (both directions for a penalty whenever the
+  labels differ). To penalize equal labels on a bipartite grid,
+  flip the labels of one color class first.]
 
 #full[
 === Bipartite matching (`flow/hopcroft-karp`)
@@ -120,31 +121,38 @@ needs T2; P3 (+2) needs T3 (-3). Profits total 13. The minimum
 cut is 9: $s -> "P3"$ (2), $"T1" -> t$ (3), $"T2" -> t$ (4). Best
 total $13 - 9 = 4$, from the source side {P1, P2, T1, T2}.
 
-*Lower bounds.* Feasibility, then the largest and smallest value,
-with `S = n`, `T = n + 1`:
+*Lower bounds.* This example finds the extremes among nonnegative
+flow values when the sum of the capacities is below $2^60$.
+Use `S = n` and `T = n + 1` for feasibility, then
+augment in each direction on the residual graph. The second
+augmentation starts from the maximum, so subtract it from `hi`.
 #lang-code(
   cpp: "Dinic d(n + 2);
 vector<ll> ex(n);
 for (auto [u, v, l, c] : edges)
   d.add_edge(u, v, c - l), ex[v] += l, ex[u] -= l;
-int ts = d.add_edge(t, s, 1e18); // only for an s-t flow
+int ts = d.add_edge(t, s, 1LL << 60);
 ll need = 0;
 rep(v, 0, n) {
   if (ex[v] > 0) d.add_edge(n, v, ex[v]), need += ex[v];
   if (ex[v] < 0) d.add_edge(v, n + 1, -ex[v]);
 }
 bool ok = d.max_flow(n, n + 1) == need;
-ll F = d.flow(ts); // a feasible value, if ok
-auto [a, i] = d.pos[ts];
-Dinic::E& x = d.g[a][i];
-x.cap = d.g[x.to][x.rev].cap = 0; // remove t -> s
-ll hi = F + d.max_flow(s, t), lo = hi - d.max_flow(t, s);",
+if (ok) {
+  ll f = d.flow(ts);
+  auto [a, i] = d.pos[ts];
+  Dinic::E& x = d.g[a][i];
+  x.cap = d.g[x.to][x.rev].cap = 0; // remove t -> s
+  ll hi = f + d.max_flow(s, t);
+  ll lo = hi - d.max_flow(t, s);
+  cout << max(0LL, lo) << ' ' << hi << '\\n';
+}",
   py: "d, ex = Dinic(n + 2), [0] * n
 for u, v, l, c in edges:
   d.add_edge(u, v, c - l)
   ex[v] += l
   ex[u] -= l
-ts = d.add_edge(t, s, 1 << 60)  # only for an s-t flow
+ts = d.add_edge(t, s, 1 << 60)
 for v in range(n):
   if ex[v] > 0:
     d.add_edge(n, v, ex[v])
@@ -152,10 +160,12 @@ for v in range(n):
     d.add_edge(v, n + 1, -ex[v])
 need = sum(x for x in ex if x > 0)
 ok = d.max_flow(n, n + 1) == need
-F = d.flow(ts)  # a feasible value, if ok
-d.cap[ts] = d.cap[ts ^ 1] = 0  # remove t -> s
-hi = F + d.max_flow(s, t)
-lo = hi - d.max_flow(t, s)",
+if ok:
+  f = d.flow(ts)
+  d.cap[ts] = d.cap[ts ^ 1] = 0  # remove t -> s
+  hi = f + d.max_flow(s, t)
+  lo = hi - d.max_flow(t, s)
+  print(max(0, lo), hi)",
 )
 
 *Kőnig.* Left 1, 2, 3; right x, y; edges 1x, 1y, 2x, 3x. Hall
@@ -211,7 +221,7 @@ vectors_ in _Geometry facts_).
   below $2^63$, or PyPy falls back to slow big ints].
 - Read a cut from the residual reachability after the final
   flow, never from "saturated edges".
-- Is $u$ in every maximum matching? Exactly when deleting $u$
+- Every maximum matching covers $u$ exactly when deleting $u$
   lowers $nu$.
 - Capacities on vertices and edges at once: split the vertices
   and keep the edge capacities on the $v_"out" -> w_"in"$ edges.

@@ -1,13 +1,12 @@
 /**
  * Title: Rerooting
- * Description: A tree DP for every root at once. Rooted anywhere,
- *   the value of the subtree of `v` is `fin(acc, v)`, where `acc`
- *   merges `lift(x, c, v)` over the children `c` of `v` (`x` is the
- *   value of the subtree of `c`), starting from `e`. `dp[v]` is the
- *   value of the whole tree rooted at `v`. The values on directed
- *   edges come too: with `par` from root 0 and `p = par[v]`, `dn[v]`
- *   is `lift(x, v, p)` for `v`'s side of the edge and `up[v]` is
- *   `lift(y, p, v)` for `p`'s side (`e` at vertex 0).
+ * Description: `dp[v]` is the value of the whole tree rooted at
+ *   `v`. In a rooted subtree, start with `acc = e` and merge
+ *   `lift(x, c, v)` for each child `c` with subtree value `x`.
+ *   Apply `fin(acc, v)` to get `v`'s subtree value. The arrays
+ *   `dn` and `up` store lifted values across an edge. With
+ *   `p = par[v]` from root 0, `dn[v]` comes from `v`'s side and
+ *   `up[v]` from `p`'s side. Both are `e` at vertex 0.
  * Precondition: `adj` holds both directions of the $n - 1$ edges of
  *   a tree on vertices `0..n-1`, $n >= 1$. `merge` is associative
  *   and commutative with identity `e`; it needs no inverse.
@@ -62,8 +61,9 @@
 template<class T> struct Reroot {
   vi par;
   vector<T> dp, dn, up;
-  Reroot(const vector<vi>& adj, T e, auto merge, auto lift,
-         auto fin)
+  template<class Merge, class Lift, class Finish>
+  Reroot(const vector<vi>& adj, T e, Merge merge, Lift lift,
+         Finish fin)
       : par(sz(adj), -1), dp(sz(adj), e), dn(dp), up(dp) {
     int n = sz(adj);
     vi q{0}, lo(n + 1, n); // kids of q[i]: q[lo[i]..lo[i+1])
