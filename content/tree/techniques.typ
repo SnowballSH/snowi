@@ -229,6 +229,14 @@ for w, u, v in sorted(es):
   minus the pairs avoiding $v$ that deleting $v$ separates, summed
   over the vertices $v$, count every disjoint pair once (pairs of
   vertex sets whose spanning subtrees are disjoint).]
+#fact[Peeling leaves][Deleting vertices of current degree $<= 1$
+  one at a time until none is left: the last vertex $r$ roots the
+  tree, and an order works iff every other vertex goes before its
+  parent (its neighbour towards $r$). So there are
+  $sum_r n! \/ product_v "size"_r (v)$ orders (Tree orders in
+  _Counting formulas_, reversed). To optimise over $r$ as well, a
+  tree DP keeps a state: $r$ is outside $v$'s subtree, is $v$, or
+  lies under one child (then $v$'s neighbour towards $r$).]
 
 === Cues
 - A resource that only grows (rating, water level, time) and

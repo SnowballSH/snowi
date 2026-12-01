@@ -266,11 +266,36 @@ vertex cover, minimum edge cover.
   An edge is in every MST iff it is strictly lighter than every
   other edge crossing some cut, iff no cycle has it as a weakly
   heaviest edge. Kruskal reconstruction tree: _Tree techniques_.
+- Any pair $u, v$ may be chosen (a complete graph), priced
+  $max(c_u, c_v)$, $c >= 0$, to XOR a label into both (parity
+  fixing; T-joins, edge sets with odd degree exactly on a set $T$;
+  a range flip is two toggles in difference form): some optimum has
+  each vertex paying for at most one pair, with a vertex no dearer.
+  If $v$ pays for $v u$ (label $L_1$) and $v w$ ($L_2$), use $v u$
+  ($L_1 xor L_2$) and $u w$ ($L_2$) instead. So a group whose
+  labels must cancel costs $sum c - min c$ (a chain by decreasing
+  $c$), and the answer is the cheapest split of the vertices with
+  nonzero labels into groups with XOR 0. Not on a sparse graph:
+  $u w$ may be missing.
 - Directed shortest cycle through $s$: shortest $s -> u$ plus an
   edge $u -> s$; over all $s$, $O(n m)$ BFS or $n$ Dijkstras.
 - Sources added one at a time (unweighted): BFS from each new
   source, pushing only strict improvements; a vertex is pushed at
   most $d_1 (v) + 1$ times in total, $d_1$ = distance to the first.
+- Labels (time, resource) where a better resource never hurts (a
+  faster vehicle picked up on the way): Dijkstra on labels, better
+  resource first on equal times, expanding a popped label at $v$
+  only if its resource strictly beats every label already expanded
+  at $v$. With $k$ resources at fixed pick-up points in uniformly
+  random order and the start at one of them with its resource,
+  each vertex is expanded at most $H_k <= ln k + 1$ times on
+  average; starting with a fixed worse resource (on foot) adds one,
+  $1 + H_k$. The $r$-th best is expanded at $v$ only if its point
+  $p$ uniquely minimises $g(p) +$ (cost from $p$ to $v$ with it)
+  over the points of the $r$ best, where $g(p)$, the earliest
+  arrival at $p$ with resources worse than the $r$ best, ignores
+  how the $r$ best are placed; so with probability $<= 1\/r$. A fixed order can force
+  $k$ expansions.
 - Sequential overwrite on a functional graph $v -> A_v$, labels
   $l(v) in {1, dots, n}$: for $p = 1, dots, n$ in turn, all nodes
   labelled $p$ at that moment take the label of $A_v$ at once, read

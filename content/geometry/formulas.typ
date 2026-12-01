@@ -171,18 +171,51 @@ a line through it whose direction turns with the vertex.
   tangent, arc, tangent:
   $sqrt(R_1^2 - r^2) + sqrt(R_2^2 - r^2) + r(Delta - alpha_1 -
   alpha_2)$. With $R_2 = r$ it is convex in $Delta$.]
+#fact[Primitive vectors][Sort by angle the primitive vectors
+  ($gcd(x, y) = 1$) in a convex region symmetric about 0 that holds
+  $(1, 0)$ and $(0, 1)$. Consecutive ones $e, e'$ have
+  $e times e' = 1$ (Pick on the triangle $0, e, e'$), and $e + e'$
+  lies outside. Taken in turn as edges they close into a convex
+  lattice polygon. The disk $|v| <= R$ gives about
+  $(6\/pi) R^2 approx 1.91 R^2$ vertices, turns of at most about
+  $1\/R$, and $x$ and $y$ spans $(4\/pi^2) R^3 approx 0.405 R^3$
+  ($R = 361$: 248848 vertices, span 19063007); the square
+  $[-N, N]^2$ about $(24\/pi^2) N^2 approx 2.43 N^2$ vertices and
+  spans $(6\/pi^2) N^3 approx 0.608 N^3$. So the most vertices of a
+  convex lattice polygon in an $N times N$ box is
+  $Theta(N^(2\/3))$: its edges have distinct directions and
+  $sum (|x| + |y|) <= 4N$ (it bounds the hull oracle calls in Two
+  objectives, _Flow and cut modelling_).]
+#fact[Triangle around a point][If $q$ is strictly inside the hull
+  of $P$, some triangle on points of $P$ has $q$ strictly inside,
+  unless all of $P$ lies on two lines through $q$ (then the hull is
+  a quadrilateral whose diagonals cross at $q$). To find one, locate
+  $q$ in the fan $V_0 V_i V_(i + 1)$ of the hull as `in_hull` does.
+  If $q$ is on the diagonal $V_0 V_i$, try the triangles on $V_0$,
+  $V_(i - 1)$, $V_i$, $V_(i + 1)$ and one point of $P$ off the lines
+  $V_0 V_i$ and $V_(i - 1) V_(i + 1)$, if any (every other hull
+  vertex is). Another fan is not enough: the center of a regular
+  hexagon lies on a diagonal of every fan.]
 
 === More formulas
 - Excenter opposite $A$: $(-a A + b B + c C)\/(-a + b + c)$, radius
   $S\/(s - a)$.
 - Power of $P$: $|P O|^2 - r^2$, the product of the signed
   distances from $P$ to the two points where any line through $P$
-  meets the circle, and the squared tangent length.
+  meets the circle, and the squared tangent length. Power diagram
+  (each point to the circle of least power; any weights
+  $|P - c_i|^2 + w_i$ work alike): $"pow"_i (P) <= "pow"_j (P)$ iff
+  $2 (c_j - c_i) dot P <= |c_j|^2 - |c_i|^2 - r_j^2 + r_i^2$, one
+  side of the radical axis, so a cell is a `geometry/half-plane`
+  intersection. A cell may be empty or miss its own center; a point
+  of cell $i$ inside any circle is inside circle $i$.
 - Planar polygon in 3D: area $|sum_i p_i times p_(i + 1)|\/2$.
 - Manhattan distance is the Chebyshev distance of
   $(x + y, x - y)$: $|Delta x| + |Delta y| =
   max(|Delta x + Delta y|, |Delta x - Delta y|)$. Rotating by
   $45 degree$ turns diamonds into squares, which split per axis.
+- Bounce on cells $1..n$, off by one: $n - 1, n, n - 1$ has period
+  $2(n - 1)$; $n - 1, n, n, n - 1$ has period $2n$.
 - Spherical triangle with angles $alpha, beta, gamma$ on a sphere
   of radius $r$: area $r^2 (alpha + beta + gamma - pi)$.
 - Ellipse with foci at distance $2c$, points with
@@ -205,6 +238,16 @@ a line through it whose direction turns with the vertex.
   $1/2 integral rho(theta)^2 dif theta$. Between consecutive event
   angles (corners, switches between boundary curves) each piece
   is a triangle at $G$, or one plus a circular segment.
+- Steiner: the points within $r$ of a convex set $X$ have area
+  $"area"(X) + r "per"(X) + pi r^2$ and perimeter
+  $"per"(X) + 2 pi r$. The least perimeter of a region of area $A$
+  inside a convex polygon $K$, all its boundary counted: a disk,
+  $2 sqrt(pi A)$, if $A <= pi r_"in"^2$ ($r_"in"$ the inradius of
+  $K$). Otherwise $K$ with its corners rounded to radius $r$, that
+  is $K_(-r)$ (each edge moved in by $r$) widened by $r$, with
+  $"area"(K_(-r)) + r "per"(K_(-r)) + pi r^2 = A$ (decreasing in
+  $r$: bisect) and perimeter $"per"(K_(-r)) + 2 pi r$. This needs
+  $K_(-r_"in")$ to be a point, as when no two edges are parallel.
 - Green: $integral.double_D (Q_x - P_y) dif A =
   integral.cont P dif x + Q dif y$, counter-clockwise. A radial
   density $g(|p|)$ over a region:

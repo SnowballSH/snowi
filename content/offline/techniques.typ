@@ -128,6 +128,24 @@ for r in range(n + 1):
   basis, knapsack array): store each interval in $O(log q)$ nodes
   and run a DFS that inserts on entry and rolls back on exit
   (`offline/dynamic-connectivity`).]
+#fact[Dynamic MST][The MST weight after each of $q$ edge insertions
+  or weight changes, all known in advance (ties broken by index).
+  `solve(L, R, S)` handles states $L, dots, R - 1$: $S$ maps the
+  undecided edges present at state $L$ to their weights then, and
+  the edges that change at states $L + 1, dots, R - 1$ are pending.
+  Contract: Kruskal on $S$ and the pending edges, pending first;
+  every other edge it takes is in the MST of every state in the
+  range, so join it for good (rollback DSU) and add its weight (a
+  leaf's total is its answer). Reduce: Kruskal on the rest of $S$
+  without the pending edges; every edge it rejects is in no MST of
+  the range, so drop it. At most twice as many edges as pending
+  ones survive, so below the top call each level of the recursion
+  holds $O(q)$ edges. Before the right half, apply the changes of
+  states $L + 1, dots, "mid"$.
+  The leaves come in time order (in a segment tree over time too),
+  so a value decoded with the previous answer, such as a new weight
+  but not which edge changes, can be read just before the right
+  half that first holds its state.]
 #fact[Parallel binary search][Each query wants the first time (or
   the smallest value) at which its monotone condition holds, and a
   check needs the state after $t$ updates: run all binary searches

@@ -11,10 +11,27 @@ $d(n)$, $sigma(n)$ the number and the sum of the divisors of `n`.
   $r_i equiv r_j thick (mod gcd(m_i, m_j))$ for all pairs; a
   problem modulo $product p_i^(e_i)$ splits into one per
   $p_i^(e_i)$.]]
+#full[#fact[Modulo $2^k$][With unsigned $k$-bit wrap-around, an odd
+  `d` has an inverse `y`: from $y = d$, each step
+  $y <- y (2 - d y)$ doubles the correct low bits (4 steps for
+  $k = 32$, 5 for $k = 64$; $3^(-1) equiv$ `0xAAAAAAAB` modulo
+  $2^32$). If $d | x$, then $x\/d equiv x y$ even after `x`
+  wrapped, and for $0 <= x < 2^k$: $d | x$ iff
+  $x y mod 2^k <= floor((2^k - 1)\/d)$. Powers of 2 do not divide
+  out: $x mod 2^k$ of an even `x` gives $x\/2$ only modulo
+  $2^(k - 1)$, so an answer modulo $2^m$ that divides by $2^j$
+  needs `x` modulo $2^(m + j)$.]]
 
 === Orders and primitive roots
 #full[#fact[Order][For $gcd(a, m) = 1$: $op("ord")(a^k) = op("ord")(a) \/
-  gcd(k, op("ord")(a))$.]]
+  gcd(k, op("ord")(a))$.]
+#fact[Orders of maps][Modulo a prime $P$, an affine map
+  $z -> c z + d$ ($c != 0$), or a triangular matrix of size at
+  most $P$ with nonzero diagonal, has order dividing $P (P - 1)$:
+  a power $S^n$ of such a map $S$ depends on $n$ only through
+  $n mod (P (P - 1))$. $n mod (P - 1)$ is not enough ($z -> z + 1$
+  has order $P$), nor is size $P + 1$ (ones on and just above the
+  diagonal: order $P^2$).]]
 #fact[Carmichael][$lambda(m)$, the least `e` with
   $a^e equiv 1$ for all `a` coprime to `m`: $lambda(p^k) = phi(p^k)$
   for odd `p`, $lambda(2) = 1$, $lambda(4) = 2$,
@@ -35,6 +52,14 @@ $d(n)$, $sigma(n)$ the number and the sum of the divisors of `n`.
   $(2\/p) = 1$ iff $p equiv plus.minus 1 thick (mod 8)$.]
 #full[#fact[Reciprocity][For odd primes $p != q$, $(p\/q) (q\/p) = -1$
   iff `p` and `q` are both $3 mod 4$.]]
+#full[#fact[Roots modulo $p^e$][The number of `x` modulo $p^e$ with
+  $x^2 equiv a$ is $p^(floor(e\/2))$ if $p^e | a$. Otherwise write
+  $a = p^k u$ with $p divides.not u$: none for odd `k`, else
+  $p^(k\/2) N_(e - k) (u)$. For odd `p`, $N_j (u)$ is 2 if `u` is a
+  square modulo `p` and 0 if not; for $p = 2$, $N_1 = 1$,
+  $N_2 = 2 [u equiv 1 thick (mod 4)]$ and
+  $N_j = 4 [u equiv 1 thick (mod 8)]$ for $j >= 3$. For a composite
+  modulus, multiply over its prime powers (CRT).]]
 #fact[Sums of squares][$n = x^2 + y^2$ iff every prime
   $equiv 3 thick (mod 4)$ divides `n` an even number of times; there
   are $4 (d_1 (n) - d_3 (n))$ ordered signed pairs, $d_i$ counting
@@ -194,6 +219,21 @@ adds $d$ and $sigma$.]
   $g = (M n (n + 1) - h' - f')\/2$, $h = n M (M + 1) - 2 g' -
   2 f' - f$. Depth $O(log)$ like Euclid#cpp[; use `__int128`].]
 #full[
+#fact[Universal Euclid][For $p >= 0$ and $0 <= r < q$ let
+  $W(p, q, r, ell, U, R) = U^(c_1) R U^(c_2) R dots U^(c_ell) R$
+  with $c_x = floor((p x + r)\/q) - floor((p (x - 1) + r)\/q)$: walk
+  along $y = (p x + r)\/q$, writing $U$ when $y$ passes an integer
+  and $R$ at each integer $x$. In any monoid $W$ equals
+  $W(p mod q, q, r, ell, U, U^(floor(p\/q)) R)$ if $p >= q$. Else
+  let $m = floor((p ell + r)\/q)$ and $s = q - r - 1$: it is
+  $R^ell$ if $m = 0$, otherwise $R^(floor(s\/p)) U
+  W(q, p, s mod p, m - 1, R, U) R^(ell - floor((q m - r - 1)\/p))$.
+  $O(log)$ levels like Euclid, each with a few fast powers. With
+  $r = 0$ it is the sorted merge of the $i\/p$ ($U$) and the $j\/q$
+  ($R$), ties $U$ first. A node holding the counts of $U$ and $R$
+  and running sums, merged like a segment-tree node, gives sums of
+  $x^a y_x^b$ with $y_x = floor((p x + r)\/q)$; matrices give
+  products along the line.]
 #fact[Zeckendorf][Every $n >= 1$ is uniquely a sum of
   non-consecutive Fibonacci numbers $1, 2, 3, 5, 8, dots$; take the
   largest one $<= n$ greedily.]
@@ -215,7 +255,11 @@ adds $d$ and $sigma$.]
   one in their number of ones has
   $w_i = floor((q (i + 1) + theta)\/n) - floor((q i + theta)\/n)$
   for some $0 <= theta < n$: the first `i` letters hold
-  $floor((q i + theta)\/n)$ ones.]
+  $floor((q i + theta)\/n)$ ones. Conversely, for any real
+  $alpha in [0, 1]$, marking $i >= 1$ iff
+  $ceil(alpha i) > ceil(alpha (i - 1))$ puts $ceil(alpha n)$ marks
+  in $1, dots, n$ and $floor(alpha L)$ or $ceil(alpha L)$ in every
+  window of $L$ consecutive positions.]
 #fact[Continuants][The numerator $K(a_1, dots, a_n)$ of
   $[a_1; a_2, dots, a_n]$ satisfies $K(a_1, dots, a_n) =
   K(a_n, dots, a_1)$. A rational has exactly two expansions,

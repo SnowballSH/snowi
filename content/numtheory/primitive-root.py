@@ -32,7 +32,16 @@ Notes: Primitive roots modulo `n` exist iff `n` is 1, 2, 4,
   solutions. Cues: NTT roots of unity, discrete logs that turn
   products into sums (a product over a multiset becomes a
   convolution of exponents, UCup S4-21 J), counting `k`-th power
-  residues.
+  residues. Sums of powers: scaling every $x_i$ by $w$
+  multiplies $sum_i x_i^a$ by $w^a$, so the number of
+  $n$-tuples $x in (ZZ_p)^n$ with
+  $sum_i x_i^a equiv r thick (mod p)$ depends only on whether
+  $r = 0$ and on the class of $r$: its discrete log modulo
+  $d = gcd(a, p - 1)$. Label every residue by walking the powers
+  of `g`; adding a term is a $(d + 1)$-state linear map built
+  from the counts of `u` in class $i$ with $u + 1$ in class $j$
+  (cyclotomic numbers), then `poly/linear-rec` for huge $n$
+  (UCup S5-7 C).
 Source: Classic (Gauss); cp-algorithms "Primitive root".
 Status: stress-tested against brute-force orders
 """

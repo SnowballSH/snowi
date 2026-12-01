@@ -81,6 +81,23 @@ numbers of Counting formulas.
 - Composition $A(B(x))$ with $B(0) = 0$ substitutes a $B$-structure
   for every atom. Naive: Horner on truncated series,
   $O(n^2 log n)$ with NTT.
+- Cycles of blocks: if a block of $k$ consecutive positions has
+  $b_k$ choices ($B = sum_k b_k x^k$), a cycle of $N$ labelled
+  positions has $N [x^N] ln 1\/(1 - B) = [x^(N - 1)] B'\/(1 - B)$
+  tilings: $r$ blocks give $N\/r [x^N] B^r$, as each of them could
+  be the first. If $1 - B = product_i (1 - alpha_i x)$ this is
+  $sum_i alpha_i^N$; $B = x + x^2$ gives the Lucas numbers 1, 3, 4,
+  7, 11. Inclusion-exclusion over nonempty sets $S$ of forced cut
+  points, a gap running from a cut point to the next (length
+  $>= 1$, OGF $D$), sums $(-1)^(|S| + 1)$ times the product of the
+  gap weights to $N [x^N] ln(1 + D)$.
+- Iterates: if $Q = x + O(x^2)$ and $Q_m$ is $Q$ composed with
+  itself $m$ times, $[x^k] Q_m$ is a polynomial in $m$ of degree
+  $< k$: compute $Q_m mod x^(n + 1)$ for $m < n$ and interpolate
+  (`poly/lagrange`), also to huge $m$ or to $m = -1$ (the inverse).
+  $x\/(1 - c x)$ has the iterates $x\/(1 - m c x)$, and
+  $[x^n] f(x\/(1 - c x)) = sum_(k = 1)^n binom(n - 1, k - 1)
+  c^(n - k) f_k$ for $n >= 1$, one convolution.
 ]
 
 === Solving recurrences

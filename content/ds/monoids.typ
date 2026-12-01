@@ -181,6 +181,15 @@ T op(T a, T b) {
   due by $D^*$ are the ones it can replace. After removing a
   chosen job, an outside job fits iff it is due after the last
   tight $D$.
+- Questions about the tree itself (what a query on `[1, n]` split
+  at $floor((l + r)\/2)$ returns or visits, over all $[L, R]$): the
+  nodes at depth $d$ have lengths $floor(n\/2^d)$ and $ceil(n\/2^d)$
+  only, so there are $O(log n)$ distinct shapes; memoise by length
+  what ignores the offset. Count each $[L, R]$, $L < R$, at the
+  smallest node containing it, the only node containing it whose
+  middle it crosses (it crosses $R - L$ middles; this is the
+  highest). There the condition often splits as $f(L) = g(R)$
+  (sort or hash).
 - Cues: "after each update, print the answer", "first position
   where ...", "the sign of a huge sum" (saturating maps),
   "minimum deletions so that ..." on substrings (automaton DP as

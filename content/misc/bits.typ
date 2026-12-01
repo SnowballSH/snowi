@@ -114,6 +114,16 @@ for (ull x = (1ULL << k) - 1; x < 1ULL << n; x = next_comb(x)) {}",
   Largest first, into any bin with room, is optimal: powers of two
   up to $2^l$ with total at least $2^l$ contain a subset summing to
   exactly $2^l$.
+- $[l, r] xor k$, the set of $y xor k$ for $l <= y <= r$, is a union
+  of at most $B$ ranges for $B$-bit values (exhaustive for
+  $B <= 8$, not proven; reached). Split $[l, r]$ into
+  aligned blocks $[c 2^j, (c + 1) 2^j)$ as a segment tree does (at
+  most $2 B - 2$ for $B >= 2$); XOR by $k$ maps such a block to the
+  aligned block that starts at $(c 2^j) xor k$ with the low $j$
+  bits cleared, and adjacent images merge. In the binary trie,
+  $[0, m]$ is the path to $m$ plus the left sibling subtree at every
+  level where the path goes right, and XOR by $k$ swaps the two
+  children on the levels of the set bits of $k$.
 - "Choose numbers so that a bitwise expression is extreme":
   decide bits from the highest down greedily, keeping the
   candidates (or a trie node) that can still reach the prefix.

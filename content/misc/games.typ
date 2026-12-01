@@ -89,9 +89,42 @@
 - Games with chance: value of a chance node = probability-weighted
   average; a cycle in the states gives an equation (solve it) or
   value iteration until changes are below $10^(-12)$.
+- Remoteness (Steinhaus): $r = 0$ if the mover cannot move, else
+  $r = 1 +$ the least even child $r$ if there is one, else
+  $1 +$ the largest child $r$. The mover wins iff $r$ is odd, and
+  $r$ is the length of play when the winner hurries and the loser
+  stalls. Nim with total $T$ and XOR $X$: $r = T$ if $X = 0$, else
+  $1 + T - max_i (a_i - (a_i xor X))$.
+- Every move succeeds with probability $s > 0$, the same for all
+  moves, and otherwise passes the turn: the mover wins with
+  $W = (1 - s min W_"child") \/ (2 - s)$, so the best move is the
+  one remoteness picks and $W = (1 - (-s \/ (2 - s))^r) \/ 2$, with
+  $r$ the remoteness of the game without failures.
+- Zero-sum game with mixed strategies (simultaneous moves, or the
+  opponent sees your probabilities but not your draw): over your
+  mix $x$, maximise $v$ with $sum_i x_i A_(i j) >= v$ for every $j$
+  and $sum_i x_i = 1$ by LP (`linalg/simplex`), after adding a
+  constant to $A$ so that $v > 0$; the dual prices of the $j$
+  constraints are the opponent's best mix.
 - Players collect points (both play optimally): with $f(s)$ the
   mover's points minus the other's from $s$ on,
   $f(s) = max("gain" - f(s'))$ over moves $s -> s'$.
+- A fixed, huge number $N$ of alternating moves, scored at the
+  end: the value tables (max or min over the moves, built
+  backwards) take only score values, so the two-move step is
+  eventually periodic. The cycle can be as long as an lcm of the
+  move graph's cycle lengths, so this is fast only with a proven
+  small bound $s$ on where it starts (in moves) and its length $l$
+  (in two-move steps, or a multiple of it): for $N >= s$ use
+  $s + ((N - s) mod 2 l)$ moves. Clamping $N$ with its parity is
+  right only if $l = 1$. Maps built from max and min commute with
+  thresholds, $[f(a) >= t] = f([a >= t])$, so the bound needs
+  proving on 0/1 scores only: the start is the latest and the
+  length the lcm over all $t$ (0-1 principle in _Constructive
+  problems and invariants_). If every move can be undone and every
+  position has one, the value for $N >= 1$ is that for
+  $2 - (N mod 2)$ moves: each player undoes every later move of the
+  other.
 - Hidden information that the opponent need not commit to (a
   hider that only has to stay consistent with the answers): play
   against the set of positions still possible; the hider becomes

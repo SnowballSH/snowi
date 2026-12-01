@@ -162,6 +162,12 @@ small inputs, $n = 1, 2, 3$ included.
   ordered with no two equal neighbours iff
   $c_x - ("len" - c_x) + [L = x] + [R = x] <= 1$ for every value
   $x$, with $c_x$ its count and len the multiset's size.
+- At most $L$ equal items in a row: possible iff
+  $c <= L (n - c + 1)$, with $c$ the largest count among the $n$
+  items. Build it with that value in $B = ceil(c \/ L)$ runs and
+  the other items, grouped by value, dealt round-robin into the
+  gaps after runs $1, dots, B$: a value puts at most
+  $ceil(c_v \/ B) <= L$ adjacent items into one gap.
 - Almost-solution, then repair: meet every local constraint (a
   perfect matching, degrees mod $k$), then fix the global one
   (merge the cycles into one, fix the total parity) by small
@@ -171,6 +177,13 @@ small inputs, $n = 1, 2, 3$ included.
 - Periodic blocks: tile with a small gadget, then fix the borders
   and small $n$ separately; most wrong answers come from $n <= 3$
   or odd sizes.
+- Hamiltonian path by search (a knight's tour): go to the unvisited
+  neighbour with the fewest unvisited neighbours (Warnsdorff), with
+  no backtracking. Ties matter: break them at random and restart
+  when stuck. From a corner of an $n times n$ board,
+  $5 <= n <= 60$, a try finds a knight's tour with probability over
+  $1\/2$; plain backtracking with a fixed move order already takes
+  over $2 dot 10^5$ steps at $6 times 6$ for most orders.
 - Exactly $k$: use gadgets whose contributions add up and take the
   largest that fits ($binom(m, 2)$, powers of two), a bitset
   subset sum over the gadget sizes, or independent gadgets whose
@@ -212,10 +225,14 @@ small inputs, $n = 1, 2, 3$ included.
   below the total number of questions, signals this: a perfect
   binary tree of depth $d$ with hidden inner labels takes $d$
   parent-set queries, not $d (d + 1) \/ 2$ as one level at a time.
-- Interactive, adaptive judge: a deterministic strategy whose
-  transcript is injective in the hidden object cannot be beaten:
-  the replies fit some object, and they are then that object's own
-  transcript, query count included.
+- Interactive, adaptive judge: a deterministic strategy that is
+  right within the limit for every fixed hidden object cannot be
+  beaten: the replies fit some object, and they are then that
+  object's own transcript, query count included. So its answer
+  holds for every object that fits the replies (an order valid for
+  all of them; no need to identify the object). A strategy that is
+  right only with high probability, or within the limit only on
+  average, can be beaten.
 - "Minimise $d$" with tiny answers: prove $d <= c$ by a
   construction, then characterise $d = 1$, $d = 2$, ... one by one.
 - Two runs (encode, then decode after the judge shuffles or
@@ -226,6 +243,11 @@ small inputs, $n = 1, 2, 3$ included.
   for members, `)` for the rest), match them greedily left to
   right and add the last unmatched `)`. The decoder runs the same
   matching on the new set and outputs the bottom of the stack.
+  A forest on $n$ vertices survives any renumbering with labels in
+  $[1, 2 n]$: write its DFS as brackets and label each vertex by
+  the position of its `(`. The decoder reads every position that is
+  not a label as `)` and replays with a stack: at a `(` the top is
+  the parent, and an empty stack starts a new tree.
 - Hat guessing: a guess that is a linear function of the visible
   colours is right iff a linear form of the whole configuration
   vanishes. Over $FF_q$, give $q + 1$ people pairwise
@@ -431,6 +453,13 @@ transitive, and cross-multiply instead of dividing.
   have no valid move left: another order can skip a state that has
   one. Sorting a root path equals sorting each prefix in turn, top
   to bottom, so such operations split into single-vertex insertions.
+- Rotor-router: a vertex sends its visitors to its $d$ exits in a
+  fixed cyclic order (a switch that flips at every pass). Of $c$
+  visitors, exit $t = 0, 1, dots$ (counted from the next one) gets
+  $ceil((c - t) \/ d)$, whatever the order of arrivals. On a DAG
+  push the counts in topological order: $O(n + m)$ for any number
+  of walkers, and the number of moves is the sum of the counts at
+  the non-sinks.
 
 ]
 === Scheduling
@@ -460,6 +489,14 @@ transitive, and cross-multiply instead of dividing.
   item whose next request is farthest away (Belady); this
   minimises the misses.
 - Unit jobs with deadlines and profits: _Matroids_.
+- Threshold jobs: job $i$ needs the current value $v >= a_i$ and
+  then sets $v <- v + b_i$ (money, health, free cells). If some
+  order does every job, so does this one: the gains ($b_i >= 0$)
+  by increasing $a_i$, then the losses by decreasing $a_i + b_i$
+  (swap neighbours). A floor $v >= 0$ after each job is
+  $a_i <- max(a_i, -b_i)$. Most jobs: take every gain that fits,
+  then a knapsack over the losses in that order, $"dp"[k]$ = the
+  largest $v$ left after $k$ of them.
 
 === Intervals and circles
 - The largest number of pairwise disjoint intervals equals the

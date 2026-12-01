@@ -70,7 +70,13 @@ $S(n, k)$ and $c(n, k)$ are Stirling numbers of the second and
   p(n - g_(-k)))$, $g_k = k (3k - 1)\/2$, $p(m < 0) = 0$. Exactly
   $k$ parts:
   $p_k (n) = p_(k - 1) (n - 1) + p_k (n - k)$. Distinct parts and
-  odd parts are equinumerous.]
+  odd parts are equinumerous.#full[ In an $a times b$ box (at most
+  $a$ parts, each at most $b$) $k$ has $[q^k] binom(a + b, a)_q$
+  partitions, $binom(a + b, a)_q =
+  product_(i = 1)^a (1 - q^(b + i)) \/ (1 - q^i)$. The $c$-subsets
+  of ${1, dots, ell}$ with sum $w$ match the partitions of
+  $w - c (c + 1) \/ 2$ in a $c times (ell - c)$ box (subtract $i$
+  from the $i$-th smallest).]]
 
 === Twelvefold way
 #block(breakable: false)[
@@ -94,7 +100,9 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
 #fact[Eulerian][$A(n, k)$: permutations with $k$ descents.
   $A(n, k) = (k + 1) A(n - 1, k) + (n - k) A(n - 1, k - 1)$; rows 1;
   1 1; 1 4 1; 1 11 11 1; 1 26 66 26 1. Worpitzky:
-  $x^n = sum_k A(n, k) binom(x + k, n)$.]
+  $x^n = sum_k A(n, k) binom(x + k, n)$.#full[ Euler:
+  $sum_(m >= 0) (m + 1)^n x^m = A_n (x) \/ (1 - x)^(n + 1)$ with
+  $A_n (x) = sum_k A(n, k) x^k$, so a row is one convolution.]]
 #fact[Position bounds][Permutations with $p_i <= b_i$ for all $i$:
   cap the $b_i$ at $n$ and sort them ascending, then
   $product_(i = 1)^n max(0, b_((i)) - i + 1)$ (fill the tightest
@@ -104,6 +112,24 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
   prefix maximum iff it goes in front (1 of $n - x + 1$ places). So
   a given set $S in.rev n$ of prefix-maximum values has
   $product_(x in.not S) (n - x)$ permutations.]
+#full[#fact[Sum thresholds][The pairs $a_u + a_w <= S$ form a
+  threshold graph. Sort the values; if the smallest and the largest
+  left have $a_"lo" + a_"hi" <= S$, the smallest is joined to all
+  others left, else the largest to none; remove it and repeat.
+  Inserted in the reverse order, every value is joined to all
+  earlier ones or to none, so an insertion DP over the gaps counts
+  the orders by their number of adjacent pairs with sum $<= S$.
+  With $G_m (x)$ counting the orders of the first $m$ inserted
+  values by that number and $H_m = G_m \/ (1 - x)^(m + 1)$, so
+  $H_1 = 1 \/ (1 - x)^2$, a value joined to all does
+  $H <- (x^2 H)'$ and one joined to none $H <- H'$: each step moves
+  every coefficient one place and multiplies the new $[x^i]$ by
+  $i + 1$ (for descents, inserting $n + 1$ does $H <- (x H)'$:
+  Euler). So $[x^i] H_m = f_m (i)$ with $f_1 (i) = i + 1$ and
+  $f_m (i) = (i + 1) f_(m - 1) (i - 1)$ if the $m$-th inserted
+  value is joined to all, $(i + 1) f_(m - 1) (i + 1)$ if to none:
+  evaluate this product of linear factors at $i < n$ (multipoint,
+  $O(n log^2 n)$), then $G_n = (1 - x)^(n + 1) H_n mod x^n$.]]
 #fact[Hook length][Standard Young tableaux of shape $lambda$:
   $f^lambda = n! \/ product "hook"(c)$, the hook of cell $c$ being $c$,
   the cells right of it in its row and below it in its column.

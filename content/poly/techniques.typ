@@ -64,6 +64,20 @@ product = q[0] if q else [1]",
   each block returns its product $F$ and its weighted sum $H$;
   merge $F = F_L F_R$, $H = H_L + F_L H_R$. $O(D log^2 D)$ for
   total degree $D$.
+- The transpose, $q_t = sum_i a_i [x^i] product_(j < t) P_j$ for
+  every $t$, also in $O(D log^2 D)$. Recurse on $[l, r]$ with a
+  vector $a$ such that $q_t = sum_i a_i [x^i] product_(l <= j < t)
+  P_j$ there: the left half $[l, m]$ keeps $a$, the right half gets
+  the correlation $a'_i = sum_s g_s a_(s + i)$ with
+  $g = P_l P_(l + 1) dots P_m$ (a product tree), a leaf $t$ gives
+  $q_t = a_0$, and $a$ needs only $1 + sum_(l <= j < r) deg P_j$
+  entries. Falling moments
+  $Q_k = sum_u X_u^(underline(k)) = k! sum_u binom(X_u, k)$ for all
+  $k <= n$: $P_j = x - j$ and $a$ the power sums
+  $a_i = sum_u X_u^i$, from
+  $ln product_u (1 - X_u z) = -sum_(i >= 1) a_i z^i \/ i$ ($a_0$ is
+  the count). $X_u$ may be huge: only $X_u mod p$ matters while
+  $k < p$.
 
 ]
 

@@ -58,6 +58,23 @@ matrix can have different ranks over $FF_2$ and over $RR$.
   chosen $a_i$.
 - Vandermonde: $det(x_i^j)_(0 <= i, j < n) = product_(i < j)
   (x_j - x_i)$, nonzero iff the $x_i$ are distinct.
+- Frieze rule: $A_1, dots, A_N$ between fixed ends
+  $A_0 = A_(N + 1) = 1$, all starting at 1, each updated once per
+  round in a fixed order by $A_j <- (A_(j - 1) A_(j + 1) + 1) \/ A_j$:
+  every division is exact, and after $N + 3$ rounds all values are
+  1 again (Conway-Coxeter). Closed form for any order: start with
+  $w_0, w_1, w_2 = (1, 0), (0, 1), (-1, 1)$ and
+  $(b_1, a_1) = (0, 2)$. For $j = 2, dots, N + 1$ one index moves
+  and the other stays: if $j$ is updated after $j - 1$ in a round
+  (always for $j = N + 1$), $a_j = a_(j - 1) + 1$ with
+  $w_(a_j) = w_(a_j - 1) - w_(b_j)$; else $b_j = b_(j - 1) - 1$
+  with $w_(b_j) = w_(b_j + 1) - w_(a_j)$. After $K$ rounds
+  $A_j = det(w_(b_j + K), w_(a_j + K))$, with
+  $w_(i + N + 3) = -w_i$ beyond the $N + 3$ built vectors. The rule
+  is Plücker's $det(a, c) det(b, d) = det(a, b) det(c, d) +
+  det(a, d) det(b, c)$. Each step multiplies the pair
+  $(w_b | w_a)$ by $mat(1, -1; 0, 1)$ or $mat(1, 0; -1, 1)$:
+  prefix products, so a segment tree follows changes of the order.
 ]
 - The permanent is hard in general, but mod 2 it equals the
   determinant.
@@ -114,6 +131,20 @@ matrix can have different ranks over $FF_2$ and over $RR$.
   forms are equal: hash that form to compare spans. For a fixed
   right end `r`, the spans of `a[l..r]` take at most $B + 1$
   distinct values over all `l` (`PrefixXorBasis`).
+- Cyclic 0/1 strings of length $n$ are polynomials modulo
+  $x^n - 1$ over $FF_2$: XOR is $+$ and rotating by $k$ is
+  $times x^k$, so $s xor "rot"_k (s) = (1 + x^k) s$. Mod 2,
+  $(1 + x)^(2^j) = 1 + x^(2^j)$, and $(1 + x)^i$ has its ones at the
+  $j$ whose bits are a subset of those of $i$ (Lucas). For
+  $n = 2^a$, $x^n - 1 = (1 + x)^n$: repeating
+  $s <- s xor "rot"_1 (s)$ reaches 0 within $n$ steps, and the
+  multiples of $(1 + x)^i$ form a subspace of size $2^(n - i)$
+  closed under rotation. So XORing the patterns
+  $Q_i = Q_(i + 1), (1 + x)^i, Q_(i + 1)$ in turn ($Q_n$ empty)
+  zeroes any string even if it is rotated unseen before every XOR:
+  $2^n - 1$ steps ($2^(n - 1) - 1$, with $Q_(n - 1)$ empty, if all
+  ones also wins). For any $n$, with $2^a$ the largest power of 2
+  dividing $n$, exactly the strings with period $2^a$ reach 0.
 ]
 
 #full[
@@ -151,6 +182,25 @@ matroids) by random lifting in Matroids.
   the count is $P(n - 1, m - 1)^2 - P(n, m - 2) P(n - 2, m)$.
   Weighted paths work the same way (products of edge weights); the
   $k times k$ matrix of path counts comes from binomials or a DP.
+
+=== Laplacian systems
+#fact[Electrical flow][In a connected graph, among real flows
+  (either direction on each edge) that deliver $t_v$ to every $v != s$ from a free source $s$,
+  $sum_e L_e^2 \/ c_e$ is least for
+  $L_(u -> v) = c_(u v) (phi_v - phi_u)$, where $"Lap" phi = t$ on
+  the vertices other than $s$ and $phi_s = 0$ ($"Lap"$: conductance
+  sums on the diagonal, $-c_(u v)$ off it, parallel edges added).
+  The least cost is $sum_v t_v phi_v$ (Thomson); with one unit to
+  $v$ it is the effective resistance between $s$ and $v$.]
+- Removing a vertex $v$ is the star-mesh transform (a Schur
+  complement). With $S_v$ the sum of the conductances at $v$ ($s$
+  included), any two neighbours $a, b$ of $v$ gain conductance
+  $c_(v a) c_(v b) \/ S_v$, each $t_a$ gains $t_v c_(v a) \/ S_v$,
+  and the cost gains $t_v^2 \/ S_v$. Take $S_v$ as the sum of the
+  current conductances, never an old diagonal minus updates: all
+  terms stay positive and doubles keep almost all digits (GTH).
+  Removing a vertex of least current degree each time, trees and
+  series-parallel graphs only ever remove degree $<= 2$.
 ]
 
 === Matrix powers
