@@ -52,7 +52,8 @@ template<class T> vector<P<T>> convex_hull(vector<P<T>> pts) {
   vector<P<T>> h(2 * sz(pts));
   int k = 0;
   rep(it, 0, 2) {
-    for (int s = k; P<T> p : pts) {
+    int s = k;
+    for (P<T> p : pts) {
       while (k >= s + 2 && h[k - 2].cross(h[k - 1], p) <= 0)
         k--;
       h[k++] = p;

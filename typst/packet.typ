@@ -217,8 +217,8 @@
 
     block(below: 0.6em)[
       #text(size: 13pt, weight: "bold", title) \
-      #text(fill: muted)[Generated from source. Each item shows its file and the
-      first 6 hex digits of its typing hash (see Contest setup).]
+      #text(fill: muted)[Copy the code below each file name. The blocks with a
+      left border show how to use it. See Contest setup to check the typing hash.]
     ]
     let sections = manifest
       .sections

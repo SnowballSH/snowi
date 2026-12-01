@@ -1,13 +1,12 @@
 /**
  * Title: Modular integer
  * Description: Integer modulo `MOD` with `+ - * /`, unary minus,
- *   `^` for powers (a negative exponent inverts first), `inv()`, `==`
- *   and stream output. Everything except output is `constexpr`, so
- *   small tables (up to about $10^4$ entries) can be built at compile
- *   time.
- * Precondition: `MOD` prime (for `/`, `inv` and negative powers) and
- *   below $2^31$, so products fit in `ll`. The constructor takes any
- *   `ll`, negative too.
+ *   `^` for powers (a negative exponent inverts first), `inv()`,
+ *   `==`, `!=`, and stream output. The arithmetic is `constexpr`,
+ *   so you can build small tables at compile time.
+ * Precondition: $2 <= "MOD" < 2^31$, so products fit in `ll`. For
+ *   division, inverses, and negative powers, use prime `MOD` and
+ *   invert only nonzero values. The constructor accepts any `ll`.
  * Time: $O(1)$; `/` and `inv` take $O(log "MOD")$, `^` takes
  *   $O(log |e|)$.
  * Usage:
@@ -29,10 +28,10 @@
  *   for (int k : {1, 2, 3}) s += Mint(k).inv(); // 1 + 1/2 + 1/3
  *   assert(s * 6 == 11);
  * Notes: `^` binds more weakly than `+`, `*` and even `==`: always
- *   write `(a ^ e)` in parentheses. `x / 0` silently gives 0. Read
- *   input into an `ll` and convert; compare with `.x` for `<`. Build
- *   big tables at run time: a compile-time factorial table of
- *   $2 dot 10^5$ entries takes g++ 15 s and 1.2 GB to compile.
+ *   write `(a ^ e)` in parentheses. Read input into an `ll` and
+ *   convert. Compare the residues with `.x` if you need an order.
+ *   Build large tables at run time. Computing $2 dot 10^5$ modular
+ *   factorials at compile time takes g++ 15 s and 1.2 GB.
  * Source: kactl ModularArithmetic (CC0), AtCoder Library modint
  *   (CC0).
  * Status: stress-tested against `ll` arithmetic, constexpr checked
@@ -60,13 +59,21 @@ struct Mint {
   friend constexpr M operator/(M a, M b) { return a /= b; }
   constexpr M operator-() const { return M() - *this; }
   constexpr M operator^(ll e) const {
-    if (e < 0) return inv() ^ -e;
+    if (e < 0) {
+      M b = inv();
+      return b * (b ^ -(e + 1)); // -e can overflow
+    }
     M r = 1, b = *this;
     for (; e; e >>= 1, b *= b)
       if (e & 1) r *= b;
     return r;
   }
   constexpr M inv() const { return *this ^ (MOD - 2); }
-  constexpr bool operator==(const M&) const = default;
+  friend constexpr bool operator==(M a, M b) {
+    return a.x == b.x;
+  }
+  friend constexpr bool operator!=(M a, M b) {
+    return !(a == b);
+  }
 };
 ostream& operator<<(ostream& o, Mint a) { return o << a.x; }

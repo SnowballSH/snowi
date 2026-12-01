@@ -126,6 +126,7 @@ int main() {
   CHECK_EQ(linear_rec({7}, {0}, 1), 0LL);
   CHECK_EQ(linear_rec({0, 1}, {1, 1}, 90), 2'880'067'194'370'816'120 % MOD);
   CHECK_EQ(linear_rec({0, 1}, {2, -1}, (ll)1e18), (ll)1e18 % MOD);
+  CHECK_EQ(linear_rec({0, 1}, {2, -1}, LLONG_MAX), LLONG_MAX % MOD);
   CHECK_EQ(linear_rec({1, 1}, {-1, 0}, 10), MOD - 1);
   CHECK_EQ(linear_rec({-3}, {1}, 0), MOD - 3);
   // Large: order 500 from 1010 terms, then far ahead.

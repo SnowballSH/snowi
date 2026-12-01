@@ -51,10 +51,9 @@ by the mop-up (15 applied there, 47 already stated by then, 1 rejected as
 too elementary). Every one of the 474 problems appears in an area report,
 and every one maps to a cue row.
 
-Review: 58 confirmed findings in the notes (1 high, 17 medium, 40 low),
-all fixed except one that belonged to another file and was fixed there.
-The high one: the best rational approximation with a bounded denominator
-is the last convergent *or a semiconvergent*, not truncation alone.
+The review found and fixed 58 issues in the notes (1 high, 17 medium,
+40 low). The best rational approximation with a bounded denominator
+can be either the last convergent within the bound or a semiconvergent.
 
 Known gap: none recorded. A fact the DP area could not verify (the
 rectilinear Steiner tree on a rectangle boundary, S5-1 M) was later added to

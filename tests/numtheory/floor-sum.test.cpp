@@ -55,9 +55,14 @@ int main() {
       rem += (a * x + b) % m, cnt += (a * x + b) % m < c;
     }
     CHECK_EQ(F, pts);
-    CHECK_EQ(a * (n * (n - 1) / 2) + b * n - m * F, rem);
-    CHECK_EQ(F - floor_sum(n, m, a, b - c), cnt);
+    CHECK((L)a * n * (n - 1) / 2 + (L)b * n - (L)m * F == rem);
+    ll A = (a % m + m) % m, B = (b % m + m) % m;
+    CHECK_EQ(floor_sum(n, m, A, B) - floor_sum(n, m, A, B - c), cnt);
   }
+  ll a = M - 2, b = LLONG_MIN, c = M / 2;
+  ll F = floor_sum(M, M, a, b), B = (b % M + M) % M;
+  CHECK((L)a * M * (M - 1) / 2 + (L)b * M - (L)M * F == (L)M * (M - 1) / 2);
+  CHECK_EQ(floor_sum(M, M, a, B) - floor_sum(M, M, a, B - c), c);
 
   elapsed();
   ll acc = 0;

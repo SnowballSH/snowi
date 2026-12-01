@@ -125,9 +125,10 @@ int main() {
   auto divisors = [](ll n) {
     vector<ll> divs = {1};
     ll last = 0;
-    for (int from = 0, to; ll p : factor(n)) {
+    int from = 0;
+    for (ll p : factor(n)) {
       if (p != last) from = 0, last = p;
-      to = sz(divs);
+      int to = sz(divs);
       rep(i, from, to) divs.push_back(divs[i] * p);
       from = to;
     }

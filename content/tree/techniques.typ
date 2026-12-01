@@ -87,8 +87,8 @@ for i in range(n - 1, -1, -1):  # children before parents
   every diameter holds a center. ]Joining two trees by an edge of
   length $w$ between their centers (vertices of least eccentricity
   $r$) gives the smallest diameter, $max(D_1, D_2, r_1 + w + r_2)$;
-  unweighted, $r = ceil(D \/ 2)$.#full[ The centers are the middle
-  one or two vertices of every diameter.]]
+  For an unweighted tree, $r = ceil(D \/ 2)$.#full[ Its centers
+  are the middle one or two vertices of any diameter.]]
 #fact[Centroid][With weights $w >= 0$ on the vertices, a vertex
   whose removal leaves parts of weight at most $W \/ 2$ minimises
   $sum_x w_x d(x, v)$ (unit weights: the sum of distances).]

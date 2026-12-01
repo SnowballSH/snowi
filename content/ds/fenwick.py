@@ -3,7 +3,8 @@ Title: Fenwick tree
 Description: Point add and prefix sums. `lower_bound(s)` returns
   the smallest `i` whose prefix sum over `[0, i]` is at least `s`:
   `n` if none is, `-1` if `s <= 0`.
-Precondition: 0-indexed. `lower_bound` needs all values `>= 0`.
+Precondition: 0-indexed. `add(n, delta)` does nothing.
+  `lower_bound` needs all values `>= 0`.
 Time: $O(log n)$ per operation.
 Usage:
   fw = Fenwick(n)

@@ -66,17 +66,18 @@ is longer and its 25 pages fill first.
 ## Tests
 
 Every snippet has a stress test per language against an independent
-brute force. C++ tests build with ASan, UBSan and libstdc++ assertions
-(full `_GLIBCXX_DEBUG` combined with ASan was about 300 times slower);
+brute force. C++ tests build in GNU C++17 mode with ASan, UBSan and
+libstdc++ assertions (full `_GLIBCXX_DEBUG` with ASan was about 300
+times slower).
 `<bits/stdc++.h>` is precompiled once per flag set. ASan's fake stacks are
 off (they made small calls about 1000 times slower). Rebuilds are decided
 by content hashes, so restoring a file after a mutation check rebuilds.
 The box is shared and memory-limited: at most one sanitized compile runs
 at a time across all test runs (a file lock), and every test runs in a
-transient systemd scope capped at 1.5 GB, so a runaway mutant dies alone. PyPy tests load
-snippets with `testlib.load`, which executes the files and their declared
-dependencies into one namespace, exactly as pasting them would. Python
-`Example` fields are doctests.
+transient systemd scope capped at 1.5 GB. PyPy tests load snippets and
+their declared dependencies into one namespace, as when you paste them
+into one file. Python `Example` fields are written as doctests. The build
+prints them as Python code with the expected output in comments.
 
 ## Style
 

@@ -1,9 +1,10 @@
 """
 Title: Gaussian elimination (real)
-Description: The mod p version in floats, with partial pivoting.
-Precondition: `a` is `n x m` with any `n`, `m`, entries of moderate
-  size: `eps` is an absolute threshold below which a pivot counts as
-  zero.
+Description: Row-reduce a real matrix, solve `a * x = b`, or
+  compute a determinant. Uses partial pivoting.
+Precondition: `a` is `n x m`. For `solve_real`, give `b` length
+  `n` and pass `m` explicitly. For `det_real`, use a square matrix.
+  A pivot of magnitude at most `eps` counts as zero.
 Time: $O(n m min(n, m))$; in PyPy $n = m = 300$ takes about 0.25 s,
   $n = m = 500$ about 1 s.
 Usage:
@@ -12,8 +13,9 @@ Usage:
   piv = gauss_real(a, m)[0]  # last: in place, a becomes its RREF
 Tweak: Exact answers on small inputs: pass `Fraction` entries and
   `eps=0` to any of the three functions (free variables come back
-  as `0.0`). Badly scaled input: divide each row by its largest
-  entry first, or pass a larger `eps`.
+  as `0.0`). For badly scaled equations, divide each nonzero row
+  and its right-hand side by the largest absolute coefficient
+  in that row.
 Example:
   >>> solve_real([[2.0, 1.0], [1.0, 3.0]], [4.0, 7.0], 2)
   (1, [1.0, 2.0])

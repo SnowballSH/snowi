@@ -2,8 +2,9 @@
 
 === Borders and periods
 #fact[Powers][`s` is a power iff its smallest period
-  $p < n$ divides $n$ ("abaab", $p = 3$, is not); `s` equals its
-  rotation by $k$ iff it is a power of `s[0, gcd(k, n))`.]
+  $p < n$ divides $n$ ("abaab" has period 3 but is not a power).
+  Rotation by $k$ leaves `s` unchanged exactly when `s` repeats
+  its first $gcd(k, n)$ characters, possibly just once.]
 #fact[Fine-Wilf][Periods $p, q$ with $p + q - gcd(p, q) <= n$ make
   $gcd(p, q)$ a period. So every period $q <= n - p$ is a multiple
   of the smallest period $p$. Tight: "abaaba" has periods 3 and 5
@@ -71,8 +72,9 @@
   alignment at $i$ matches iff
   $sum_j p_j t_(i+j) (p_j - t_(i+j))^2 = 0$: expand into three
   convolutions with `p` reversed. Doubles lose exactness for large
-  $n$; use NTT modulo a prime $q$ with random letter values
-  instead (a false match has probability at most $4\/q$).
+  $n$. For NTT, use a prime $q > |p|$ and choose each letter's
+  value independently and uniformly modulo $q$. A false match
+  then has probability at most $4\/q$ at each alignment.
   Mismatch counts for all alignments: one 0/1 convolution per
   letter.]
 

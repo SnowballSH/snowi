@@ -48,13 +48,14 @@ module docstring. The fields are the same in both languages:
 ```cpp
 /**
  * Title: Segment tree
- * Description: Point assign, range query over a monoid. Also finds
- *   the largest `r` with `pred(query(l, r))` true.
+ * Description: Set a point and query a range over a monoid.
+ *   `max_right` finds the largest `r` with `pred(query(l, r))` true.
  * Precondition: `op` is associative and `e` is its identity.
  * Time: $O(log n)$ per operation.
  * Usage:
- *   SegTree st(n);
- *   st.set(i, 5); st.query(l, r); // [l, r)
+ *   SegTree st(vector<ll>{3, 1, 4});
+ *   st.set(1, 5);
+ *   ll sum = st.query(0, 2); // 8 over [0, 2)
  * Tweak: For range sum use `T = ll`, `e = 0`, `op = a + b`.
  * Example:
  *   ...longer example, printed only in the full packet...
@@ -68,11 +69,13 @@ module docstring. The fields are the same in both languages:
 ```python
 """
 Title: Segment tree
-Description: Point assign, range query over a monoid.
+Description: Set a point and query a range over a monoid.
 Time: $O(log n)$ per operation.
 Usage:
-  st = SegTree([0] * n, max, -INF)
-  st.set(i, 5); st.query(l, r)  # [l, r)
+  from operator import add
+  st = SegTree([3, 1, 4], add, 0)
+  st.set(1, 5)
+  total = st.query(0, 2)  # 8 over [0, 2)
 Example:
   >>> st = SegTree([3, 1, 4], max, -1)
   >>> st.query(0, 2)
@@ -90,7 +93,7 @@ Status: stress-tested against brute force
 | Usage | yes | both | Code (verbatim, monospace). The minimal calls. |
 | Tweak | no | both | How to change types, monoids, the modulus. |
 | Uses | no | both | Other items this depends on, e.g. `ds/dsu`. C++ local includes are added automatically. |
-| Example | no | full | Code. In Python, `>>>` lines are run as doctests. |
+| Example | no | full | Code. Write Python examples as doctests. The packet drops the prompts and shows expected results as comments. |
 | Notes | no | full | Pitfalls, recognition cues, variants. |
 | Source | no | full | Where the idea comes from. |
 | Status | yes | never | How it is verified. |
@@ -105,12 +108,12 @@ Text fields are plain text with two kinds of markup: `` `code` `` spans and
 
 ## Code style
 
-- Lines are at most 64 characters, including in Usage and Example. The
+- Printed lines are at most 64 characters, including in Usage and Example. The
   packet layout fits exactly 64 monospace characters per column.
 - Run `make format`. C++ follows `.clang-format`: 2-space indent, short
   blocks on one line. Python follows `ruff.toml`: 2-space indent.
-- C++ targets g++ 13 with `-std=gnu++20`. Snippets assume the contest
-  template (`content/contest/template.cpp`): `bits/stdc++.h`,
+- C++ targets GNU C++17 (`-std=gnu++17`), tested with g++ 13.
+  Snippets assume `content/contest/template.cpp`: `bits/stdc++.h`,
   `using namespace std`, `rep`, `all`, `sz`, `ll`, `pii`, `vi`.
   Use other snippets with `#include "../ds/dsu.hpp"`; the include is not
   printed, the dependency is listed instead.
@@ -137,7 +140,7 @@ sanity check.
 - C++: `#include "../testlib.hpp"` then the snippet. `testlib.hpp`
   provides the template prelude, `rnd(lo, hi)`, `rnd_vec`, `CHECK(cond)`
   and `CHECK_EQ(a, b)`. Print one summary line, return 0 on success.
-  Tests compile with `-std=gnu++20 -O1 -g -Wall -Wextra -Wshadow
+  Tests compile with `-std=gnu++17 -O1 -g -Wall -Wextra -Wshadow
   -Wno-unused-function -fsanitize=address,undefined
   -fno-sanitize-recover=all -D_GLIBCXX_ASSERTIONS` (warnings fail the
   build) and must finish in about 10 seconds.

@@ -10,7 +10,7 @@
  *   tree height, $O(log n)$ expected (about 60 for $n = 10^6$).
  * Usage:
  *   Treap tr;
- *   tr.insert(i, v); tr.erase(i); tr.get(i);
+ *   tr.insert(i, v); ll x = tr.get(i); tr.erase(i);
  *   tr.reverse(l, r); ll s = tr.query(l, r); // sum of [l, r)
  *   vector<ll> out; tr.collect(tr.root, out); // in order
  *   auto [a, b] = tr.split(tr.root, k); // move the first k
@@ -21,11 +21,16 @@
  *   ordered treap (a set) splits by key instead: compare `val`
  *   with the key where `split` compares `k` with the left size.
  * Example:
- *   // Cut [l, r) and paste it at position p of the rest.
+ *   Treap tr;
+ *   for (ll v : {1, 2, 3, 4, 5}) tr.insert(tr.size(), v);
+ *   // Cut [l, r) and paste it before index p of the rest.
+ *   int l = 1, r = 3, p = 2;
  *   auto [a, bc] = tr.split(tr.root, l);
  *   auto [b, c] = tr.split(bc, r - l);
  *   auto [x, y] = tr.split(tr.merge(a, c), p);
  *   tr.root = tr.merge(tr.merge(x, b), y);
+ *   vector<ll> out;
+ *   tr.collect(tr.root, out); // {1, 4, 2, 3, 5}
  * Notes: Think of it when a sequence is edited in the middle:
  *   block moves, reversals, "insert after the k-th", rope-like
  *   strings. `on(l, r, f)` splits out `[l, r)`, lets `f` read or
@@ -91,7 +96,7 @@ struct Treap {
     push(b), t[b].l = merge(a, t[b].l), pull(b);
     return b;
   }
-  void on(int l, int r, auto f) { // f(int& subtree of [l, r))
+  template<class F> void on(int l, int r, F f) {
     auto [a, bc] = split(root, l);
     auto [b, c] = split(bc, r - l);
     f(b), root = merge(merge(a, b), c);

@@ -54,10 +54,10 @@ first.]
   set $lambda$ to the ratio of a set maximising
   $sum (a - lambda b)$ until it stops growing (a few rounds).]
 #fact[(min, +) power][Shortest walks with exactly $e$ edges:
-  matrix power with `min` for $+$ and $+$ for $times$, "zero"
-  $Z = $ #cpp[`LLONG_MAX / 4`]#py[`1 << 62`] and "one" 0. An entry
-  $>= Z\/2$ means no walk, as long as every walk weighs less than
-  $Z\/4$ in absolute value.]
+  use matrix power with `min` to choose a walk and `+` to join
+  two walks. The identity matrix has 0 on the diagonal and
+  infinity elsewhere. If infinity is a sentinel, skip that term
+  whenever either summand is infinite. Finite sums must fit.]
 #fact[Block maximum][$"dp"[j] = min_(i < j) ("dp"[i] + max(a_i,
   dots, a_(j - 1)))$ in $O(n)$: a stack of groups of $i$ that share
   the current block maximum $M$, each with its least $"dp"[i]$ and

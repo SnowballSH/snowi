@@ -11,7 +11,6 @@ AllowShortFunctionsOnASingleLine: All
 AllowShortIfStatementsOnASingleLine: AllIfsAndElse
 AllowShortLambdasOnASingleLine: All
 AllowShortLoopsOnASingleLine: true
-AllowShortCompoundRequirementOnASingleLine: true
 AlwaysBreakTemplateDeclarations: No
 BreakBeforeBraces: Attach
 Cpp11BracedListStyle: true
@@ -30,4 +29,4 @@ SpaceBeforeParens: Custom
 SpaceBeforeParensOptions:
   AfterControlStatements: true
   AfterForeachMacros: false
-Standard: c++20
+Standard: c++17

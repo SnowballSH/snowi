@@ -1,6 +1,6 @@
 # snowi
 
-A competitive programming library and notebook for ICPC and UCup, in C++
+A competitive programming library and notebook for ICPC and UCup, in C++17
 and PyPy, in the spirit of kactl. Every snippet is stress-tested, and the
 printed packets are generated from the sources with Typst.
 
@@ -21,11 +21,10 @@ left, page number upper right. **Set your university and team name in
 `config/packets.toml`**. The build fails if
 an ICPC packet goes over the page limit.
 
-The commands printed in the Contest setup note (compiler, `-std`,
-preprocessor, PyPy and Python commands, and the names of the solution,
-brute force, generator and local judge) come from `[commands]` in
-`config/packets.toml`; change them to match the contest machines. They are
-only printed: the build on your own machine uses `CXX` and `CPP` (below).
+The Contest setup note prints the commands and filenames from `[commands]`
+in `config/packets.toml`. Edit them to match your contest machines. The
+default C++ flag is `-std=gnu++17`. Use `CXX` and `CPP` to select the local
+compiler and preprocessor for testing and linting.
 
 The ICPC packets hold code and facts only: no table of contents, no
 recognition advice, no worked examples. The full packets add every
@@ -40,8 +39,8 @@ was checked.
 
 ## Requirements
 
-- Typst 0.15 or newer (`typst`), g++ 13, PyPy 7.3.15 (`pypy3`, Python 3.9;
-  the ICPC World Finals version), Python 3.11+ for the tools.
+- Typst 0.15 or newer (`typst`), GCC with GNU C++17 support (tested with
+  g++ 13), PyPy 7.3.15 (`pypy3`, Python 3.9), and Python 3.11+ for the tools.
 - For `make lint`: `clang-format` and `ruff` (`uv tool install clang-format ruff`).
 - Tools are looked up on `PATH`, then in `~/.local/bin`; override with
   `TYPST=...` and `PYPY=...`. The tests compile with `CXX` (default `g++`,
@@ -82,11 +81,21 @@ and the test conventions. `docs/DESIGN.md` explains the design choices,
 
 ## Using a snippet
 
-C++ snippets assume `content/contest/template.cpp` (kactl's template:
-`bits/stdc++.h`, `rep`, `all`, `sz`, `ll`, `pii`, `vi`). Paste the code
-below the template. PyPy snippets are self-contained; paste them above
-`main()` in `content/contest/template.py`. Each item lists its
-dependencies under "Uses".
+Copy the implementation below the file name in the notebook. The blocks
+with a bar on the left show how to call or adapt it. If an entry has a
+**Uses** line, copy those implementations first, including any dependencies
+they list. Copy each implementation once.
+
+In C++, paste the definitions below the aliases and macros in
+`content/contest/template.cpp` and above `main()`. Put the calls in
+`main()`, or replace `main()` if the example defines its own, as the
+random generator does. Compile with `-std=gnu++17`. Some snippets use
+GCC extensions such as `__int128` and policy-based data structures.
+
+In PyPy, paste the definitions above `main()` in
+`content/contest/template.py` and call them from `main()`. The full packet
+shows expected example results as comments so you can paste the code into
+a script.
 
 ## Licence
 

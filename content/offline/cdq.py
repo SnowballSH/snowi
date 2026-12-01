@@ -23,11 +23,12 @@ Example:
   >>> dominance([(1, 1, 1), (2, 2, 2), (1, 1, 1), (0, 5, 0)])
   [1, 2, 1, 0]
 
-  # CDQ on time: op t inserts (X[t], Y[t]) or, if ask[t], counts
-  # inserted points <= (X[t], Y[t]). Keep idx in time order (time
-  # is a), merge by Y, Fenwick over X (compressed). Only inserts
-  # of [l, m) add (and are undone), only questions of [m, r)
-  # read; no copy fix.
+  # Replace the merge step in rec(l, r) for CDQ on time.
+  # Start idx in operation order. Its two halves are now
+  # sorted by Y. Operation t adds (X[t], Y[t]) or, if ask[t],
+  # counts prior points with both coordinates <= its own.
+  # Compress X for the Fenwick tree and initialise res to 0.
+  k, merged = l, []
   for i in range(m, r):
     t = idx[i]
     while k < m and Y[idx[k]] <= Y[t]:
@@ -38,6 +39,11 @@ Example:
     if ask[t]:
       res[t] += query(X[t] + 1)
     merged.append(t)
+  for j in range(l, k):
+    if not ask[idx[j]]:
+      add(X[idx[j]], -1)
+  idx[l:r] = merged + idx[k:m]
+  # Omit the final loop for equal points in dominance().
 Notes: Think of it for "count pairs `j < i` with two more
   conditions", a 3D partial order, interleaved insertions and
   rectangle queries given offline (split a rectangle into four

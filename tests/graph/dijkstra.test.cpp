@@ -47,6 +47,14 @@ void certify(const Graph& adj, const vi& srcs, Dijkstra& dj) {
 }
 
 int main() {
+  // Finite distances can fit even if a detour would overflow.
+  Graph wide{
+      {{1, LLONG_MAX - 5}, {2, LLONG_MAX - 1}}, {{2, 8}, {3, 2}}, {}, {}};
+  Dijkstra dw(wide, {0});
+  CHECK(dw.dist ==
+        vector<ll>({0, LLONG_MAX - 5, LLONG_MAX - 1, LLONG_MAX - 3}));
+  CHECK(dw.path(3) == vi({0, 1, 3}));
+
   rep(it, 0, iters(3000)) {
     int n = (int)rnd(1, 8), m = (int)rnd(0, 20);
     ll maxw = rnd(0, 1) ? 3 : 1'000'000'000'000LL;

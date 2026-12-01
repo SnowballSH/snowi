@@ -4,11 +4,10 @@ Description: `berlekamp_massey(s)` returns the shortest `c` with
   $s_i = sum_(j = 1)^L c_j s_(i - j)$ for every $i >= L$, as
   `c[j - 1]` $= c_j$. `linear_rec(s, c, k)` returns $s_k$ from the
   first $L$ terms, via $x^k$ modulo the characteristic polynomial.
-Precondition: Arithmetic modulo the prime `MOD`; `linear_rec`:
-  $k >= 0$. Entries of `s` and `c` are below `MOD` in absolute
-  value, so a hand-written `c = [2, -1]` is fine. A recurrence of
-  order $L$ is found from $2L$ terms; give a margin, as fewer terms
-  can give a wrong answer.
+Precondition: Work modulo the prime `MOD`. For `linear_rec`,
+  pass at least `len(c)` initial terms and $k >= 0$. To recover a
+  recurrence of order $L$, give `berlekamp_massey` at least $2L$
+  terms.
 Time: $O(n^2)$ for $n$ terms; $O(L^2 log k)$ for `linear_rec`.
   About 2.6 s for $L = 1000$ and $k = 10^18$, 1.4 s for $n = 10^4$.
 Usage:
@@ -37,7 +36,7 @@ Notes: The order bounds follow from Cayley-Hamilton; a
   automaton, "the answer modulo a prime for huge $n$" where a
   matrix is awkward to write. Bound the hidden state size $m$,
   compute $2m + 10$ terms, run `berlekamp_massey` and check that
-  $L$ is well below half the terms. Needs a field: no max-plus DP;
+  $L$ is well below half the terms. This method works over a field;
   for a composite modulus see Tweak.
   `mul` works modulo $x P(x)$, where
   $P(x) = x^L - sum_j c_j x^(L - j)$, so that $x$ itself needs no

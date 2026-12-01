@@ -19,7 +19,7 @@ struct Seq {
     s.code = a.code << 2 * b.len | b.code, s.len = a.len + b.len;
     return s;
   }
-  bool operator==(const Seq&) const = default;
+  bool operator==(const Seq& b) const { return code == b.code && len == b.len; }
 };
 using SeqTree = Generic<Seq>::SegTree;
 
@@ -80,14 +80,15 @@ ll brute_sum(const vector<ll>& a, int l, int r) {
   return accumulate(a.begin() + l, a.begin() + r, 0LL);
 }
 
-int brute_max_right(const vector<ll>& a, int l, auto pred) {
+template<class Pred>
+int brute_max_right(const vector<ll>& a, int l, Pred pred) {
   ll acc = 0;
   int r = l;
   while (r < sz(a) && pred(acc + a[r])) acc += a[r++];
   return r;
 }
 
-int brute_min_left(const vector<ll>& a, int r, auto pred) {
+template<class Pred> int brute_min_left(const vector<ll>& a, int r, Pred pred) {
   ll acc = 0;
   int l = r;
   while (l > 0 && pred(acc + a[l - 1])) acc += a[--l];

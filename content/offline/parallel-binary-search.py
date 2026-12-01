@@ -36,10 +36,11 @@ Example:
   >>> parallel_bs(3, 4, reset, apply, lambda i: s[0] >= need[i])
   [0, 1, 3, 4]
 
-  # METEORS (POI 2011) with ds/fenwick: sector j of a ring of m
-  # belongs to state own[j]; shower t adds x[t] to sectors
-  # l[t]..r[t] (wrapping if l[t] > r[t]); when does state i
-  # collect need[i]?
+  # METEORS (POI 2011), using ds/fenwick. Read m sectors,
+  # Q states and T showers. Sector j belongs to state own[j].
+  # Shower t adds x[t] >= 0 to sectors l[t] through r[t],
+  # wrapping if l[t] > r[t]. Use zero-based indices. Find when
+  # each state i collects at least need[i].
   sec = [[] for _ in range(Q)]
   for j in range(m):
     sec[own[j]].append(j)

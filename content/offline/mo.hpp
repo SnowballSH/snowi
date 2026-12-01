@@ -66,8 +66,9 @@ ll hilbert(int x, int y) { // position on a 2^21 Hilbert curve
   return d;
 }
 
-void mo(int n, const vector<pii>& qs, auto add, auto remove,
-        auto answer, bool hil = false) {
+template<class Add, class Remove, class Answer>
+void mo(int n, const vector<pii>& qs, Add add, Remove remove,
+        Answer answer, bool hil = false) {
   int q = sz(qs), B = max(1, int(n / sqrt(q + 1.0)));
   vector<ll> key(q);
   rep(i, 0, q) {

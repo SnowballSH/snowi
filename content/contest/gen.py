@@ -13,7 +13,7 @@ Precondition: `tree`, `graph`: `n >= 1`. `array(n, lo, hi,
 Time: $O((n + m) log n)$.
 Usage:
   import sys
-  g = Gen(int(sys.argv[1]))
+  g = Gen(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
   n = g.rnd(1, 6)
   m = g.rnd(n - 1, n * (n - 1) // 2)
   print(n, m)

@@ -8,8 +8,9 @@
  * Usage:
  *   LineContainer lc;
  *   lc.add(k, m); ll y = lc.query(x); // max of k x + m
- * Tweak: Real values: `ll` becomes `double`, `inf = HUGE_VAL` and
- *   `div(a, b) = a / b`.
+ * Tweak: For real values, use `double` in place of `ll`, set
+ *   `inf = HUGE_VAL`, divide directly, and drop the `__int128`
+ *   cast in `query`.
  * Example:
  *   // dp[j] = max over i < j of dp[i] + a[i] * b[j], with a[i]
  *   // and b[j] in any order (a monotone hull needs sorted a).
@@ -58,9 +59,11 @@ struct LineContainer : multiset<HullLine, less<>> {
     if (x != begin() && isect(--x, y)) isect(x, y = erase(y));
     while ((y = x) != begin() && (--x)->p >= y->p)
       isect(x, erase(y));
+    // An inferior equal-slope line can survive at the front.
+    if (begin()->p == -inf) erase(begin());
   }
   ll query(ll x) {
     auto l = *lower_bound(x);
-    return l.k * x + l.m;
+    return (__int128)l.k * x + l.m;
   }
 };

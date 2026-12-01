@@ -4,16 +4,16 @@
  *   $s_i = sum_(j = 1)^L c_j s_(i - j)$ for every $i >= L$, as
  *   `c[j - 1]` $= c_j$. `linear_rec(s, c, k)` returns $s_k$ from the
  *   first $L$ terms, via $x^k$ modulo the characteristic polynomial.
- * Precondition: Arithmetic modulo the prime `MOD`; `linear_rec`:
- *   $k >= 0$. Entries of `s` and `c` are below `MOD` in absolute
- *   value, so a hand-written `c = {2, -1}` is fine. A recurrence of
- *   order $L$ is found from $2L$ terms; give a margin, as fewer
- *   terms can give a wrong answer.
+ * Precondition: Work modulo the prime `MOD`. For `linear_rec`,
+ *   pass at least `sz(c)` initial terms and $k >= 0$. Entries of
+ *   `s` and `c` may be negative if their absolute value is below
+ *   `MOD`. To recover a recurrence of order $L$, give
+ *   `berlekamp_massey` at least $2L$ terms.
  * Time: $O(n^2)$ for $n$ terms; $O(L^2 log k)$ for `linear_rec`.
  *   About 0.4 s for $L = 1000$ and $k = 10^18$, 0.3 s for $n = 10^4$.
  * Usage:
  *   vl c = berlekamp_massey({1, 1, 3, 5, 11, 21}); // {1, 2}
- *   ll x = linear_rec({1, 1}, c, k); // s_k, 0-indexed
+ *   ll x = linear_rec({1, 1}, c, 6); // 43 (zero-indexed)
  * Tweak: Orders: of a sum, at most the sum of the orders; of a
  *   termwise product, their product; of a prefix sum, one more; of
  *   $k^d r^k$, $d + 1$. `berlekamp_massey` needs a prime: for a squarefree
@@ -23,17 +23,16 @@
  *   in the thousands with huge $k$ replace `mul` by NTT
  *   multiplication and division (or use Bostan-Mori).
  * Example:
- *   // Walks of length k in a graph with V vertices satisfy a
- *   // recurrence of order <= V: get 2V + 10 terms by DP, then
- *   vl s = first_terms(2 * V + 10);
- *   ll ans = linear_rec(s, berlekamp_massey(s), k);
+ *   vl s{0, 1, 1, 2, 3, 5, 8, 13};
+ *   vl fib = berlekamp_massey(s); // {1, 1}
+ *   ll f40 = linear_rec(s, fib, 40); // 102334155
  * Notes: The order bounds follow from Cayley-Hamilton; a
  *   polynomial of degree $d$ in $k$ has order $d + 1$. Cues: "a
  *   fixed transition repeated $k <= 10^18$ times", a DP over a small
  *   automaton, "the answer modulo a prime for huge $n$" where a
  *   matrix is awkward to write. Bound the hidden state size $m$,
  *   compute $2m + 10$ terms, run `berlekamp_massey` and check that
- *   $L$ is well below half the terms. Needs a field: no max-plus DP;
+ *   $L$ is well below half the terms. This method works over a field;
  *   for a composite modulus see Tweak.
  *   `mul` works modulo $x P(x)$, where
  *   $P(x) = x^L - sum_j c_j x^(L - j)$, so that $x$ itself needs no
@@ -79,9 +78,10 @@ ll linear_rec(const vl& s, const vl& c, ll k) {
     return r;
   };
   vl r{1}; // ends as x^(k + 1) mod x P(x) = x (x^k mod P(x))
-  for (int t = __lg(++k); t >= 0; t--) {
+  auto steps = (unsigned long long)k + 1;
+  for (int t = __lg(steps); t >= 0; t--) {
     r = mul(r, r);
-    if (k >> t & 1) r = mul(r, {0, 1});
+    if (steps >> t & 1) r = mul(r, {0, 1});
   }
   ll res = 0;
   rep(i, 1, sz(r)) res = (res + r[i] * s[i - 1]) % MOD;
