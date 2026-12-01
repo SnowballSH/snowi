@@ -130,9 +130,10 @@ T op(T a, T b) {
 - Non-commutative `op`: the query keeps separate left and right
   accumulators, `b = op(t[--r], b)`. Swapping them passes tests
   with max or sum and fails with matrices.
-- In (max, +) or (min, +), skip the transition if either
-  summand is the sentinel for an unreachable state. Pick a
-  sentinel outside the range of all finite sums.
+- Use #cpp[`LLONG_MIN / 4`]#py[`-(1 << 62)`] in (max, +) if it is
+  below every finite sum. Use #cpp[`LLONG_MAX / 4`]#py[`1 << 62`]
+  in (min, +) if it is above every finite sum. Skip any sum
+  with a sentinel operand.
 - The identity really must be neutral: the all-zero matrix is not
   the (max, +) identity, and padding leaves hold `e`.
 - In C++ a member function named `max` hides `std::max` inside the

@@ -27,8 +27,11 @@
  * Notes: Use the sign of the cross product to test which side of
  *   a directed line a point is on. With integer coordinates, use
  *   `dist2` to compare lengths exactly and `angle_less` to sort
- *   directions that `atan2` can round to the same value. `perp`
- *   rotates 90 degrees counter-clockwise. `angle` uses `atan2`
+ *   integer directions. With `double`, `atan2` can round distinct
+ *   directions with coordinates in the tens of millions to the
+ *   same angle. Two cross products can each fit in `ll` while
+ *   their sum overflows. See Tweak for a wider type.
+ *   `perp` rotates 90 degrees counter-clockwise. `angle` uses `atan2`
  *   and returns a value in $[-pi, pi]$. `half` treats the negative
  *   x-axis as angle $pi$ even if `atan2` returns $-pi$ for `-0.0`.
  * Source: kactl Point (CC0); half-plane angle order is folklore.

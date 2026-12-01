@@ -1,8 +1,7 @@
 /**
  * Title: Contest template
  * Description: Fast I/O with `cin` and `cout`. A failed read
- *   throws. Put snippet definitions above `main()` and call them
- *   inside it.
+ *   throws.
  * Usage:
  *   int n; cin >> n; vi a(n); for (int& x : a) cin >> x;
  * Notes: Remove `cin.exceptions` when reading until EOF with
@@ -22,7 +21,6 @@ typedef pair<int, int> pii;
 typedef vector<int> vi;
 
 int main() {
-  ios::sync_with_stdio(false);
-  cin.tie(nullptr);
+  cin.tie(0)->sync_with_stdio(0);
   cin.exceptions(cin.failbit);
 }

@@ -1,7 +1,8 @@
 #import "/typst/notes.typ": *
 
-Use the input limits to rule out slow approaches. Then look for
-a pattern in what the problem asks you to count, optimise, or build.
+Read the input limits and identify what the problem asks. Estimate
+the cost of a candidate approach, then rewrite the problem if the
+approach is too slow.
 
 === Step 1: budget from the limits
 #table(
@@ -11,6 +12,7 @@ a pattern in what the problem asks you to count, optimise, or build.
   [20–25], [$2^n$, $2^n n$], [bitmask DP; to 40: meet in the middle],
   [500], [$n^3$], [interval DP, Floyd-Warshall, Hungarian],
   [5000], [$n^2$], [all pairs, 2D DP],
+  [$10^5$], [$n sqrt(n)$], [Mo, square-root decomposition],
   [$10^5$–$10^6$], [$n log n$], [sort, trees, sweeps],
   [$10^(12)$], [$sqrt(n)$], [divisors, floor blocks],
   [$10^18$], [$log n$, $O(1)$], [formula, matrix power, binary search],
@@ -49,8 +51,8 @@ values or a small $k$ are budgets too (index by value, $2^k$).
 
 === Step 3: check the fit
 Estimate how many iterations the inner loop will run. Check that
-your approach gives the sample answers. If it is too slow, look
-for a cheaper way to compute the same result.
+your approach gives the sample answers. If the idea works but is
+too slow, keep it and use step 4 to reduce the work.
 
 === Step 4: rewrites
 - Complement: "at least one" is all minus none; "some has $P$" is
@@ -90,9 +92,10 @@ for a cheaper way to compute the same result.
 - $n approx 10^(11)$ with one query: sublinear prefix sums, such as
   $O(n^(3\/4) \/ log n)$ prime counting (`numtheory/prime-count`)
   or $O(n^(2\/3))$ with Du's sieve.
-- At $n = 2 dot 10^5$, $n log_2^2 n approx 6 dot 10^7$ and
-  $n sqrt(n) approx 9 dot 10^7$. Mo's algorithm can fit when
-  updates are cheap. Time the inner loop in your contest language.
+- At $n = 2 dot 10^5$, $n log_2^2 n approx 6 dot 10^7$ is often
+  practical in 2 s with a cheap inner loop. Mo's algorithm at
+  $n sqrt(n) approx 9 dot 10^7$ can fit in #box[C++] with cheap
+  updates and is risky in PyPy. Time the inner loop to check.
 - Two sizes $n m <= 10^7$ suggest an $O(n m)$ DP; one dimension
   $<= 20$ suggests going exponential in it.
 - Memory: 256 MB holds about $6 dot 10^7$ `int`s in #box[C++] and

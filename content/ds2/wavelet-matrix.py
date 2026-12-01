@@ -47,9 +47,13 @@ Example:
 Notes: Think of it for static "k-th smallest in a range", "median
   of a subarray", "how many values in `[x, y)` lie in `a[l:r]`"
   and "closest value to `x` in a range", online and without
-  updates. Against a persistent segment tree in PyPy it needs
-  about half the memory and builds 3 to 4 times faster; `kth`
-  takes about as long, or 1.5 times less on compressed values.
+  updates. PyPy stores an 8-byte prefix count per position per
+  level. The C++ version uses 1 bit per position plus a 4-byte
+  count per 64 bits, so the PyPy arrays use about 43 times as much
+  memory for large inputs. Compared with a persistent segment
+  tree in PyPy, the wavelet matrix uses about half the memory
+  and builds 3 to 4 times faster. `kth` takes about as long, or
+  about two thirds as long on compressed values.
   Level `h` sends the values whose bit `h` is 0 to the front and
   the others behind all `zeros[h]` zeros, so a range maps to one
   range on either side by counting ones, and a query walks one

@@ -55,9 +55,11 @@ first.]
   $sum (a - lambda b)$ until it stops growing (a few rounds).]
 #fact[(min, +) power][Shortest walks with exactly $e$ edges:
   use matrix power with `min` to choose a walk and `+` to join
-  two walks. The identity matrix has 0 on the diagonal and
-  infinity elsewhere. If infinity is a sentinel, skip that term
-  whenever either summand is infinite. Finite sums must fit.]
+  two walks. Use $Z =$ #cpp[`LLONG_MAX / 4`]#py[`1 << 62`] for
+  missing walks and 0 on the identity matrix's diagonal. Skip
+  any sum with an operand equal to $Z$. All finite costs and
+  sums must fit and stay below $Z$.#full[ See `linalg/matrix` for a recipe
+  that uses a threshold with bounded weights.]]
 #fact[Block maximum][$"dp"[j] = min_(i < j) ("dp"[i] + max(a_i,
   dots, a_(j - 1)))$ in $O(n)$: a stack of groups of $i$ that share
   the current block maximum $M$, each with its least $"dp"[i]$ and
