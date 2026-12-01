@@ -11,7 +11,7 @@ Time: $O(log n)$ expected per operation, no recursion. At
   $10^5$ range sums 0.4 s.
 Usage:
   tr = Treap()
-  tr.insert(i, v); tr.erase(i); tr.get(i)
+  tr.insert(i, v); x = tr.get(i); tr.erase(i)
   tr.prefix(k)  # sum of the first k elements
   tr.reverse(l, r); s = tr.query(l, r)  # sum of [l, r)
   out = tr.to_list()  # in order

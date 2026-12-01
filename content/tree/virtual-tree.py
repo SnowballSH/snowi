@@ -5,12 +5,14 @@ Description: Compresses a tree to a set of key vertices plus the
   keys), keeping ancestry. Returns `vs` sorted by DFS preorder
   `tin`, and `par[i]`, the index in `vs` of the parent of `vs[i]`
   in the compressed tree (-1 for `vs[0]`, the root).
-Precondition: Keys may repeat; no keys gives empty lists.
+Precondition: Build an `LCA` or `RmqLCA` on the original tree.
+  Repeated keys count once. Empty `keys` gives empty lists.
 Time: $O(k (log k + log n))$ for `k` keys; 0.9 s for
   $sum k = 2 dot 10^5$ in PyPy.
 Usage:
   lc = LCA(adj)
   vs, par = virtual_tree(lc, keys)
+  dp = [0] * len(vs)  # initialize values at vs[i]
   for i in range(len(vs) - 1, 0, -1):  # children first
     dp[par[i]] += dp[i]  # dp indexed like vs
 Uses: tree/lca

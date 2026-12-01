@@ -116,7 +116,7 @@ struct LazySegTree {
     pull_ends(l, r);
   }
   void apply(int i, F f) { apply(i, i + 1, f); }
-  int max_right(int l, auto pred) {
+  template<class Pred> int max_right(int l, Pred pred) {
     if (l == n) return n;
     S acc = e;
     l += size, push_ends(l, l + 1);
@@ -133,7 +133,7 @@ struct LazySegTree {
     } while ((l & -l) != l);
     return n;
   }
-  int min_left(int r, auto pred) {
+  template<class Pred> int min_left(int r, Pred pred) {
     if (r == 0) return 0;
     S acc = e;
     r += size, push_ends(r - 1, r);

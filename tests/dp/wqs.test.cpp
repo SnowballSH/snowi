@@ -121,6 +121,11 @@ template<class T> void moderate(int n, ll maxv) {
 }
 
 int main() {
+  { // F(0) = F(1) = 0, with the full ll interval for penalties.
+    auto solve = [](ll lam) { return min(P{0, 0}, P{lam, 1}); };
+    CHECK_EQ(wqs(0, LLONG_MIN, LLONG_MAX, solve), 0LL);
+    CHECK_EQ(wqs(1, LLONG_MIN, LLONG_MAX, solve), 0LL);
+  }
   rep(it, 0, iters(1500)) {
     int n = (int)rnd(0, 10);
     vector<ll> a = rnd_vec(n, 0, it % 2 ? 1 : 5);

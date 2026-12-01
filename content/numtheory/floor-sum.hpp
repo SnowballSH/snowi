@@ -8,16 +8,19 @@
  * Time: $O(log m)$, about 0.3 µs per call.
  * Usage:
  *   ll s = floor_sum(n, m, a, b);
- * Tweak: Sum over $i in [l, r)$: `floor_sum(r - l, m, a, a * l + b)`.
- *   For the answer modulo a prime, keep the same loop and reduce the
- *   products instead of relying on the wrap.
+ * Tweak: For $i in [l, r)$, compute `b2 = (__int128)a * l + b`.
+ *   If it fits in `ll`, call `floor_sum(r - l, m, a, b2)`. For
+ *   an answer modulo a prime, reduce the products in the loop
+ *   modulo that prime.
  * Example:
  *   ll F = floor_sum(n, m, a, b);
  *   // a, b >= 0: F = #points 0 <= x < n, 0 < y <= (a x + b) / m
  *   // sum of (a i + b) mod m over i in [0, n):
- *   ll rem = a * (n * (n - 1) / 2) + b * n - m * F;
- *   // #i in [0, n) with (a i + b) mod m < c, for 0 <= c <= m:
- *   ll cnt = F - floor_sum(n, m, a, b - c);
+ *   __int128 rem = (__int128)a * n * (n - 1) / 2
+ *                + (__int128)b * n - (__int128)m * F;
+ *   // Count residues less than c, for 0 <= c <= m.
+ *   ll A = (a % m + m) % m, B = (b % m + m) % m;
+ *   ll cnt = floor_sum(n, m, A, B) - floor_sum(n, m, A, B - c);
  * Notes: Counts lattice points under the line $y = (a x + b) / m$.
  *   Typical cues: a sum of `floor` or of `mod` over an arithmetic
  *   progression, counting `i` with $(a i + b) mod m < c$ (indicator

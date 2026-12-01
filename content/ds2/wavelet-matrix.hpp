@@ -1,11 +1,10 @@
 /**
  * Title: Wavelet matrix
- * Description: Static array of non-negative integers answering
- *   order statistics on any subarray: `kth(l, r, k)` is the
- *   `k`-th smallest value (0-indexed) of `a[l, r)`,
- *   `count_less(l, r, x)` counts its values `< x`,
- *   `count(l, r, lo, hi)` its values in `[lo, hi)`, and
- *   `rank(x, r)` the copies of `x` in `a[0, r)`.
+ * Description: Query a static array of non-negative integers.
+ *   `kth(l, r, k)` finds the `k`-th smallest value in `a[l, r)`
+ *   (counting from zero). `count_less(l, r, x)` counts values
+ *   below `x`, `count(l, r, lo, hi)` counts values in `[lo, hi)`,
+ *   and `rank(x, r)` counts copies of `x` in `a[0, r)`.
  * Precondition: 0-indexed, half-open ranges, $0 <= a_i < 2^62$.
  *   `kth` needs `0 <= k < r - l`; any `ll` `x` is fine elsewhere.
  * Time: $O(n log V)$ build and $O(log V)$ per query, where $V$ is
@@ -24,15 +23,17 @@
  *   `k * res`, the copies of the result among the `k` smallest.
  * Example:
  *   WaveletMatrix wm({5, 1, 4, 1, 3, 9});
- *   wm.kth(1, 5, 2);          // 3: [1, 4, 1, 3] sorted is 1 1 3 4
- *   wm.count_less(1, 5, 4);   // 3
- *   wm.count(0, 6, 3, 6);     // 3: the values 5, 4, 3
- *   wm.rank(1, 4);            // 2
- *   // Largest value < x in a[l, r), if c > 0:
+ *   wm.kth(1, 5, 2);        // 3: index 2 in sorted [1, 1, 3, 4]
+ *   wm.count_less(1, 5, 4); // 3
+ *   wm.count(0, 6, 3, 6);   // 3: the values 5, 4, 3
+ *   wm.rank(1, 4);          // 2
+ *   int l = 0, r = 6;
+ *   ll x = 5;
  *   int c = wm.count_less(l, r, x);
- *   ll prev = wm.kth(l, r, c - 1);
- *   // Smallest value >= x: kth(l, r, c) if c < r - l.
- *   // Median of a[l, r): kth(l, r, (r - l) / 2).
+ *   if (c > 0) cout << wm.kth(l, r, c - 1) << '\n'; // 4
+ *   if (c < r - l) cout << wm.kth(l, r, c) << '\n';  // 5
+ *   // Upper median of [l, r), assuming l < r:
+ *   wm.kth(l, r, (r - l) / 2);
  * Notes: Think of it for static "k-th smallest in a range",
  *   "median of a subarray", "how many values in `[x, y)` lie in
  *   `a[l, r)`" and "closest value to `x` in a range", online and
@@ -70,15 +71,16 @@ struct WaveletMatrix {
       vi& p = pre[h];
       rep(i, 0, n)
         if (a[i] >> h & 1) w[i / 64] |= 1ULL << i % 64;
-      rep(j, 0, sz(w)) p[j + 1] = p[j] + popcount(w[j]);
+      rep(j, 0, sz(w))
+        p[j + 1] = p[j] + __builtin_popcountll(w[j]);
       zeros[h] = n - p.back();
       stable_partition(all(a),
-                       [&](ll x) { return ~x >> h & 1; });
+                       [&](ll x) { return (x >> h & 1) == 0; });
     }
   }
   int rank0(int h, int i) { // zeros among the first i bits
     uint64_t w = bits[h][i / 64] & ((1ULL << i % 64) - 1);
-    return i - pre[h][i / 64] - popcount(w);
+    return i - pre[h][i / 64] - __builtin_popcountll(w);
   }
   ll kth(int l, int r, int k) {
     ll res = 0;
@@ -93,7 +95,8 @@ struct WaveletMatrix {
     return res;
   }
   int count_less(int l, int r, ll x) {
-    if (x >> lg) return x < 0 ? 0 : r - l;
+    if (x <= 0) return 0;
+    if (x >> lg) return r - l;
     int res = 0;
     for (int h = lg; h--;) {
       int l0 = rank0(h, l), r0 = rank0(h, r);
@@ -107,7 +110,8 @@ struct WaveletMatrix {
   int count(int l, int r, ll lo, ll hi) { // 0 if lo >= hi
     return max(0, count_less(l, r, hi) - count_less(l, r, lo));
   }
-  int rank(ll x, int r) { // x >> lg: absent; no x + 1 overflow
-    return x >> lg ? 0 : count(0, r, x, x + 1);
+  int rank(ll x, int r) {
+    if (x < 0 || x >> lg) return 0; // also keeps x + 1 in range
+    return count(0, r, x, x + 1);
   }
 };

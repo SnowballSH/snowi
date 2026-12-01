@@ -5,17 +5,17 @@ Description: Minimum cost $F(k)$ using exactly `k` items when
   with no count limit where each item costs an extra `lam`.
   Finds the smallest `lam` whose solver count is at most `k`;
   then $F(k) = v - "lam" dot k$.
-Precondition: `solve(lam)` returns `(v, c)`: the minimum `v` of
-  cost + `lam` * count, and the smallest count `c` among
-  solutions with value `v`. `k` is a feasible count, and every
-  slope $F(j + 1) - F(j)$ lies in $[-"hi", -"lo"]$.
+Precondition: `solve(lam)` returns `(v, c)`. Minimise cost plus
+  `lam * count`, breaking ties toward the smallest count `c`.
+  The feasible counts form an interval containing `k`, and
+  every slope $F(j + 1) - F(j)$ lies in $[-"hi", -"lo"]$.
 Time: $O(log("hi" - "lo"))$ calls to `solve`.
 Usage:
   best = wqs(k, -C, C, solve)  # |slopes| <= C
 Tweak: Ties toward more items: search the largest `lam` with
   count `>= k`. At most `k` items: `lo = 0`. Smallest count in the
   solver: `(v, c)` tuples; with states in lists, one int
-  $v dot 2^20 + c$ ($|v| < 2^42$).
+  $v dot 2^20 + c$ if $|v| < 2^42$ and $0 <= c < 2^20$.
 Example:
   >>> def solve(lam, a=(5, 1, 1, 5, 2)):  # max sum, non-adjacent
   ...   skip, take = (0, 0), (1 << 62, 0)  # (value, count)
@@ -30,7 +30,8 @@ Notes: Why the tie rule: with ties toward fewer items, the
   increases with `lam`, and it first drops to `k` or below at
   $"lam" = F(k) - F(k + 1)$, where `k` and `k + 1` are both
   optimal. So `k` is optimal there and $F(k) = v - "lam" k$ even
-  if the solver reports fewer items; always use `k`, not `c`.
+  if the solver reports fewer items. Use `k` in the formula.
+  For the largest feasible `k`, the search returns `lo`.
   Where $F$ is straight, many counts tie at one `lam`; a solver
   that breaks ties inconsistently (one comparison on values
   alone) makes the search overshoot to a `lam` where `k` is not

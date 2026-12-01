@@ -64,7 +64,8 @@ vector<Q> exact_region(vector<Hl> hs, ll big) {
   vector<Q> h(2 * sz(pts));
   int k = 0;
   rep(it, 0, 2) { // monotone chain without collinear points
-    for (int s = k; Q p : pts) {
+    int s = k;
+    for (Q p : pts) {
       while (k >= s + 2 && orient(h[k - 2], h[k - 1], p) <= 0) k--;
       h[k++] = p;
     }

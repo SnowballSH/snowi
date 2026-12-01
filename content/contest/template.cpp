@@ -1,13 +1,12 @@
 /**
  * Title: Contest template
- * Description: `cin.exceptions`: a failed read crashes instead of
- *   silently giving wrong answers.
+ * Description: Fast I/O with `cin` and `cout`. A failed read
+ *   throws.
  * Usage:
  *   int n; cin >> n; vi a(n); for (int& x : a) cin >> x;
- * Notes: Input read until end of file (`while (cin >> x)`,
- *   `getline`) aborts at the end: delete the `cin.exceptions`
- *   line. After `sync_with_stdio(0)` never mix `printf` or
- *   `scanf` with `cin` and `cout`.
+ * Notes: Remove `cin.exceptions` when reading until EOF with
+ *   `while (cin >> x)` or `getline`.
+ *   With sync disabled, use `cin` and `cout` for all I/O.
  * Source: kactl (CC0).
  * Status: compiled and run by tests/contest/template.test.cpp
  */

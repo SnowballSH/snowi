@@ -98,7 +98,8 @@ struct DirectedMST {
       }
       rep(i, 0, k) in[uf.find(to[q[i]])] = q[i];
     }
-    for (auto& [u, t, cyc] : cycles | views::reverse) {
+    for (int i = sz(cycles); i--;) {
+      const auto& [u, t, cyc] = cycles[i];
       uf.rollback(t);
       int e = in[u];
       for (int c : cyc) in[uf.find(to[c])] = c;

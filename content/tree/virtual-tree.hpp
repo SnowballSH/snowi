@@ -5,11 +5,13 @@
  *   keys), keeping ancestry. Returns `vs` sorted by DFS preorder
  *   `tin`, and `par[i]`, the index in `vs` of the parent of `vs[i]`
  *   in the compressed tree (-1 for `vs[0]`, the root).
- * Precondition: Keys may repeat; no keys gives empty lists.
+ * Precondition: Build an `LCA` or `RmqLCA` on the original tree.
+ *   Repeated keys count once. Empty `keys` gives empty lists.
  * Time: $O(k (log k + log n))$ for `k` keys.
  * Usage:
  *   LCA lc(adj);
- *   auto [vs, par] = virtual_tree(lc, keys);
+ *   auto [vs, par] = virtual_tree(lc, keys); // vi keys
+ *   vector<ll> dp(sz(vs)); // initialize values at vs[i]
  *   for (int i = sz(vs) - 1; i > 0; i--) // children first
  *     dp[par[i]] += dp[i]; // dp indexed like vs
  * Example:
@@ -50,7 +52,8 @@
 #pragma once
 #include "lca.hpp"
 
-pair<vi, vi> virtual_tree(auto& tree, vi keys) {
+template<class Tree>
+pair<vi, vi> virtual_tree(Tree& tree, vi keys) {
   auto& tin = tree.tin;
   auto cmp = [&](int a, int b) { return tin[a] < tin[b]; };
   sort(all(keys), cmp);

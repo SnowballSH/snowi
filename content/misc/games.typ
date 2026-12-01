@@ -12,8 +12,8 @@
 
 === Sprague-Grundy
 #full[
-#fact[Theorem][In an impartial game (both players have the same
-  moves; whoever cannot move loses),
+#fact[Theorem][In a finite acyclic game where both players have
+  the same moves and whoever cannot move loses,
   $g(x) = "mex" {g(y) : x -> y}$. A sum of games, where a move
   changes one component, has $g = g_1 xor dots xor g_k$, and the
   player to move loses iff $g = 0$. To win, move in a component

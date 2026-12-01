@@ -49,7 +49,8 @@ void ntt(vl& a) {
 }
 vl conv(const vl& a, const vl& b) {
   if (a.empty() || b.empty()) return {};
-  int s = sz(a) + sz(b) - 1, n = bit_ceil(unsigned(s));
+  int s = sz(a) + sz(b) - 1, n = 1;
+  while (n < s) n *= 2;
   vl L(a), R(b), out(n);
   if (min(sz(a), sz(b)) <= 40) {
     rep(i, 0, sz(a))

@@ -1,9 +1,10 @@
 /**
  * Title: Gaussian elimination (real)
- * Description: The mod p version in doubles, with partial pivoting.
- * Precondition: `a` is `n x m` with any `n`, `m`; size `x` to `m`
- *   before `solve_real`. Entries of moderate size: `eps` is an
- *   absolute threshold below which a pivot counts as zero.
+ * Description: Row-reduce a real matrix, solve `a * x = b`, or
+ *   compute a determinant. Uses partial pivoting in `double`.
+ * Precondition: `a` is `n x m`. For `solve_real`, give `b`
+ *   length `n` and `x` length `m`. For `det_real`, use a square
+ *   matrix. A pivot of magnitude at most `eps` counts as zero.
  * Time: $O(n m min(n, m))$; $n = m = 500$ takes about 0.07 s.
  * Usage:
  *   vector<double> x(m);
@@ -11,9 +12,9 @@
  *   double d = det_real(a);
  *   // Last: gauss_real works in place, a becomes its RREF.
  *   vi piv = gauss_real(a, m).first; // rank sz(piv)
- * Tweak: Ill-conditioned or badly scaled input: divide each row
- *   by its largest entry first, or pass a larger `eps` (all three
- *   functions take one).
+ * Tweak: For badly scaled equations, divide each nonzero row
+ *   and its right-hand side by the largest absolute coefficient
+ *   in that row. All three functions accept a custom `eps`.
  * Example:
  *   // Expected steps to absorption: E_v = 1 + sum_w P_vw E_w,
  *   // E_t = 0, i.e. (I - P) E = 1 on the transient states.

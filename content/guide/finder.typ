@@ -1,7 +1,8 @@
 #import "/typst/notes.typ": *
 
-Read the limits, decide what is asked, check the cost of the
-candidate tools, and rewrite the problem until one fits.
+Read the input limits and identify what the problem asks. Estimate
+the cost of a candidate approach, then rewrite the problem if the
+approach is too slow.
 
 === Step 1: budget from the limits
 #table(
@@ -11,7 +12,8 @@ candidate tools, and rewrite the problem until one fits.
   [20–25], [$2^n$, $2^n n$], [bitmask DP; to 40: meet in the middle],
   [500], [$n^3$], [interval DP, Floyd-Warshall, Hungarian],
   [5000], [$n^2$], [all pairs, 2D DP],
-  [$10^5$–$10^6$], [$n log n$, $n sqrt(n)$], [sort, trees, sweeps, Mo],
+  [$10^5$], [$n sqrt(n)$], [Mo, square-root decomposition],
+  [$10^5$–$10^6$], [$n log n$], [sort, trees, sweeps],
   [$10^(12)$], [$sqrt(n)$], [divisors, floor blocks],
   [$10^18$], [$log n$, $O(1)$], [formula, matrix power, binary search],
 )
@@ -48,9 +50,9 @@ values or a small $k$ are budgets too (index by value, $2^k$).
   pairing and symmetry. _Game theory_.]
 
 === Step 3: check the fit
-Count operations with the constant before coding; check the model
-on the samples. Right model but too slow (a min cut on $10^6$
-vertices, all $n^2$ pairs): keep it, cut its cost with step 4.
+Estimate how many iterations the inner loop will run. Check that
+your approach gives the sample answers. If the idea works but is
+too slow, keep it and use step 4 to reduce the work.
 
 === Step 4: rewrites
 - Complement: "at least one" is all minus none; "some has $P$" is
@@ -63,7 +65,8 @@ vertices, all $n^2$ pairs): keep it, cut its cost with step 4.
   a block from a scan: _DP techniques_).
 - Split: rules that separate by coordinate or by bit are solved
   one coordinate or bit at a time (counts multiply, costs add).
-- Permutations: cycles; fewest swaps to sort is $n - "cycles"$.
+- A permutation takes $n - "cycles"$ swaps to sort. Count fixed
+  points as one-element cycles.
 - Parities and invariants: what never changes under the moves?
 - Sort and sweep by value, time or coordinate, with events.
 - Binary search the answer: "least maximum" becomes yes or no.
@@ -89,9 +92,10 @@ vertices, all $n^2$ pairs): keep it, cut its cost with step 4.
 - $n approx 10^(11)$ with one query: sublinear prefix sums, such as
   $O(n^(3\/4) \/ log n)$ prime counting (`numtheory/prime-count`)
   or $O(n^(2\/3))$ with Du's sieve.
-- $n = 2 dot 10^5$ in 2 s: $n log^2 n approx 6 dot 10^7$ is safe,
-  $n sqrt(n) approx 9 dot 10^7$ is fine in #box[C++] with a small
-  constant and risky in PyPy.
+- At $n = 2 dot 10^5$, $n log_2^2 n approx 6 dot 10^7$ is often
+  practical in 2 s with a cheap inner loop. Mo's algorithm at
+  $n sqrt(n) approx 9 dot 10^7$ can fit in #box[C++] with cheap
+  updates and is risky in PyPy. Time the inner loop to check.
 - Two sizes $n m <= 10^7$ suggest an $O(n m)$ DP; one dimension
   $<= 20$ suggests going exponential in it.
 - Memory: 256 MB holds about $6 dot 10^7$ `int`s in #box[C++] and

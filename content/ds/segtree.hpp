@@ -70,7 +70,7 @@ struct SegTree {
     }
     return op(a, b);
   }
-  int max_right(int l, auto pred) {
+  template<class Pred> int max_right(int l, Pred pred) {
     if (l == n) return n;
     T acc = e;
     l += size;
@@ -87,7 +87,7 @@ struct SegTree {
     } while ((l & -l) != l);
     return n;
   }
-  int min_left(int r, auto pred) {
+  template<class Pred> int min_left(int r, Pred pred) {
     if (r == 0) return 0;
     T acc = e;
     r += size;

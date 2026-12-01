@@ -54,6 +54,13 @@ void certify(Dinic& d, int n, const vector<Arc>& arcs, const vi& ids, int s,
   ll cut = 0;
   rep(i, 0, sz(arcs)) {
     auto& a = arcs[i];
+    auto [u, index] = d.pos[ids[i]];
+    auto& forward = d.g[u][index];
+    auto& reverse = d.g[forward.to][forward.rev];
+    CHECK(&forward != &reverse);
+    CHECK_EQ(reverse.to, u);
+    CHECK_EQ(reverse.rev, index);
+    CHECK_EQ(reverse.orig, a.rev);
     ll f = d.flow(ids[i]);
     CHECK(-a.rev <= f && f <= a.cap);
     net[a.u] -= f, net[a.v] += f;

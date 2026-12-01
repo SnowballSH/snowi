@@ -1,18 +1,18 @@
 """
 Title: Aho-Corasick
-Description: Automaton of a set of patterns on their trie.
-  `nxt[26 * v + c]` is the move on letter `c`, `link[v]` the longest
-  proper suffix of `v` in the trie, `words[v]` the number of
-  patterns ending at the current position in state `v`.
-Precondition: Non-empty patterns of letters `'a'` to `'z'`;
-  duplicates are fine.
+Description: Find overlapping occurrences of multiple patterns
+  in a text. `nxt[26 * v + c]` follows letter `c` from state `v`.
+  `link[v]` points to the longest proper suffix of `v`'s prefix
+  in the trie. `words[v]` counts the patterns that end in `v`.
+Precondition: The text and patterns use `'a'` to `'z'`. Patterns
+  must be nonempty. Duplicate patterns count separately.
 Time: $O(26 L)$ to build, $L$ the total pattern length; $O(|t| + L)$
   for `count(t)`. PyPy, 26 letters: about 0.5 s and 95 MB for $L =
   |t| = 2 dot 10^5$, 3 s and 255 MB for $L = |t| = 10^6$.
 Usage:
   ac = AhoCorasick(pats)  # list of str
   occ = ac.count(t)  # occ[i]: occurrences of pats[i]
-  v = total = 0  # matches of all patterns in t:
+  v = total = 0  # total matches across all patterns
   for ch in t:
     v = ac.nxt[26 * v + ord(ch) - 97]
     total += ac.words[v]

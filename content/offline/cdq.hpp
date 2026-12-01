@@ -16,17 +16,20 @@
  *   left, do the cross step, then recurse right, sorting copies of
  *   both halves by `b` instead of merging.
  * Example:
- *   // CDQ on time: operation t inserts point (X[t], Y[t]) or,
- *   // if ask[t], counts inserted points <= (X[t], Y[t]). Keep
- *   // idx = 0..q-1 (time is a), merge by Y, Fenwick over X
- *   // (compressed). Only inserts of [l, m) add (and are undone),
- *   // only questions of [m, r) read; no copy fix.
+ *   // Cross step for CDQ on time. Start idx in operation
+ *   // order and merge by Y. Operation t adds (X[t], Y[t]) or,
+ *   // if ask[t], counts prior points with both coordinates
+ *   // <= its own. Compress X for fw and initialise res to 0.
+ *   int k = l;
  *   rep(i, m, r) {
  *     int t = idx[i];
  *     for (; k < m && Y[idx[k]] <= Y[t]; k++)
  *       if (!ask[idx[k]]) fw.add(X[idx[k]], 1);
  *     if (ask[t]) res[t] += fw.query(X[t] + 1);
  *   }
+ *   rep(j, l, k)
+ *     if (!ask[idx[j]]) fw.add(X[idx[j]], -1);
+ *   // Merge the two halves by Y. Omit the equal-point loop.
  * Notes: Think of it for "count pairs `j < i` with two more
  *   conditions", a 3D partial order, interleaved insertions and
  *   rectangle queries given offline (split a rectangle into four

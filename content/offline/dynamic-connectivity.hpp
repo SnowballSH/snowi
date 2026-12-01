@@ -69,7 +69,7 @@ struct DynConn {
     ev.push_back({s.back(), q, u, v}), s.pop_back();
   }
   int query() { return q++; }
-  void solve(auto answer) {
+  template<class Answer> void solve(Answer answer) {
     for (auto& [e, s] : open)
       for (int l : s) ev.push_back({l, q, e.first, e.second});
     int S = 1;

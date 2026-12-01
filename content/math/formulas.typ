@@ -62,9 +62,11 @@
 ]
 
 === Numerics
-#fact[Stable quadratic][$q = -(b + "sgn"(b) sqrt(b^2 - 4 a c))\/2$
-  with $"sgn"(0) = 1$, roots $q\/a$ and $c\/q$. The textbook formula
-  loses digits of the small root when $b^2 >> |4 a c|$.]
+#fact[Stable quadratic][For $a != 0$ and $b^2 - 4 a c >= 0$, set
+  $q = -(b + "sgn"(b) sqrt(b^2 - 4 a c))\/2$ with $"sgn"(0) = 1$.
+  The roots are $q\/a$ and $c\/q$. If $b = c = 0$, both roots
+  are zero. When $b^2 >> |4 a c|$, this avoids cancellation in the
+  root of smaller magnitude.]
 #fact[Simpson][$integral_a^b f approx (b - a)\/6 dot (f(a) +
   4f(m) + f(b))$, $m = (a + b)\/2$, exact for cubics; error
   $O(h^4)$ with $n$ pieces of width $h$. Adaptive: split $[a, b]$
@@ -73,7 +75,7 @@
   (S_"left" + S_"right" - S)\/15$.#full[ Volume of revolution:
   $pi integral f^2$.]]
 #full[
-#fact[Quadrature][Over a full period of a smooth periodic function
+#fact[Quadrature][Over a full period of an analytic periodic function
   the trapezoid rule $h sum_i f(i h)$ converges exponentially
   (for $e^(cos t)$ on $[0, 2 pi]$: error $10^(-6)$ with 8 points,
   where Simpson still has $10^(-2)$); double the points until two
@@ -85,11 +87,13 @@
   $ln(1 + x)$ for tiny `x`; a difference of two large close values
   (say $E[X^2] - E[X]^2$) loses them, so compute it exactly.]
 #fact[KKT][Minimise $sum_i f_i (x_i)$, $f_i$ convex, with
-  $sum_i x_i = C$, $l_i <= x_i <= u_i$: at the optimum some
+  $sum_i x_i = C$, $l_i <= x_i <= u_i$. After removing fixed
+  variables, at the optimum some
   $lambda$ has $f'_i (x_i) = lambda$ where $l_i < x_i < u_i$,
-  $f'_i >= lambda$ at $l_i$ and $<= lambda$ at $u_i$. Bisect
-  $lambda$, with $x_i$ the root of $f'_i = lambda$ clamped to
-  $[l_i, u_i]$, until $sum_i x_i = C$.#full[ In general, to minimise a
+  $f'_i >= lambda$ at $l_i$ and $<= lambda$ at $u_i$. When each
+  derivative is strictly increasing, bisect $lambda$. Solve
+  $f'_i (x_i) = lambda$ within $[l_i, u_i]$ or use the relevant
+  endpoint, until $sum_i x_i = C$.#full[ In general, to minimise a
   convex differentiable `f` under convex differentiable
   constraints $g_j (x) <= 0$ (one point satisfies all strictly),
   a feasible `x` is optimal iff

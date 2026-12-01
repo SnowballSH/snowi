@@ -35,7 +35,8 @@ vl conv_mod(const vl& a, const vl& b, ll m) {
         res[i + j] = (res[i + j] + a[i] * b[j]) % m;
     return res;
   }
-  int n = bit_ceil(unsigned(sz(res))), h = 1 << 14, c = 2 * h;
+  int n = 1, h = 1 << 14, c = 2 * h;
+  while (n < sz(res)) n *= 2;
   vector<cd> L(n), R(n), outl(n), outs(n);
   auto split = [=](ll x) {
     x -= x > m / 2 ? m : 0;

@@ -36,6 +36,18 @@ void stress(int rounds, ll ck, ll cm, ll cx) {
 }
 
 int main() {
+  {
+    LineContainer lc;
+    lc.add(0, 1);
+    lc.add(0, 2);
+    CHECK_EQ(lc.query(LLONG_MIN), 2LL);
+  }
+  {
+    LineContainer lc;
+    ll k = 3'000'000'000'000'000'000LL;
+    lc.add(k, -k);
+    CHECK_EQ(lc.query(4), 3 * k);
+  }
   stress(3000, 4, 10, 12); // equal slopes, ties, negative floors
   stress(1500, 50, 1000, 100);
   stress(800, 1'000'000'000, 1'000'000'000'000'000'000, 1'000'000'000);

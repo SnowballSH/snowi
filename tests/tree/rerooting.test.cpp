@@ -32,8 +32,9 @@ vi bfs_dist(const vector<vi>& adj, int s) {
 
 // The rooted DP from scratch with root r: sub[v] is the value of the
 // subtree of v. Children are merged in adjacency order.
-template<class T> vector<T> rooted_dp(const vector<vi>& adj, int r, T e,
-                                      auto merge, auto lift, auto fin) {
+template<class T, class Merge, class Lift, class Finish>
+vector<T> rooted_dp(const vector<vi>& adj, int r, T e, Merge merge, Lift lift,
+                    Finish fin) {
   int n = sz(adj);
   vi par(n, -1), order{r};
   rep(i, 0, n)
@@ -51,8 +52,8 @@ template<class T> vector<T> rooted_dp(const vector<vi>& adj, int r, T e,
 }
 
 // Compares every field of Reroot with DPs from every root.
-template<class T>
-void check_all(const vector<vi>& adj, T e, auto merge, auto lift, auto fin) {
+template<class T, class Merge, class Lift, class Finish>
+void check_all(const vector<vi>& adj, T e, Merge merge, Lift lift, Finish fin) {
   int n = sz(adj);
   Reroot<T> rr(adj, e, merge, lift, fin);
   vector<vector<T>> sub(n);

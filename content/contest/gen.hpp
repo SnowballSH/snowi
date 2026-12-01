@@ -12,8 +12,8 @@
  *   and `m >= n - 1` if connected.
  * Time: $O((n + m) log n)$.
  * Usage:
- *   int main(int, char** argv) {
- *     Gen g(atoll(argv[1]));
+ *   int main(int argc, char** argv) {
+ *     Gen g(argc > 1 ? atoll(argv[1]) : 1);
  *     int n = g.rnd(1, 6), m = g.rnd(n - 1, n * (n - 1) / 2);
  *     printf("%d %d\n", n, m);
  *     for (auto [u, v] : g.graph(n, m)) // weight: drop if unused
