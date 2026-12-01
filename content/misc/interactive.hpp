@@ -28,9 +28,12 @@
  *   }
  *   answer(lo);
  * Notes: Count first: $N$ hidden possibilities and $k$ possible
- *   replies need $ceil(log_k N)$ queries in the worst case. A limit
- *   equal to that bound means every query must split the
- *   candidates evenly; about $1.7$ times it allows 1/3-2/3 splits
+ *   replies need $ceil(log_k N)$ queries in the worst case, and
+ *   $ceil(log_k (N\/M))$ if each final answer suits at most $M$
+ *   of them (one order sorts $binom(n + t - 1, t - 1)$ of the
+ *   $t^n$ arrays of length $n$ over $t$ values). A limit equal to
+ *   that bound means every query must split the candidates
+ *   evenly; about $1.7$ times it allows 1/3-2/3 splits
  *   (centroids, subtrees of a binary tree); a limit linear in $n$
  *   means $O(1)$ queries per element. Binary search needs an
  *   invariant, not a monotone array: keep `lo` and `hi` with
@@ -39,8 +42,16 @@
  *   local minimum (compare `a[mid]` with `a[mid + 1]`). Never
  *   spend a query on a value you know, such as an endpoint.
  *   Adaptive judges may change the hidden object as long as the
- *   replies stay consistent: answer only when one candidate is
- *   left, and do not rely on average-case (random) query counts.
+ *   replies stay consistent: answer once every candidate still
+ *   consistent accepts the same answer (often long before one is
+ *   left), and do not rely on average-case (random) query counts.
+ *   Non-adaptive judge (object fixed in advance) and queries
+ *   that stay legal when relabelled (sets, pairs; not
+ *   intervals): relabel the elements by a random permutation and
+ *   undo it in the answer. A deterministic strategy then fails
+ *   each test with its failure rate over the relabellings of
+ *   that test's object, which local runs measure; a hidden order
+ *   of all elements becomes a uniformly random permutation.
  *   Set-valued replies and adaptive judges (transcripts): see the
  *   constructive note.
  *   Local testing: an interactor reads queries on stdin, writes
@@ -64,6 +75,31 @@
  *   consistent candidates and ask the query that splits them
  *   best; telling $k$ behaviours apart needs at most $k - 1$
  *   tests (add one only when it splits a group).
+ *   Edge-count replies on a hidden graph: with $e(X)$ the edges
+ *   inside $X$ and $"cut"(X)$ those leaving it, for $v in.not X$:
+ *   $e(X + v) - e(X) = |N(v) inter X|$ and
+ *   $"cut"(X + v) - "cut"(X) = deg v - 2 |N(v) inter X|$. Replies
+ *   $e([l, r])$: take $r = 2, dots, n$ in order; the edges inside
+ *   $[1, r - 1]$ are known, so $e([l, r]) - e([l, r - 1])$ costs
+ *   one query, and the largest $l$ where it is $>= t$ (the $t$-th
+ *   nearest neighbour of $r$ below it) is a binary search:
+ *   $n - 1 + m ceil(log_2 n)$ queries in all. Sign-only replies,
+ *   e.g. of $f(X) = "cut"(X + u) - "cut"(X)$, which falls from
+ *   $deg u$ to $-deg u$ in steps of 0 or 2 as $X$ grows: binary
+ *   search the prefixes of an order of the other vertices for the
+ *   first with $f <= 0$. There $f in {0, -1}$, and if $f = -1$
+ *   the prefix before has $f = 1$. Adding a vertex to a set with
+ *   $f in {0, 1}$, or removing one from a set with
+ *   $f in {0, -1}$, shows by the sign whether $f$ moved: one
+ *   query per vertex.
+ *   Few distinct values, replies to "is `a[i] > a[j]`?": a deque
+ *   pass inserts the elements in order, `x` at the front if
+ *   `a[back] > a[x]`, else at the back. It asks $n - 1$ times,
+ *   sorts any two-valued array and ends with every copy of the
+ *   maximum. With $t$ distinct values, $t - 1$ passes sort, each
+ *   over the previous deque without its last element (a
+ *   maximum, kept at the end): $(t - 1) n - binom(t, 2)$
+ *   questions.
  * Source: UCup interactive training packet.
  * Status: run against a judge process through pipes
  */

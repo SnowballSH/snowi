@@ -175,7 +175,8 @@ $B y - A x$ for $A, B >= 0$ (a closure min cut). For neighbouring
 hull points $P$, $Q$ ask with $A = Q_y - P_y$, $B = Q_x - P_x$: a
 point strictly below $P Q$ splits it, else $P Q$ is a hull edge.
 One call per hull vertex and edge; lattice points in an
-$n times n$ box give $O(n^(2\/3))$ hull vertices.
+$n times n$ box give $O(n^(2\/3))$ hull vertices (_Primitive
+vectors_ in _Geometry facts_).
 
 === Recognition
 - Plain implications between booleans with no costs, "not both",

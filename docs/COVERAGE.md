@@ -145,3 +145,114 @@ Known gaps:
   Hamiltonian path claims in the colouring bullet are exhaustive up to 36
   cells, and larger boards rest on a proof.
 - The relabelling speed-ups were measured on one loaded box.
+
+## UCup Season 4 Semifinals and Season 5 Stages 4-8 (2026)
+
+Goal: the same as for Seasons 4-5 above, for the 87 problems added to the
+training collection after that pass: the Season 4 Semifinals (13) and their
+warm-up (8), Season 5 Stage 4 (13), and Season 5 Stages 5 to 8 (53).
+Additions went to the full packet only: the text of both ICPC packets is
+byte-identical to before (pdftotext of the old and new PDFs compared).
+
+### Method
+
+1. Every problem has a full write-up in the collection, solved and
+   stress-tested against an independent brute force, then reviewed by a
+   second agent.
+2. Four area agents read every write-up, listed the non-basic facts each
+   solution relies on, looked each one up in snowi under alternative
+   wordings, and gave it a print status confirmed against the text of the
+   four PDFs. They proposed additions for the reusable gaps.
+3. Three writers on disjoint files added the ideas worth keeping, as general
+   facts rather than contest write-ups. Each printed statement has its own
+   fresh brute force or exact check, with a deliberately wrong variant to
+   show the check can fail.
+4. A cue agent made every key idea reachable from *Recognition cues* or
+   *Technique finder*, checking the claims in the new rows the same way.
+5. Two read-only reviews of the additions raised 11 findings, all fixed.
+   A second, independent pass then tried to refute every added statement
+   with fresh code, testing each algorithm exactly as written and dropping
+   each condition to see whether it is needed. It raised 21 findings (2
+   medium, 19 low), all fixed. The medium ones: a huge number of
+   alternating moves was clamped instead of reduced modulo the cycle
+   length, and seven cue rows pointed to ideas no note stated (their right
+   cells are now self-contained).
+
+### Numbers
+
+| Area | Problems | Both ICPC packets | Full only | Partly stated | Missing | Textbook | Problem-specific |
+|---|---|---|---|---|---|---|---|
+| Algebra, number theory and probability | 23 | 14 | 9 | 10 | 20 | 22 | 24 |
+| Data structures, DP and trees | 25 | 10 | 10 | 13 | 10 | 18 | 24 |
+| Graphs, strings and geometry | 18 | 14 | 19 | 10 | 9 | 13 | 15 |
+| Constructive, games and interactive | 21 | 2 | 14 | 10 | 12 | 21 | 26 |
+| **Total** | 87 | 40 | 52 | 43 | 51 | 74 | 89 |
+
+Counts are (problem, fact) pairs. The audits proposed 41 note additions:
+38 were added, 2 merged into existing facts, and 1 (a two-run design
+heuristic) became a cue row instead. One older bullet was corrected: an
+adaptive judge cannot beat a deterministic strategy that is right within
+the limit for every fixed object; the old text demanded an injective
+transcript, which is stronger than needed.
+
+Cues: before the additions the key ideas of 30 of the 87 problems were
+reachable from a cue or a finder line. Now 86 are, through 53 new rows in
+*Recognition cues*. The exception is S4-SF F, which was unsolved in contest
+and has no known key idea.
+
+### Ideas added
+
+| # | Idea | Problems | Note |
+|---|---|---|---|
+| 1 | Universal Euclid (floor walks in any monoid) | S5-6 J | *Number theory facts* |
+| 2 | Orders of affine maps and triangular matrices mod $P$ | S5-6 J | *Number theory facts* |
+| 3 | Modulo $2^k$: inverses, exact division, divisibility test | S4-SFW C, S4-SFW G | *Number theory facts* |
+| 4 | Square roots modulo $p^e$ | S5-4 I | *Number theory facts* |
+| 5 | Balanced marks in every window (converse of balanced words) | S5-8 J | *Number theory facts* |
+| 6 | Sums of powers by power-residue class | S5-7 C | `numtheory/primitive-root` Notes |
+| 7 | Cycles of blocks: $N [x^N] ln 1/(1 - B)$, power sums | S5-6 A | *Generating functions* |
+| 8 | Iterates of a series are polynomial in $m$ | S5-6 M | *Generating functions* |
+| 9 | Sum thresholds: threshold graphs and the insertion DP; Euler's Eulerian series | S4-SFW B | *Counting formulas* |
+| 10 | Partitions in a box, $q$-binomials | S5-5 C | *Counting formulas* |
+| 11 | Falling moments: the transposed divide-and-conquer product | S5-5 F | *Polynomial techniques* |
+| 12 | Frieze rule (Conway-Coxeter) and its determinant form | S5-6 B | *Linear algebra facts* |
+| 13 | Cyclic 0/1 strings as polynomials over $FF_2$ | S5-7 M | *Linear algebra facts* |
+| 14 | Electrical flow, star-mesh elimination | S5-8 H | *Linear algebra facts* |
+| 15 | Concave gap costs: the candidate stack | S5-8 F | *DP techniques* |
+| 16 | Two centres: quadrangle inequality, level-by-level sweep | S5-5 J | *DP techniques* |
+| 17 | Signed digits | S5-6 K | *DP techniques* |
+| 18 | Segment-tree node lengths, the splitting node | S5-5 A | *Designing a segment tree node* |
+| 19 | Dynamic MST, offline | S5-6 F | *Offline techniques* |
+| 20 | Peeling leaves | S5-4 B | *Tree techniques* |
+| 21 | Pairs priced $max(c_u, c_v)$ | S4-SFW E | *Graph theory facts* |
+| 22 | Labels (time, resource) with random pick-up points | S5-8 G | *Graph theory facts* |
+| 23 | Parameterised matching | S5-8 E | *String facts* |
+| 24 | Primitive vectors and convex lattice polygons | S5-8 M | *Geometry facts* |
+| 25 | Triangle around a point | S5-5 E | *Geometry facts* |
+| 26 | Power diagram | S5-7 H | *Geometry facts* |
+| 27 | Discrete bounce period | S5-5 B | *Geometry facts* |
+| 28 | Steiner formula, least perimeter inside a convex polygon | S5-8 I | *Geometry facts* |
+| 29 | Remoteness; moves that fail with one shared chance | S5-8 K | *Game theory* |
+| 30 | Mixed strategies by LP | S5-4 F | *Game theory* |
+| 31 | Huge alternating move counts: thresholds, cycles, undo | S5-6 C | *Game theory* |
+| 32 | At most $L$ equal items in a row | S5-8 D | *Constructive problems and invariants* |
+| 33 | Rotor-router | S5-6 D | *Constructive problems and invariants* |
+| 34 | Threshold jobs | S5-7 J | *Constructive problems and invariants* |
+| 35 | Warnsdorff search with random tie-breaks | S5-7 L | *Constructive problems and invariants* |
+| 36 | Forest labels from DFS brackets (merged into Two runs) | S5-5 I | *Constructive problems and invariants* |
+| 37 | $[l, r] xor k$ as aligned blocks | S5-4 G | *Bit tricks* |
+| 38 | Edge-count and sign-only oracles | S5-6 L, S4-SF D | `misc/interactive` Notes |
+| 39 | Random relabelling against a non-adaptive judge | S5-7 L | `misc/interactive` Notes |
+| 40 | Deque passes with few distinct values; answers that suit many objects | S5-5 H | `misc/interactive` Notes |
+
+Known gaps:
+
+- S4-SF F has no cue row: it was unsolved in contest and no key idea is known.
+- *Bit tricks*: that $[l, r] xor k$ merges into at most $B$ ranges is
+  exhaustive for $B <= 8$, not proven; the $2 B - 2$ aligned blocks are.
+- *Constructive problems and invariants*: the knight's tour success rates
+  of the Warnsdorff bullet are Monte Carlo estimates.
+- *Geometry facts*: the rounded polygon is checked against stadium and
+  scaled-body families, not proven optimal among all regions.
+- The source solutions were checked locally, not on a judge. For S5-7 M
+  only an upper bound on the round count is known for $n = 16$.

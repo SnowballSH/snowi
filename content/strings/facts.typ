@@ -133,6 +133,14 @@
   counts the borders $j$ of `s[0, i)`, 0 included, with
   `pi[j] = 0`: the distinct letters `s[j]` that position $i$ must
   avoid.
+- Equal up to renaming letters ($s_i = s_j <=> t_i = t_j$,
+  parameterised matching): replace each letter by the distance back
+  to its previous occurrence, 0 if none; two strings match iff these
+  codes are equal. In a window, an entry $a$ at index $i$ (from 0)
+  reads $a$ if $a <= i$, else 0. KMP, Z and Aho-Corasick work on the
+  codes if every value is reread this way against the current match
+  length, when building and when scanning (trie edges in a hash
+  map): $O(n + sum |w|)$.
 - Longest balanced substring of a bracket string, with prefix
   sums $P_0..P_n$ (`(` is $+1$): the largest of $j - 1 - i$ over
   consecutive strict prefix-minimum records $i < j$ from the

@@ -25,7 +25,16 @@ first.]
   new $j$ pops candidates from the back while it beats them at
   their first $i$, then binary searches where it starts to win,
   $O(n log n)$; or CDQ on $i$. One layer of `old`: SMAWK is
-  $O(n)$.]
+  $O(n)$.#full[ With the reverse inequality ($>=$; e.g.
+  $w(j, i) = f(x_i - x_j)$ with $f$ concave and $x$ sorted) a newer
+  $j$ wins on a prefix of the later $i$: keep a stack of
+  (candidate, last $i$ it owns), the top owning the smallest $i$. A
+  new $j$ first drops the top if its last $i$ is $j$, then pops the
+  top while $j$ is at least as good at the top's last $i$, then
+  binary searches where it stops winning. The deque gives wrong
+  answers here. Two candidates cross at most once, so a Li Chao
+  tree over the indices (comparing values of $w$, not lines) also
+  works, candidate $j$ inserted on $[j + 1, n]$.]]
 #full[#fact[Lines][$"dp"[i] = min_j ("dp"[j] + a_j b_i + c_j)$ plus
   terms in $i$ alone is a minimum of lines
   $a_j x + ("dp"[j] + c_j)$ at $x = b_i$; add line $j$ once
@@ -124,6 +133,13 @@ for x in a:
     f, t = g, nxt(t, ch)
   return sum(f[q] for q in range(Q) if accept(q)) + accept(t)",
 )
+- Signed digits, $sum_m c_m b^m = 0$ with integers $|c_m| <= D$,
+  $D >= 1$ (two costs that must tie, sums of $plus.minus 2^k$):
+  scan from the top digit with $V <- b V + c_m$. Once
+  $|V| >= D\/(b - 1)$ it never returns to 0, so a digit DP keeps
+  only $|V| < D\/(b - 1)$: digits in $[-2, 2]$ in base 2 leave
+  $V in {-1, 0, 1}$. From the bottom, the carry stays within
+  $D\/(b - 1)$ in absolute value.
 ]
 
 === Insertion (component) DP
@@ -200,6 +216,18 @@ that depend on whether a neighbour is larger.
   minimum of lines of slope $sqrt(m_j)$ (`ds/li-chao`, adding line
   $j$ once $x$ passes $u_j$); mirror for $u_j >= x$. Recompute
   the winner's value exactly.
+- Two centres among sorted points $v_0 < dots < v_(D - 1)$, each
+  group $G_i$ sent whole to the cheaper one, costing $F_i (x)$ from
+  a centre at $x$: if every $F_i$ is valley-shaped (non-increasing,
+  then non-decreasing; e.g. $sum_(p in G_i) |x - p|$),
+  $C(a, b) = sum_i min(F_i (v_a), F_i (v_b))$ satisfies the
+  quadrangle inequality for
+  $a_1 <= a_2 <= b_1 <= b_2$, so the smallest best $b >= a$ never
+  moves left as $a$ grows (`dp/dc-opt`). If one entry is slow to
+  evaluate, run the recursion level by level: a level asks at most
+  $2 D$ entries, which, node by node and by increasing $b$, never
+  decrease in either coordinate, so one forward sweep can evaluate
+  them all.
 - Huge counts of a few kinds of items: an optimum is mostly copies
   of one or two patterns, adjacent on the upper convex hull of
   value against composition. Fix all but a margin of a few copies
