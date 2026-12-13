@@ -29,17 +29,17 @@ values or a small $k$ are budgets too (index by value, $2^k$).
   (convolution)? DP, `combo/binom`, _Counting formulas_,
   _Probability and expectation_, `poly/ntt`, `poly/lagrange`,
   `linalg/matrix`.]
-#fact[B. Optimise][Monotone in the answer (binary search)? An
+#fact[B. Optimize][Monotone in the answer (binary search)? An
   exchange argument that fixes the order (sort, then DP)? The
   shape of the DP transition? Exactly $k$ items (WQS)? A graph:
   shortest path, MST, flow, cut? _DP techniques_, `dp/dc-opt`,
   `dp/wqs`, `ds/li-chao`, `graph/dijkstra`, `ds/dsu`,
   `flow/min-cost-flow`, `misc/ternary-search`.]
-#fact[C. Decide or build][An invariant or colouring that rules out
+#fact[C. Decide or build][An invariant or coloring that rules out
   the bad cases? Does the brute force agree on all small inputs?
   Two options per object (2-SAT)? Matching and Hall, degrees and
   Euler? `graph/two-sat`, `flow/hopcroft-karp`, _Flow and cut
-  modelling_, `graph/euler-path`, _Graph theory facts_.]
+  modeling_, `graph/euler-path`, _Graph theory facts_.]
 #fact[D. Many queries][Offline allowed (sort, sweep, reverse time,
   Mo)? Updates? What does a node store and how do two merge? Paths
   and subtrees: Euler tour, HLD. `ds/fenwick`, `ds/segtree`,
@@ -71,13 +71,13 @@ too slow, keep it and use step 4 to reduce the work.
 - Binary search the answer: "least maximum" becomes yes or no.
 - Fix one dimension (the maximum, the first element), solve the rest.
 - Offline: reorder queries; reverse time (deletions become inserts).
-- Backwards: run the process from the end, where choices are forced.
+- Backward: run the process from the end, where choices are forced.
   To remove one block so a scan still succeeds, compare the state
   after each prefix with the largest state that succeeds from each
   suffix (_DP techniques_).
 - Small-to-large: merge the smaller set into the larger.
 - Pattern: print brute force answers for small inputs, guess, prove.
-- Put the update on the edge: store differences (between neighbours,
+- Put the update on the edge: store differences (between neighbors,
   child minus parent), so a range update touches two places and a
   suffix or subtree update one. Adding a linear function on a
   range: second differences, prefix-summed twice.
@@ -109,7 +109,7 @@ too slow, keep it and use step 4 to reduce the work.
 
 === More questions per kind
 - A: a sum over a structure (subsets, paths, trees) of a product:
-  DP over that structure. Symmetric objects: Burnside. Labelled
+  DP over that structure. Symmetric objects: Burnside. Labeled
   components: exp and log of generating functions (_Generating
   functions_). Gcd and divisors: Möbius (_Number theory facts_).
 - B: the best bottleneck (largest minimum edge): sort the edges
@@ -139,6 +139,6 @@ too slow, keep it and use step 4 to reduce the work.
 - Iterate over the answer value instead of the input, over
   divisors instead of multiples, or over the smaller side (split
   by size at $sqrt(n)$).
-- Randomise: a random order, random weights, random sampling when
-  witnesses are many (_Randomisation and hashing_).
+- Randomize: a random order, random weights, random sampling when
+  witnesses are many (_Randomization and hashing_).
 ]

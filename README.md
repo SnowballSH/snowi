@@ -98,7 +98,7 @@ In PyPy, paste the definitions above `main()` in
 shows expected example results as comments so you can paste the code into
 a script.
 
-## Licence
+## License
 
 The code is original, written for this repository, with ideas credited in
 each snippet's `Source` field (mostly kactl, the AtCoder Library and maspy's

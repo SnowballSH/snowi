@@ -9,7 +9,7 @@ Description: A convex piecewise-linear $f$ with integer
 Precondition: `slide` needs `a <= b`. Keep values below
   $2^63$ for speed.
 Time: $O(log n)$ per hinge, $O(1)$ for the rest (clearing is
-  amortised), $O(n)$ for `eval`.
+  amortized), $O(n)$ for `eval`.
 Interface:
   `st = SlopeTrick()` starts as $f(x) = 0$ for every `x`. Arguments
     are ints; `x` ranges over all integers (or reals).
@@ -74,12 +74,12 @@ Notes: Think of it when a DP has one numeric state `x` (a
   $max(0, x - a)$, with transitions "min over $y <= x$", "min
   over a window around $x$", "shift", or "add two functions".
   Signals: make an array monotone with fewest $plus.minus 1$
-  steps (record `top_l()` per step and clamp backwards for an
+  steps (record `top_l()` per step and clamp backward for an
   optimal array; strictly increasing: use `a[i] - i`;
-  neighbours within `d`: `slide(-d, d)` in place of
+  neighbors within `d`: `slide(-d, d)` in place of
   `prefix_min()`, rising by 0 to `d`: `slide(0, d)`), move at
   speed at most 1 and pay distances at given times
-  (`slide(-t, t)`), equalise root-to-leaf path lengths on a tree
+  (`slide(-t, t)`), equalize root-to-leaf path lengths on a tree
   (add the children's functions small-to-large, as at the end of
   the Example). `add_x_minus_a(a)` raises `min_f` by
   `top_l() - a` if `a` is left of the minimum, pushes `a` into

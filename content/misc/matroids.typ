@@ -2,7 +2,7 @@
 
 #full[
 A matroid is a "can these coexist?" rule for which greedy by weight
-is always optimal. Recognise one, and Kruskal's proof covers your
+is always optimal. Recognize one, and Kruskal's proof covers your
 greedy; with two such rules at once, use matroid intersection.
 
 === Definitions
@@ -54,7 +54,7 @@ greedy; with two such rules at once, use matroid intersection.
   table.header[*Matroid*][*Independent sets*][*Test*],
   ..if variant.get() == "full" {(
     [uniform], [at most $k$ elements], [count],
-    [partition], [at most $c_j$ of colour $j$], [counts],
+    [partition], [at most $c_j$ of color $j$], [counts],
     [graphic], [forests], [DSU],
     [linear], [independent vectors], [Gaussian elimination],
   )} else {()},
@@ -64,7 +64,7 @@ greedy; with two such rules at once, use matroid intersection.
 )
 #full[
 - Scheduling is transversal (job $i$ fits slots $1, dots, d_i$), and
-  for prefix neighbourhoods Hall's condition is the prefix test.
+  for prefix neighborhoods Hall's condition is the prefix test.
   Most profit: by deadline, push profits into a min-heap and pop
   the cheapest whenever it holds more jobs than the deadline.
 ]
@@ -98,7 +98,7 @@ $M_1$ and $M_2$ on the same ground set. $S$ grows by one per round:
   tag(42pt, 19pt, [$M_2$]), tag(87pt, 19pt, [$M_1$]), tag(132pt, 19pt, [$M_2$]), tag(177pt, 19pt, [$M_1$]),
   tag(30pt, 8pt, [source: $S + y_1$ in $M_1$], fill: soft, width: 80pt),
   tag(190pt, 8pt, [sink: $S + y_3$ in $M_2$], fill: soft, width: 80pt),
-  tag(110pt, 41pt, [shaded squares: in $S$. An arc labelled $M_j$ joins $x$ and $y$],  fill: soft, width: 220pt),
+  tag(110pt, 41pt, [shaded squares: in $S$. An arc labeled $M_j$ joins $x$ and $y$],  fill: soft, width: 220pt),
   tag(110pt, 50pt, [(in either direction) when $S - x + y$ is independent in $M_j$.], fill: soft, width: 220pt),
   tag(110pt, 60pt, [Flipping the path gives $S - x_1 - x_2 + y_1 + y_2 + y_3$, one element larger.], fill: soft, width: 220pt),
 )
@@ -113,17 +113,17 @@ $M_1$ and $M_2$ on the same ground set. $S$ grows by one per round:
   weight is concave in $k$.
 - Fast exchange tests. Graphic: $S - x + y$ is a forest iff $S + y$
   is, or $x$ lies on the path in $S$ between the ends of $y$.
-  Partition: $y$'s colour has room, or $x$ has $y$'s colour.
+  Partition: $y$'s color has room, or $x$ has $y$'s color.
   Linear: $S + y$ is independent, or $x$ has a nonzero coefficient
   when $y$ is written in terms of $S$.#full[ Transversal (the right
   vertices matched by a matching $M$ of $S$): search from $y$ to
-  its left neighbours, from each matched one to its partner in
+  its left neighbors, from each matched one to its partner in
   $M$, and on; $S + y$ is independent iff the search reaches a
   free left vertex, and otherwise $S - x + y$ is iff it reaches
   $x$. Scheduling: the slack tree in _Designing a segment tree
   node_.]
 - Pairs: bipartite matching (one partition per side); rainbow or
-  colour-capped spanning forest (graphic, colours); spanning
+  color-capped spanning forest (graphic, colors); spanning
   arborescence (graphic, in-degree $<= 1$ and 0 at the root); a
   common forest of two graphs on the same edges; edges whose
   removal keeps two graphs connected (two cographic). Three
@@ -219,7 +219,7 @@ of the $M_j$ against "each $e$ used at most once".
 === Recognition
 - "Choose a subset of largest weight with no cycle / independent
   vectors / all matchable / all on time / at most $c_j$ per
-  colour": sort and run the greedy.
+  color": sort and run the greedy.
 - A heap greedy you cannot prove ("keep the best, throw out the
   cheapest when overfull"): check the exchange property (3).
 - Many queries "rank, largest XOR or forest size of the elements

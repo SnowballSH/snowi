@@ -25,7 +25,7 @@ Interface:
   `ts.solve()` returns `None` if the clauses cannot all hold. Otherwise it
     returns a list `val` of `ts.n` bools (helper variables included, after the
     first `n`) with `val[x]` the value of variable `x` in one satisfying
-    assignment. Clauses may be added afterwards and `solve()` called again.
+    assignment. Clauses may be added afterward and `solve()` called again.
 Usage:
   ts = TwoSat(n)
   ts.add_clause(a, ~b)  # a or not b

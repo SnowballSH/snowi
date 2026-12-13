@@ -7,7 +7,7 @@
 #canvas(
   230pt,
   74pt,
-  // the graph: n = 6, each edge labelled with comp[e]
+  // the graph: n = 6, each edge labeled with comp[e]
   edge((8pt, 12pt), (8pt, 48pt)),
   edge((8pt, 48pt), (36pt, 30pt)),
   edge((36pt, 30pt), (8pt, 12pt)),

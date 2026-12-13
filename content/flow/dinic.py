@@ -75,7 +75,7 @@ Notes: Read a minimum cut as the edges from source-side to
   phases. Think of max flow for "can every demand be met", "pair
   things up, each usable $k$ times", "fewest edges or vertices
   to delete to separate", "pick a subset where taking $x$ forces
-  $y$": see the modelling note. With $n$ up to $10^6$ the
+  $y$": see the modeling note. With $n$ up to $10^6$ the
   intended solution is usually a greedy or a formula proved by
   the cut condition, not a flow.
 Source: kactl Dinic (CC0); edge ids as in the AtCoder Library.

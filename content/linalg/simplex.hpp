@@ -19,7 +19,7 @@
  *     leaves `x` as it was. If the objective has no upper bound it
  *     returns `LPSolver::inf` and `x` is some feasible point. Call it
  *     once per solver.
- *   Other forms: to minimise, negate `c` and the returned value. For
+ *   Other forms: to minimize, negate `c` and the returned value. For
  *     $a x >= beta$ pass the row $-a$ with $-beta$. For $a x = beta$
  *     pass both `<=` rows, $a$ with $beta$ and $-a$ with $-beta$. A
  *     variable that may be negative is the difference of two

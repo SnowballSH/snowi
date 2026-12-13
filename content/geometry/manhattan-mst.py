@@ -25,7 +25,7 @@ Notes: Kruskal runs on at most $4n$ candidate edges: each point
   each opposite pair: if an MST edge leaves $p$ into octant $O$,
   it enters $q$ from the opposite octant, and among the points of
   one octant of $q$ the nearest one is at least as close to every
-  other point of that octant, so only nearest neighbours are
+  other point of that octant, so only nearest neighbors are
   needed. Per octant, a sweep by decreasing $y$ asks a Fenwick
   tree over $x - y$ for the least $x + y$. All sorts are on packed
   ints: key sorts and tuple sorts are about ten times slower in

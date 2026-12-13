@@ -12,7 +12,7 @@ Interface:
   `gauss(a, m)` reduces `a`, a list of `n` rows (lists) with at least
     `m` entries each, in place and returns `(piv, d)`. `piv` lists the
     pivot columns in increasing order and `r = len(piv)` is the rank
-    of the first `m` columns. Afterwards row `i < r` has a 1 in column
+    of the first `m` columns. Afterward row `i < r` has a 1 in column
     `piv[i]`, which is 0 in every other row, and rows `r..n-1` are 0
     in the first `m` columns. `d` is 0 if `r < n`; for a square `a`
     with `m = n` it is $det a$ in `[0, MOD)`.

@@ -20,7 +20,7 @@ Interface:
   `b.bridge[e]` is true iff removing edge `e` disconnects its two ends, which
     holds iff `e` is the only edge of its block.
   `b.cut[v]` is true iff removing vertex `v` disconnects two of its
-    neighbours, which holds iff `v` is in two or more blocks.
+    neighbors, which holds iff `v` is in two or more blocks.
   `b.tree` is the adjacency list of a forest on `n + nb` nodes: node `v < n`
     is vertex `v` and node `n + c` is block `c`. `tree[n + c]` lists the
     vertices of block `c` (2 or more) and `tree[v]` lists `n + c` for every

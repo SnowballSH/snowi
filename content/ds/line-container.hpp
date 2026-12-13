@@ -40,7 +40,7 @@
  *   are kept sorted by slope; `isect` finds `p` by floor division,
  *   so equal slopes and integer breakpoints are handled exactly. A
  *   new line that is never the maximum is erased at once, and the
- *   neighbours it hides are erased while it is added, so each line
+ *   neighbors it hides are erased while it is added, so each line
  *   is erased at most once. Signals: a DP term $a_i b_j$ queried
  *   in any order; maximizing $sum a - lambda sum b$ for many
  *   $lambda$ (Dinkelbach, parametric search), where each item is a

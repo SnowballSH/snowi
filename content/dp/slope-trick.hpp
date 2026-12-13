@@ -9,7 +9,7 @@
  * Precondition: Breakpoints, shifts and values stay below
  *   $10^18$ in absolute value. `slide` needs `a <= b`.
  * Time: $O(log n)$ per hinge, $O(1)$ for the rest (clearing is
- *   amortised), $O(n log n)$ for `eval`.
+ *   amortized), $O(n log n)$ for `eval`.
  * Interface:
  *   `SlopeTrick st` starts as $f(x) = 0$ for every `x`. Arguments and
  *     results are `ll`; `x` ranges over all integers (or reals).
@@ -63,7 +63,7 @@
  *   ll steps = st.min_f; // a = {5, 2, 4, 1}: 6
  *   // An optimal b: store opt[i] = st.top_l() after step i,
  *   // then b[n-1] = opt[n-1], b[i] = min(b[i + 1], opt[i]).
- *   // Strictly increasing: run on a[i] - i. Neighbours within
+ *   // Strictly increasing: run on a[i] - i. Neighbors within
  *   // d, |b[i] - b[i-1]| <= d: slide(-d, d) in place of
  *   // prefix_min(). Rising by 0 to d: slide(0, d) instead.
  *   // f += g for another SlopeTrick g, which is emptied (on a
@@ -77,7 +77,7 @@
  *   over a window around $x$", "shift", or "add two functions".
  *   Signals: make an array monotone with fewest $plus.minus 1$
  *   steps, move at speed at most 1 and pay distances at given
- *   times (`slide(-t, t)`), equalise root-to-leaf path lengths
+ *   times (`slide(-t, t)`), equalize root-to-leaf path lengths
  *   on a tree (add the children's functions small-to-large, as
  *   at the end of the Example). `add_x_minus_a(a)` raises `min_f`
  *   by `top_l() - a` if `a` is left of the minimum, pushes `a`

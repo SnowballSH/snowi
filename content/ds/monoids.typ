@@ -69,13 +69,13 @@ T op(T a, T b) {
   So `f` is $O(log n)$, a pull-up calls it once ($O(log^2 n)$ per
   update), and a query carries `h` through its $O(log n)$ nodes
   from left to right.]
-#fact[Another colour][Best value among elements whose colour is
+#fact[Another color][Best value among elements whose color is
   not `c` (Borůvka: the cheapest edge leaving my component). Store
-  `(v1, c1, v2)`: the best value, its colour, and the best value of
-  any other colour. Merge: `v1` is the larger best; `v2` is the
-  max of both `v2` and of each child's `v1` whose colour differs
+  `(v1, c1, v2)`: the best value, its color, and the best value of
+  any other color. Merge: `v1` is the larger best; `v2` is the
+  max of both `v2` and of each child's `v1` whose color differs
   from the new `c1`. Answer `c1 != c ? v1 : v2`. Or sort the
-  elements by colour and query prefix and suffix structures
+  elements by color and query prefix and suffix structures
   around `c`'s block.]
 
 === Lazy tags

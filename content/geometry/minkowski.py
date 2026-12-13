@@ -1,9 +1,9 @@
 """
 Title: Minkowski sum
 Description: Returns the Minkowski sum $A + B = {a + b}$ of two
-  convex polygons, counter-clockwise from its smallest point (by
+  convex polygons, counterclockwise from its smallest point (by
   `x`, then `y`).
-Precondition: `a`, `b` non-empty, convex, counter-clockwise and
+Precondition: `a`, `b` non-empty, convex, counterclockwise and
   without collinear vertices, as from `convex_hull` (one or two
   points are fine). The sum is then the same kind of polygon, with
   at most $n + m$ vertices. Exact for integers.
@@ -11,16 +11,16 @@ Time: $O(n + m)$.
 Interface:
   `minkowski(a, b)` returns the polygon of all sums `p + q` with `p` in
     polygon `a` and `q` in polygon `b` (insides included). Each of `a`,
-    `b` lists the corners of a convex polygon counter-clockwise,
+    `b` lists the corners of a convex polygon counterclockwise,
     starting anywhere, first not repeated; a single point or the two
     ends of a segment also work. The result has the same form and starts
     at its smallest corner (by `x`, then `y`): no repeated point, no
     three collinear. `a` and `b` are lists of `(x, y)` and are not
     changed.
 Usage:
-  s = minkowski(a, b)  # counter-clockwise
+  s = minkowski(a, b)  # counterclockwise
 Tweak: $A - B$: negate the points of `b` first (a half turn keeps
-  the order counter-clockwise). Sum of $k$ polygons: sum them in
+  the order counterclockwise). Sum of $k$ polygons: sum them in
   pairs, or merge all edges by angle at once.
 Example:
   >>> tri = [(0, 0), (2, 0), (0, 1)]
@@ -35,7 +35,7 @@ Example:
   >>> meet((0, 0)), meet((1, 1)), meet((2, 0))
   (True, True, False)
 Notes: The extreme point of $A + B$ in a direction is the sum of
-  the extreme points of $A$ and $B$, so "maximise a linear function
+  the extreme points of $A$ and $B$, so "maximize a linear function
   of $a + b$" is one query on the sum. The translations $t$ for
   which $A$ and $B + t$ overlap form $A - B$ (collision checks,
   free space of a moving robot); the distance between convex

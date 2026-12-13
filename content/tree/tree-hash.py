@@ -21,7 +21,7 @@ Interface:
     of the same or of different calls, get the same id exactly
     when they are isomorphic as rooted trees (root to root; the
     order of the children does not matter). A leaf always has
-    id 1. `adj[v]` lists the neighbours of `v`.
+    id 1. `adj[v]` lists the neighbors of `v`.
   `th.unrooted(adj)` returns one id: two trees get the same one
     exactly when they are isomorphic as unrooted trees. It is the
     smaller of `rooted(adj, c)[c]` over the centers `c`.
@@ -38,7 +38,7 @@ Usage:
   th = TreeHash()  # one object for all trees compared
   ids = th.rooted(adj, r)  # ids[v]: subtree of v
   iso = th.unrooted(adj1) == th.unrooted(adj2)
-Tweak: Coloured vertices: `key = (col[q[i]],) + tuple(kids)`. Edge
+Tweak: Colored vertices: `key = (col[q[i]],) + tuple(kids)`. Edge
   labels: sort `(label, child id)` pairs instead. Forests: hash
   each tree, then sort the ids.
 Example:
@@ -68,11 +68,11 @@ Example:
   ...     aut *= seen[key]
   >>> aut  # swap 1 and 2, swap 3 and 4, swap 5 and 6
   8
-Notes: Cues: "are these trees the same up to relabelling", "number
+Notes: Cues: "are these trees the same up to relabeling", "number
   of different subtrees", "which roots give the same rooted tree"
   (group roots by `rooted(adj, r)[r]` in $O(n^2 log n)$, or by
   rerooted hashes below in $O(n)$), symmetric trees, counting
-  automorphisms (Example) or distinct labellings ($n!$ over the
+  automorphisms (Example) or distinct labelings ($n!$ over the
   automorphisms). An isomorphism maps centers to centers, hence
   the rooting at a center; two centers are the middle edge of
   every diameter. Random hashes instead of exact ids: $h(v) =

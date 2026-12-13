@@ -15,7 +15,7 @@
   square-node(90pt, 52pt, [2]),
   tag(12pt, 32pt, [left], fill: soft),
   tag(110pt, 32pt, [right], fill: soft),
-  tag(60pt, 65pt, [thick: matched; grey: `cover()`], fill: soft, width: 120pt),
+  tag(60pt, 65pt, [thick: matched; gray: `cover()`], fill: soft, width: 120pt),
   tag(148pt, 15pt, [`ml`]),
   cells(160pt, 10pt, ([1], [0], [$-1$])),
   tag(148pt, 49pt, [`mr`]),

@@ -73,7 +73,7 @@
  *   a subarray" (prefix xors), "k-th smallest pairwise xor" (binary
  *   search on the answer with `count_less`), and online "minimum
  *   xor with any stored value". To make bit `i` of `y ^ x` a 0, a
- *   walk goes to the child labelled with bit `i` of `x`; the other
+ *   walk goes to the child labeled with bit `i` of `x`; the other
  *   child makes it a 1. `kth` takes the other child when the first
  *   one holds at most `k` values. Erasing only decrements counts,
  *   so empty nodes stay; a count of 0 means missing. When a query

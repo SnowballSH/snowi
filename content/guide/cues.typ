@@ -25,7 +25,7 @@ techniques_, _DP techniques_.
   ["every value used", "no bad position"], [inclusion-exclusion],
   ["exactly $k$" fixed points or pairs], ["at least", binomial inversion],
   [easy if items could collide], [Stirling inversion],
-  [labelled, "connected", "components"], [EGF: all $= exp$(connected)],
+  [labeled, "connected", "components"], [EGF: all $= exp$(connected)],
   [a root with children of the same kind], [Lagrange inversion],
   [prefix never below 0, brackets, trees], [reflection, cycle lemma, Catalan],
   [$plus.minus 1$ walk inside a strip, Kadane], [reflection sum; sticky walk],
@@ -35,7 +35,7 @@ techniques_, _DP techniques_.
   [huge $m$ ($10^9$), only comparisons], [polynomial: `poly/lagrange`],
   [a DP dimension that only adds up], [evaluate at $n + 1$ points],
   [fixed linear step, $n <= 10^18$], [`linalg/matrix`, `poly/linear-rec`],
-  ["up to rotation", distinct colourings], [Burnside],
+  ["up to rotation", distinct colorings], [Burnside],
   [blocks around a cycle of $N$], [$N [x^N] ln 1\/(1 - B)$],
   [non-crossing lattice paths], [LGV determinant],
   [sum $equiv r$ mod a small $k$], [residue DP; roots of unity],
@@ -52,7 +52,7 @@ _Probability and expectation_.
 #cues(
   ["expected number of ..."], [sum of probabilities per item],
   [expected maximum or time], [$E[X] = sum_(k >= 1) P(X >= k)$],
-  [random process until it stops], [DP backwards from the end],
+  [random process until it stops], [DP backward from the end],
   [random walk with cycles], [equations; tridiagonal on a line],
   ["output $p q^(-1)$ modulo ..."], [count outcomes, divide once],
   [random removals, shuffled deck], [a uniform random permutation],
@@ -111,7 +111,7 @@ _Linear algebra facts_.
   [toggles, Lights Out], [chase rows, then eliminate over $FF_2$],
   [rectangle sums or flips mod 2], [2D prefix or difference parities],
   [count solutions of parity rules], [$2^f$, $f$ free variables],
-  [only "equal" and "different" rules], [parity DSU (`ds/dsu`), 2-colouring],
+  [only "equal" and "different" rules], [parity DSU (`ds/dsu`), 2-coloring],
   [product is a perfect square], [exponent parities as XOR vectors],
   [rank of unions, disjoint bases], [random coefficients mod $p$],
   [traces of $A^k$, closed walk sums], [Newton: power sums give $det$],
@@ -131,7 +131,7 @@ _String facts_.
   [equal up to renaming the letters], [previous-occurrence distances],
   [distinct substrings, $k$-th substring], [`strings/suffix-automaton`],
   [compare substrings, LCP], [`strings/string-hash`, suffix array],
-  [longest palindrome at each centre], [`strings/manacher`],
+  [longest palindrome at each center], [`strings/manacher`],
   [distinct palindromic substrings], [`strings/eertree`],
   [squares, cubes, repetitions], [runs: fewer than $n$ of them],
   [delete one letter, compare the results], [runs of equal letters],
@@ -161,12 +161,12 @@ notes of `geometry/convex-hull` and `geometry/minkowski`.
   [groups split by lines], [lines through two input points],
   [lattice points in a polygon], [Pick; or column by column],
   [convex lattice $n$-gon, $n$ large], [Primitive vectors sorted by angle],
-  [all pairs closer than $d$], [grid of cells, scan the neighbours],
+  [all pairs closer than $d$], [grid of cells, scan the neighbors],
   [integral of a density over a region], [Green's theorem, quadrature],
   [shortest path around obstacles], [tangents and arcs, visibility graph],
   [order points with only left turns], [always possible: a spiral],
   [join boundary pairs, no crossings], [no two pairs alternate],
-  [triangle centres, circles, ellipses], [the formulas in _Geometry facts_],
+  [triangle centers, circles, ellipses], [the formulas in _Geometry facts_],
 )
 
 === DP design and speed-ups
@@ -180,7 +180,7 @@ _Designing a segment tree node_ (saturating maps).
   [costs $|x - a|$, "make it sorted"], [`dp/slope-trick`],
   [$sum_i b_i = m$, convex costs $f_i (b_i)$], [the $m$ cheapest unit steps],
   [one constraint couples convex terms], [binary search its multiplier (KKT)],
-  [maximise $sum a \/ sum b$], [binary search $lambda$],
+  [maximize $sum a \/ sum b$], [binary search $lambda$],
   [best with $c$ units from two parts], [concave: merge the slopes],
   [minimum over a sliding window], [monotone deque],
   [DP pays the maximum of each block], [stack of groups: Block maximum],
@@ -188,7 +188,7 @@ _Designing a segment tree node_ (saturating maps).
   [choose a subset and its order], [exchange argument, sort, then DP],
   [subset sums, $n S <= 10^(10)$], [bitset: $O(n S \/ 64)$],
   [grid with a short side ($<= 10$)], [broken profile DP],
-  [lexicographically smallest optimum], [DP backwards, walk forwards],
+  [lexicographically smallest optimum], [DP backward, walk forward],
   [best value and how many plans give it], [(best, count) pairs per state],
   [huge counts of a few item kinds], [greedy bulk, exact DP on a margin],
   [values blow up, only the sign matters], [saturate at a bound],
@@ -249,7 +249,7 @@ _Tree techniques_, _Counting formulas_.
   ["only edges of weight $<= x$"], [Kruskal reconstruction tree],
   [path updates and path queries], [`tree/hld`],
   [walk up, pay at each new maximum], [next greater ancestor],
-  [compare sequences read upwards], [hashes of $2^k$ steps up],
+  [compare sequences read upward], [hashes of $2^k$ steps up],
   [link and cut edges online], [`tree/link-cut`],
   [subtree sums with updates], [Euler tour + `ds/fenwick`],
   [cover or match greedily on a tree], [deepest vertex first],
@@ -260,7 +260,7 @@ _Tree techniques_, _Counting formulas_.
 )
 
 === Graphs and flows
-_Graph theory facts_, _Flow and cut modelling_, _Matroids_, _Sqrt
+_Graph theory facts_, _Flow and cut modeling_, _Matroids_, _Sqrt
 decomposition and small tricks_ (bitsets), _Offline techniques_
 (Dynamic MST).
 #cues(
@@ -284,7 +284,7 @@ decomposition and small tricks_ (bitsets), _Offline techniques_
   [no cycle / independent / matchable], [matroid greedy],
   [vector rank, forest, matchable vertices in $[l, r]$], [latest basis: sweep $r$],
   [two such rules at once], [matroid intersection],
-  ["differ by exactly 1 on each edge"], [bipartite: parity = colour],
+  ["differ by exactly 1 on each edge"], [bipartite: parity = color],
   [closed walks of length mod $k$], [SCC period: labels mod $k$],
   [state = vertex plus extra info], [BFS or Dijkstra on pairs],
   [nearest of many sources], [multi-source Dijkstra, owners],
@@ -297,7 +297,7 @@ decomposition and small tricks_ (bitsets), _Offline techniques_
   [one arc per vertex, cycles banned], [`graph/directed-mst`: contract],
   [edges $(u + k, v + k)$ for all $k < ell$], [one DSU per power of two],
   [bridges, cut vertices, cactus], [`graph/bcc`, block-cut tree],
-  [is a free grid cell a cut vertex?], [ring of its 8 neighbours],
+  [is a free grid cell a cut vertex?], [ring of its 8 neighbors],
   [series-parallel, no $K_4$ minor], [contract degree 2, merge parallels],
   [reachability, cycles in a digraph], [`graph/scc`, condensation],
   [reachability from every vertex, DAG], [bitsets in topological order],
@@ -325,8 +325,8 @@ squares), _Constructive problems and invariants_ (adaptive judges).
   [hidden vertex in a tree], [centroid search],
 )
 
-=== Randomisation
-_Randomisation and hashing_, _Probability and expectation_
+=== Randomization
+_Randomization and hashing_, _Probability and expectation_
 (concentration).
 #cues(
   [all or none per value, even counts], [random XOR labels],
@@ -335,8 +335,8 @@ _Randomisation and hashing_, _Probability and expectation_
   [count equal subarrays or paths], [prefix fingerprints],
   [greedy fast for a random order], [shuffle first],
   [a random order is guaranteed], [few records: $H_k$ on average],
-  [$k$ objects that must all differ], [colour coding],
-  [random input, typical behaviour], [concentration: $O(sqrt(n))$ spread],
+  [$k$ objects that must all differ], [color coding],
+  [random input, typical behavior], [concentration: $O(sqrt(n))$ spread],
 )
 
 === Constructions
@@ -352,7 +352,7 @@ _Constructive problems and invariants_.
   [budget of $floor(k\/3)$ changes], [3 classes, take the smallest],
   [grid cells, no two touching], [4 classes $(i mod 2, j mod 2)$],
   [exactly $k$ of something], [gadgets that add up; subset sum],
-  [no two equal neighbours], [iff the largest count $c <= n - c + 1$],
+  [no two equal neighbors], [iff the largest count $c <= n - c + 1$],
   [exactly $X$ ways, $X$ huge], [double-and-add: $(p, 1) -> (2 p + b, 1)$],
   [regular: "each in exactly 3"], [Hall, perfect matchings],
   [a process that repairs violations], [decreasing potential],
@@ -372,7 +372,7 @@ numerics_, _Sqrt decomposition and small tricks_, _DP techniques_
 (Huffman).
 #cues(
   [$k$-th smallest of $n^2$ pair values], [binary search the value, count],
-  [best order of jobs or items], [exchange two neighbours, sort],
+  [best order of jobs or items], [exchange two neighbors, sort],
   [pair two lists, least max or sum], [sort both, pair in or against order],
   [jobs with deadlines], [earliest deadline; heap of the taken],
   [a job needs $v >= a_i$, then $v <- v + b_i$], [Threshold jobs: gains first, by $a$],
@@ -383,7 +383,7 @@ numerics_, _Sqrt decomposition and small tricks_, _DP techniques_
   [cyclic order, most $sum abs(x_i - x_(i + 1))$], [twice (top half $-$ bottom half)],
   [conditions that split by axis], [each axis alone, then combine],
   [cyclic array, cover a circle], [double it; total minus largest gap],
-  [hard forwards, simple from the end], [run the process backwards],
+  [hard forward, simple from the end], [run the process backward],
   [a process far too long to simulate], [stages: when is $1, 2, dots$ final?],
   [lengths summing to $n$], [fewer than $sqrt(2n)$ distinct],
   [no three lengths form a triangle], [sorted, they grow like Fibonacci],

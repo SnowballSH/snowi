@@ -47,7 +47,7 @@
  *   double d = det_real({{1, 2}, {3, 4}}); // -2
  *   // Random walk on 0..3, reflecting at 0: expected steps to
  *   // reach 3. E_3 = 0, else E_v = 1 + average of E_w over the
- *   // neighbours w. The system has cycles, so no plain DP.
+ *   // neighbors w. The system has cycles, so no plain DP.
  *   int n = 4;
  *   vector<vector<double>> a(n, vector<double>(n));
  *   vector<double> b(n, 1), e(n);

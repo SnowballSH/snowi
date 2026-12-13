@@ -1,7 +1,7 @@
 /**
  * Title: Polygon
  * Description: `area2` is twice the signed area, positive when the
- *   vertices go counter-clockwise. `centroid` is the center of mass
+ *   vertices go counterclockwise. `centroid` is the center of mass
  *   of the enclosed area. `in_polygon` returns 1 if `p` is strictly
  *   inside, 0 if it is on the boundary and -1 if outside.
  *   `polygon_cut` keeps the part of the polygon on the left of the
@@ -14,10 +14,10 @@
  * Time: $O(n)$.
  * Interface:
  *   `v` is a polygon: its vertices in order around the boundary,
- *     clockwise or counter-clockwise. The edge from `v.back()` to
+ *     clockwise or counterclockwise. The edge from `v.back()` to
  *     `v[0]` is implied; do not repeat `v[0]` at the end.
  *   `area2(v)` returns $sum_i v_i times v_(i+1)$ (indices mod $n$) as a
- *     `T`: twice the area, positive if `v` is counter-clockwise and
+ *     `T`: twice the area, positive if `v` is counterclockwise and
  *     negative if clockwise. 0 for fewer than 3 vertices.
  *   `centroid(v)` returns the center of mass of the region inside `v`
  *     (not the average of the vertices). Needs nonzero area.
@@ -54,7 +54,7 @@
  *   inside and $B = sum gcd(|Delta x|, |Delta y|)$ over the edges
  *   counts those on the boundary. Input given clockwise flips the
  *   sign of `area2`; check it before using code that assumes
- *   counter-clockwise order. `polygon_cut` of a non-convex polygon
+ *   counterclockwise order. `polygon_cut` of a non-convex polygon
  *   can return several pieces joined by zero-width bridges along
  *   the line; its area is still right. It is the step of
  *   Sutherland-Hodgman clipping: cutting by every edge of a convex

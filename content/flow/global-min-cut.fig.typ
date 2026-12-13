@@ -24,6 +24,6 @@
   tag(128pt, 38pt, [2]),
   tag(154pt, 25pt, [2]),
   tag(192pt, 19pt, [`cut = 1`]),
-  tag(192pt, 30pt, [grey: `side`]),
+  tag(192pt, 30pt, [gray: `side`]),
   tag(80pt, 52pt, [`w[2][3] = w[3][2] = 1` is the only edge cut], fill: soft, width: 160pt),
 )

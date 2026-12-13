@@ -10,7 +10,7 @@
  *   $m = 2 dot 10^5$, under 0.05 s for paths and random trees.
  * Interface:
  *   `pair<int, vi> general_matching(g)` takes `g` as `vector<vi>`,
- *     `g[v]` listing the neighbours of `v`, and does not change it.
+ *     `g[v]` listing the neighbors of `v`, and does not change it.
  *     Returns `{k, mate}`: `k` is the largest number of edges no two of
  *     which share a vertex, and `mate` (length `n`) is one such choice:
  *     `mate[v]` is the vertex paired with `v`, so `mate[mate[v]] == v`,
@@ -26,7 +26,7 @@
  *   auto [k, mate] = general_matching(g);
  *   // k = 3, mate = {1, 0, 3, 2, 5, 4}
  *   // Players alternately move a token to an unvisited
- *   // neighbour; whoever cannot move loses. The first player
+ *   // neighbor; whoever cannot move loses. The first player
  *   // wins from s iff every maximum matching covers s.
  *   auto h = g;
  *   h[s].clear();

@@ -2,7 +2,7 @@
 Title: Half-plane intersection
 Description: Intersects the half-planes left of the directed lines
   `(s, e)` inside the box $[-"big", "big"]^2$ and returns the
-  vertices of the result counter-clockwise.
+  vertices of the result counterclockwise.
 Precondition: `s != e` in each half-plane; results are floats.
   Points within `eps` $= 10^(-9)$ of a line, plus $10^(-15) (|x| +
   |y|)$ for rounding far out, count as on it: the result is empty
@@ -15,7 +15,7 @@ Interface:
   `half_plane(hs)` takes a list of pairs `(s, e)` of points; each
     stands for the half-plane on or left of the line directed from
     `s` to `e`. Returns the corners of the region common to all of
-    them and the box $[-10^9, 10^9]^2$, counter-clockwise (which
+    them and the box $[-10^9, 10^9]^2$, counterclockwise (which
     corner comes first is not fixed), as pairs of floats. Returns
     `[]` if the region is empty or has zero area. With no
     half-planes the result is the box. `hs` is not changed.
@@ -57,7 +57,7 @@ Notes: Decide whether touching counts. This code drops results
   at $10^9$ are only good to about $10^(-7)$: without the
   rounding term in `out`, a line through a box corner would
   split it into two vertices. Linear programs in two variables
-  are half-plane intersections: maximise the objective over the
+  are half-plane intersections: maximize the objective over the
   vertices. "A point that sees every wall" (polygon kernel),
   "the region closer to site $a$ than to all others" (a Voronoi
   cell: keep the $a$ side of each perpendicular bisector) and

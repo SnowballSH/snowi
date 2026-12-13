@@ -43,7 +43,7 @@ Example:
   # Start idx in operation order. Its two halves are now
   # sorted by Y. Operation t adds (X[t], Y[t]) or, if ask[t],
   # counts prior points with both coordinates <= its own.
-  # Compress X for the Fenwick tree and initialise res to 0.
+  # Compress X for the Fenwick tree and initialize res to 0.
   k, merged = l, []
   for i in range(m, r):
     t = idx[i]

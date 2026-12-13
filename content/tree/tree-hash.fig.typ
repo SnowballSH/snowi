@@ -31,7 +31,7 @@
   tag(49pt, 42pt, [*1*], fill: soft),
   tag(79pt, 42pt, [*2*], fill: soft),
   tag(79pt, 60pt, [*1*], fill: soft),
-  wide(60pt, 77pt, [grey: #cpp[`id[v]`]#py[`ids[v]`] from `rooted(adj, 0)`], fill: soft),
+  wide(60pt, 77pt, [gray: #cpp[`id[v]`]#py[`ids[v]`] from `rooted(adj, 0)`], fill: soft),
   wide(170pt, 8pt, [id: the sorted ids of the children]),
   wide(170pt, 22pt, [1: none (a leaf)]),
   wide(170pt, 32pt, [2: 1]),

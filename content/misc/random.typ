@@ -107,15 +107,15 @@ hash#cpp[ (`ds2/hash-map`)]#py[: store `x ^ R` for one random
   base at random (`strings/string-hash`).
 ]
 
-=== Randomised algorithms
+=== Randomized algorithms
 - Frequent value (more than $n \/ k$ copies) in a range: take $t$
   random positions as candidates and count each exactly (sorted
   position lists per value, binary search). All miss with
   probability below $(1 - 1 \/ k)^t$.
-- Colour coding: to find $k$ objects that must all differ (a path
-  through $k$ distinct vertices), colour everything with $k$
-  random colours and search only for solutions with distinct
-  colours, by a DP over subsets of colours. A fixed solution
+- Color coding: to find $k$ objects that must all differ (a path
+  through $k$ distinct vertices), color everything with $k$
+  random colors and search only for solutions with distinct
+  colors, by a DP over subsets of colors. A fixed solution
   survives with probability $k! \/ k^k >= e^(-k)$, so
   $c dot k^k \/ k!$ rounds fail with probability at most $e^(-c)$.
 #full[

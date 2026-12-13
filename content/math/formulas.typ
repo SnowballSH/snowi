@@ -84,14 +84,14 @@
   `expm1(x)` and `log1p(x)` keep the digits of $e^x - 1$ and
   $ln(1 + x)$ for tiny `x`; a difference of two large close values
   (say $E[X^2] - E[X]^2$) loses them, so compute it exactly.]
-#fact[KKT][Minimise $sum_i f_i (x_i)$, $f_i$ convex, with
+#fact[KKT][Minimize $sum_i f_i (x_i)$, $f_i$ convex, with
   $sum_i x_i = C$, $l_i <= x_i <= u_i$. After removing fixed
   variables, at the optimum some
   $lambda$ has $f'_i (x_i) = lambda$ where $l_i < x_i < u_i$,
   $f'_i >= lambda$ at $l_i$ and $<= lambda$ at $u_i$. When each
   derivative is strictly increasing, bisect $lambda$. Solve
   $f'_i (x_i) = lambda$ within $[l_i, u_i]$ or use the relevant
-  endpoint, until $sum_i x_i = C$.#full[ In general, to minimise a
+  endpoint, until $sum_i x_i = C$.#full[ In general, to minimize a
   convex differentiable `f` under convex differentiable
   constraints $g_j (x) <= 0$ (one point satisfies all strictly),
   a feasible `x` is optimal iff

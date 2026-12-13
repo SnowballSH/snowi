@@ -38,5 +38,5 @@
   wide(50pt, 76pt, [bold: `keys`, here 6, 3, 5, 3]),
   wide(170pt, 76pt, [`vs = [0, 5, 1, 6, 3]`]),
   wide(170pt, 85pt, [`par = [-1, 0, 0, 2, 2]`]),
-  wide(50pt, 85pt, [grey: index `i` in `vs`], fill: soft),
+  wide(50pt, 85pt, [gray: index `i` in `vs`], fill: soft),
 )

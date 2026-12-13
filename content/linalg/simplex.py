@@ -22,7 +22,7 @@ Interface:
     satisfies the constraints and `(inf, None)` if the objective has
     no upper bound, with `inf = float("inf")`. Call it once per
     solver.
-  Other forms: to minimise, negate `c` and the returned value. For
+  Other forms: to minimize, negate `c` and the returned value. For
     $a x >= beta$ pass the row $-a$ with $-beta$. For $a x = beta$
     pass both `<=` rows, $a$ with $beta$ and $-a$ with $-beta$. A
     variable that may be negative is the difference of two variables.

@@ -13,7 +13,7 @@
 - Read the statement again: limits, indexing, several test cases,
   what to print when there is no answer.
 - Reset all global state between test cases.
-- Overflow, uninitialised values, swapped `n` and `m` or `i` and
+- Overflow, uninitialized values, swapped `n` and `m` or `i` and
   `j`, an off-by-one at a boundary, a wrong loop direction.
 - Stress test against a brute force (Setup); run a small case by
   hand. Add assertions.

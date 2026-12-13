@@ -65,7 +65,7 @@ Notes: Count first: $N$ hidden possibilities and $k$ possible
   consistent accepts the same answer (often long before one is
   left), and do not rely on average-case (random) query counts.
   Non-adaptive judge (object fixed in advance) and queries that
-  stay legal when relabelled (sets, pairs; not intervals):
+  stay legal when relabeled (sets, pairs; not intervals):
   relabel the elements by a random permutation and undo it in the
   answer; a hidden order of all elements becomes a uniformly
   random permutation.
@@ -87,14 +87,14 @@ Notes: Count first: $N$ hidden possibilities and $k$ possible
   item is left; remove it and test the rest again: $k$ marked
   items cost at most $k (ceil(log_2 n) + 1) + 1$ tests. An
   independence oracle ("is X + v independent?") answers "does v
-  have a neighbour in X": grow a maximal independent set, find
-  each rejected vertex's neighbours in it by group testing (skip
+  have a neighbor in X": grow a maximal independent set, find
+  each rejected vertex's neighbors in it by group testing (skip
   its first test, on the whole set: it is known positive),
   recurse on the rejected ones; at most
   $n + m (2 + ceil(log_2 n))$ queries. When every reply is a
   known function of the hidden object, keep all consistent
   candidates and ask the query that splits them best; telling
-  $k$ behaviours apart needs at most $k - 1$ tests (add one only
+  $k$ behaviors apart needs at most $k - 1$ tests (add one only
   when it splits a group).
   Edge-count replies on a hidden graph: with $e(X)$ the edges
   inside $X$ and $"cut"(X)$ those leaving it, for $v in.not X$:

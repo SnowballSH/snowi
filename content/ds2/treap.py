@@ -30,11 +30,11 @@ Interface:
   `tr.split(x, k)` cuts tree `x` and returns `(a, b)`: `a` holds its
     first `k` elements and `b` all the others, both in their old
     order. `a = 0` when `k <= 0`, and `b = 0` when `k` is at least
-    the length. Tree `x` no longer exists afterwards. After
+    the length. Tree `x` no longer exists afterward. After
     splitting `tr.root`, set `tr.root` again before any other
     call.
   `tr.merge(a, b)` returns the tree of `a`'s elements followed by
-    `b`'s. `a` and `b` no longer exist afterwards; they must be two
+    `b`'s. `a` and `b` no longer exist afterward; they must be two
     different trees (or 0), not the same id twice.
   `tr.cnt[x]` and `tr.sm[x]` are the length and the sum of a tree
     with root `x`. `tr.val[x]` is the element stored in that one

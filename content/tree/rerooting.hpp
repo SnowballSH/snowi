@@ -15,7 +15,7 @@
  *   `Reroot<T> rr(adj, e, merge, lift, fin)` runs the whole DP; read
  *     the results from the four arrays below. `e` is the value of "no
  *     children yet".
- *   `T merge(T a, T b)` combines what two neighbours contribute to the
+ *   `T merge(T a, T b)` combines what two neighbors contribute to the
  *     same vertex. Associative and commutative, `merge(e, a) = a`.
  *   `T lift(T x, int u, int v)` crosses the edge from `u` to `v`: `x`
  *     is the finished value of the part of the tree on `u`'s side, and
@@ -24,7 +24,7 @@
  *   `T fin(T acc, int v)` adds the vertex itself: `acc` is the merge of
  *     everything lifted into `v`, and the result is the finished value of
  *     `v` with those parts hanging below it (count `v`, add its weight).
- *   `rr.dp[v]` is `fin(acc, v)` with `acc` merged over all neighbours
+ *   `rr.dp[v]` is `fin(acc, v)` with `acc` merged over all neighbors
  *     `u` of `v` of `lift(`value of `u`'s side`, u, v)`.
  *   `rr.par[v]` is the parent of `v` in the tree rooted at 0, and -1
  *     for vertex 0.
@@ -56,7 +56,7 @@
  *   Reroot<P> rr(adj, P{0, 0}, merge, lift, fin);
  *   // rr.dp[v].second; rr.dn[v].first = size of v's subtree
  *   // Connected vertex sets containing v, mod a prime: product
- *   // over neighbours of (1 + count on their side); zeros are
+ *   // over neighbors of (1 + count on their side); zeros are
  *   // fine as nothing is divided.
  *   Reroot<ll> cs(adj, 1LL,
  *       [](ll a, ll b) { return a * b % MOD; },

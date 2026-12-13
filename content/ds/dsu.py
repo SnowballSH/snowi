@@ -34,7 +34,7 @@ Example:
   (0, 0)
 Notes: Think DSU when edges only get added and the questions are
   about connectivity, component sizes or counts: Kruskal, offline
-  "delete edges" read backwards as additions, merging equal cells
+  "delete edges" read backward as additions, merging equal cells
   of a grid. For deletions in arbitrary order use the rollback
   version with offline divide and conquer over time. For parity or
   offset constraints ("x and y differ"), store the distance to the

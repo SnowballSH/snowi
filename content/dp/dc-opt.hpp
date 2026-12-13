@@ -36,9 +36,9 @@
  *   `[j, i)` inside `cost`, $O(n log n)$ moves per layer. All `K`
  *   layers in $O(n^2)$: Knuth's bound
  *   $"opt"_(k - 1)[i] <= "opt"_k [i] <= "opt"_k [i + 1]$, `i`
- *   filled downwards.
+ *   filled downward.
  * Example:
- *   // Split a into K groups, minimising the sum of the squared
+ *   // Split a into K groups, minimizing the sum of the squared
  *   // group sums; pre[i] = a[0] + ... + a[i - 1], a[i] >= 0.
  *   auto cost = [&](int j, int i) {
  *     ll s = pre[i] - pre[j];

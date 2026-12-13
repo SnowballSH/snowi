@@ -85,7 +85,7 @@ Notes: Newton doubles the number of correct terms per step:
   $c^k x^(v k) exp(k ln u)$, which is 0 when $v k >= n$. If you
   copy this, reduce $k$ mod `MOD` only inside the log, never in
   $c^k$ (there mod `MOD - 1` at most) or in $v k$. Cues:
-  labelled sets of connected pieces (exp), connected from all
+  labeled sets of connected pieces (exp), connected from all
   (log), sequences $1 / (1 - A)$ (inverse), $A^k$ for huge $k$,
   "remainder of a polynomial division" (divmod). Build inputs in
   $O(n log n)$ too: a `modinv` per term of a harmonic double loop

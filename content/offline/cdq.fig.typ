@@ -33,7 +33,7 @@
     set par(leading: 0.45em)
     [Points sorted by `a`: #box(circle(radius: 2.2pt, fill: ink)) is in the left half `[l, m)`,
       #box(circle(radius: 2.2pt, stroke: 0.5pt + ink)) in the right half `[m, r)`. Sweeping `b`
-      upwards, each left point is added to the Fenwick tree at its `c`; right point
+      upward, each left point is added to the Fenwick tree at its `c`; right point
       `i` then asks for the prefix up to `c[i]`: the 3 left points in the shaded box.]
   })),
 )

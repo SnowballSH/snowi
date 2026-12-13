@@ -16,7 +16,7 @@
  *   $O(log n)$.
  * Interface:
  *   `HLD h(adj, root)` roots the tree at `root` (0 if left out).
- *     `adj[v]` lists the neighbours of `v`; vertices are `0..n-1`.
+ *     `adj[v]` lists the neighbors of `v`; vertices are `0..n-1`.
  *   `h.pos[v]` is the position of `v`, from 0 (the root) to `n - 1`.
  *     Keep the value of `v` at index `pos[v]` of your segment tree.
  *     A chain takes consecutive positions, its top first.
@@ -33,7 +33,7 @@
  *     path's edges, and nothing for `u == v`.
  *   `h.climb(x, w, keep)` returns the ranges of the path from `x` up
  *     to `w`, which must be `x` or an ancestor of `x`. They are
- *     listed from `x` upwards and each runs from `r - 1` down to
+ *     listed from `x` upward and each runs from `r - 1` down to
  *     `l`. `w` is included only if `keep`.
  *   `h.subtree(v)` returns `{l, r}`: the positions `[l, r)` with
  *     `l = pos[v]` and `r = pos[v] + size[v]` hold exactly `v` and
@@ -95,7 +95,7 @@
  *   at most $2 log_2 n$, and with a segment tree a path query costs
  *   $O(log^2 n)$. Subtree of `v` when the root moves to `r`: if `r`
  *   is a proper descendant of `v`, it is everything outside the
- *   subtree of `v`'s child `c` towards `r` (climb from `r`: `c` is
+ *   subtree of `v`'s child `c` toward `r` (climb from `r`: `c` is
  *   the last head below `v`, or `heavy[v]` once on `v`'s chain).
  * Source: kactl HLD (CC0); maspy's library (CC0).
  * Status: stress-tested against explicit path enumeration

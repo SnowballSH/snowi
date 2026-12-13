@@ -23,7 +23,7 @@ Interface:
     the best cost by at most `C`. A range that is too narrow gives a
     wrong answer without any warning.
   `-wqs(k, lo, hi, solve)` is the largest value with exactly `k` items
-    when `solve` minimises negated values, as in the Example.
+    when `solve` minimizes negated values, as in the Example.
 Usage:
   best = wqs(k, -C, C, solve)  # |slopes| <= C
 Tweak: Ties toward more items: search the largest `lam` with

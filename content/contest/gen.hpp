@@ -1,7 +1,7 @@
 /**
  * Title: Random test generators
  * Description: Seeded random inputs. Edge lists are 0-indexed,
- *   randomly relabelled, shuffled and oriented (`mix(e, n)` does
+ *   randomly relabeled, shuffled and oriented (`mix(e, n)` does
  *   this to any list); `dag` orients along a random order; a
  *   connected `graph` contains `tree(n, shape)`. Shapes: `UNIFORM`
  *   (Prüfer), `PARENT`, `PATH`, `STAR`, `CATERPILLAR`. `UNIFORM`
@@ -42,7 +42,7 @@
  *     `acyclic`, every edge instead points from its smaller old label
  *     to its larger one, so the result has no directed cycle.
  *   `Gen::UNIFORM`, `PARENT`, `PATH`, `STAR`, `CATERPILLAR` are the
- *     values of `shape` (figure). `UNIFORM`: all $n^(n-2)$ labelled
+ *     values of `shape` (figure). `UNIFORM`: all $n^(n-2)$ labeled
  *     trees are equally likely. `CATERPILLAR`: the path has a random
  *     number of vertices in `[1, n]`, and every other vertex is a leaf
  *     on a random path vertex. `PARENT`: before the final `mix`, vertex

@@ -49,6 +49,6 @@
   tag(66pt, 50pt, [`i`]),
   tag(104pt, 66pt, [`s`]),
   place(dx: 0pt, dy: 72pt, box(width: 216pt, align(center)[
-    `pats = {he, she, his, hers}`, `node = {2, 5, 7, 9}` (grey). Dashed: `link`; every other link goes to 0. `words[5] = 2`: `she` and `he` end there.
+    `pats = {he, she, his, hers}`, `node = {2, 5, 7, 9}` (gray). Dashed: `link`; every other link goes to 0. `words[5] = 2`: `she` and `he` end there.
   ])),
 )

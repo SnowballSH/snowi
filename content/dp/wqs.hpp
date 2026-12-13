@@ -9,7 +9,7 @@
  *   plus `lam * count`, and the smallest count `c` reaching it.
  *   The feasible counts form an interval containing `k`, all
  *   costs fit in `ll`, and every slope $F(j + 1) - F(j)$ lies in
- *   $[-"hi", -"lo"]$. Use `__int128` in `solve` if a penalised
+ *   $[-"hi", -"lo"]$. Use `__int128` in `solve` if a penalized
  *   cost or an intermediate product can overflow `ll`.
  * Time: $O(log("hi" - "lo"))$ calls to `solve`.
  * Interface:
@@ -26,12 +26,12 @@
  *     the best cost by at most `C`. A range that is too narrow gives a
  *     wrong answer without any warning.
  *   `-wqs(k, lo, hi, solve)` is the largest value with exactly `k`
- *     items when `solve` minimises negated values, as in the Example.
+ *     items when `solve` minimizes negated values, as in the Example.
  * Usage:
  *   ll best = wqs(k, -C, C, solve); // |slopes| <= C
  * Tweak: Ties toward more items: search the largest `lam` with
  *   count `>= k`. At most `k` items: `lo = 0`. Smallest count in
- *   the solver: minimise $v dot 2^20 + c$ as one `ll` if
+ *   the solver: minimize $v dot 2^20 + c$ as one `ll` if
  *   $|v| < 2^42$ and $0 <= c < 2^20$.
  * Example:
  *   // Largest sum of exactly k pairwise non-adjacent a[i].

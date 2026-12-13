@@ -1,5 +1,5 @@
 /**
- * Title: Edge colouring
+ * Title: Edge coloring
  * Description: Color edges so that no two incident edges share
  *   a color. For maximum degree $Delta$, `edge_colouring` uses
  *   $Delta$ colors on a bipartite multigraph (Kőnig). On a simple
@@ -12,13 +12,13 @@
  *   number of vertices.
  * Interface:
  *   `edge_colouring(L, R, edges)` returns `col`, a `vi` with `col[e]` the
- *     colour of edge `edges[e] = {u, v}`. Here `u` is a left vertex in `[0,
+ *     color of edge `edges[e] = {u, v}`. Here `u` is a left vertex in `[0,
  *     L)` and `v` a right vertex in `[0, R)`: the two sides are numbered
- *     separately, each from 0. Colours are in `[0, D)`, where `D` is the
- *     largest degree, and edges that share a vertex get different colours.
+ *     separately, each from 0. Colors are in `[0, D)`, where `D` is the
+ *     largest degree, and edges that share a vertex get different colors.
  *   `vizing(n, edges)` returns the same kind of `vi` for an undirected simple
- *     graph on vertices `0..n-1`, with colours in `[0, D]`. It may use all `D
- *     + 1` colours even when `D` are enough.
+ *     graph on vertices `0..n-1`, with colors in `[0, D]`. It may use all `D
+ *     + 1` colors even when `D` are enough.
  * Usage:
  *   vi col = edge_colouring(L, R, edges); // in [0, Delta)
  *   vi col2 = vizing(n, edges); // in [0, Delta]
@@ -28,14 +28,14 @@
  *   // in round col[i].
  *   // An n x n matrix of nonnegative integers with all row and
  *   // column sums k, as k permutation matrices: one edge (i, j)
- *   // per unit of a[i][j]; colour c is a permutation.
- * Notes: For each edge, take a colour `a` free at `u` and `b` free
+ *   // per unit of a[i][j]; color c is a permutation.
+ * Notes: For each edge, take a color `a` free at `u` and `b` free
  *   at `v`. If they differ, flip `a` and `b` along the alternating
- *   path from `v` that starts with colour `a`; in a bipartite graph
- *   it cannot reach `u`, and afterwards `a` is free at both ends.
- *   `vizing` recolours a fan of neighbours of `u` and one
+ *   path from `v` that starts with color `a`; in a bipartite graph
+ *   it cannot reach `u`, and afterward `a` is free at both ends.
+ *   `vizing` recolors a fan of neighbors of `u` and one
  *   alternating path per edge. Deciding whether a general graph
- *   needs $Delta$ or $Delta + 1$ colours is NP-hard.
+ *   needs $Delta$ or $Delta + 1$ colors is NP-hard.
  * Source: Kőnig's proof by alternating paths; kactl EdgeColoring
  *   (CC0).
  * Status: stress-tested against brute force
@@ -49,7 +49,7 @@ vi edge_colouring(int L, int R, const vector<pii>& edges) {
     D = max({D, ++deg[u], ++deg[L + v]});
     ends.push_back(u ^ (L + v));
   }
-  vector<vi> at(L + R, vi(D, -1)); // at[x][c]: edge coloured c
+  vector<vi> at(L + R, vi(D, -1)); // at[x][c]: edge colored c
   rep(e, 0, sz(edges)) {
     int u = edges[e].first, v = L + edges[e].second;
     int a = 0, b = 0;
@@ -72,7 +72,7 @@ vi vizing(int n, const vector<pii>& edges) {
   vi cc(n + 1), res(sz(edges)), fan(n), fr(n), loc;
   for (auto [a, b] : edges) ++cc[a], ++cc[b];
   int u, v, ncol = *max_element(all(cc)) + 1;
-  vector<vi> adj(n, vi(ncol, -1)); // adj[x][c]: neighbour via c
+  vector<vi> adj(n, vi(ncol, -1)); // adj[x][c]: neighbor via c
   for (auto e : edges) {
     tie(u, v) = e;
     fan[0] = v;

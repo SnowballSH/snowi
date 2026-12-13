@@ -84,7 +84,7 @@ for (ull x = (1ULL << k) - 1; x < 1ULL << n; x = next_comb(x)) {}",
   respectively. The XOR of $[l, r]$ is $f(r) xor f(l - 1)$.
 ]
 - The smallest XOR of two elements of a set is attained by two
-  neighbours in sorted order.#full[ Largest XOR pair: binary
+  neighbors in sorted order.#full[ Largest XOR pair: binary
   trie (`ds2/binary-trie`); of a subset: `linalg/xor-basis`.]
 - Gray code $g(i) = i xor floor(i \/ 2)$ (`i ^ i >> 1`): $g(i)$ and
   $g(i + 1)$ differ exactly in the lowest set bit of $i + 1$, and

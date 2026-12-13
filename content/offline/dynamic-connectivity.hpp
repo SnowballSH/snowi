@@ -16,7 +16,7 @@
  *     `(u, v)` and `(v, u)` are the same edge; adding it again adds a
  *     parallel copy.
  *   `void dc.remove(int u, int v)` removes one copy of that edge now.
- *     A copy must be present, or the behaviour is undefined.
+ *     A copy must be present, or the behavior is undefined.
  *   `int dc.query()` records a query about the graph as it is now,
  *     with the edges added and not yet removed, and returns its index:
  *     0 for the first call, then 1, 2, ... Keep what you want to ask

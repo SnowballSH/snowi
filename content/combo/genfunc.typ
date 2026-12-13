@@ -11,13 +11,13 @@ numbers of Counting formulas.
 
 === OGF or EGF
 #full[
-#fact[OGF][$A(x) = sum_n a_n x^n$ for unlabelled objects glued in
+#fact[OGF][$A(x) = sum_n a_n x^n$ for unlabeled objects glued in
   order: strings, compositions, plane trees, dissections.
   $[x^n] A B = sum_i a_i b_(n - i)$ counts ordered pairs whose
   sizes add to $n$.]
-#fact[EGF][$A(x) = sum_n a_n x^n\/n!$ for labelled objects whose $n$
+#fact[EGF][$A(x) = sum_n a_n x^n\/n!$ for labeled objects whose $n$
   atoms carry the labels $1..n$: permutations, set partitions,
-  labelled graphs. $n! [x^n] A B = sum_i binom(n, i) a_i b_(n - i)$:
+  labeled graphs. $n! [x^n] A B = sum_i binom(n, i) a_i b_(n - i)$:
   the product also chooses which labels go left.]
 ]
 #block(breakable: false, table(
@@ -76,7 +76,7 @@ numbers of Counting formulas.
   for every atom. Naive: Horner on truncated series,
   $O(n^2 log n)$ with NTT.
 - Cycles of blocks: if a block of $k$ consecutive positions has
-  $b_k$ choices ($B = sum_k b_k x^k$), a cycle of $N$ labelled
+  $b_k$ choices ($B = sum_k b_k x^k$), a cycle of $N$ labeled
   positions has $N [x^N] ln 1\/(1 - B) = [x^(N - 1)] B'\/(1 - B)$
   tilings: $r$ blocks give $N\/r [x^N] B^r$, as each of them could
   be the first. If $1 - B = product_i (1 - alpha_i x)$ this is
@@ -121,7 +121,7 @@ numbers of Counting formulas.
 ]
 
 === Exponential formula
-#fact[Components][If every labelled structure is a set of
+#fact[Components][If every labeled structure is a set of
   connected ones: $"All" = exp("Conn")$, $"Conn" = ln "All"$ (EGFs,
   $"All"(0) = 1$). Exactly $k$ components: $"Conn"^k\/k!$. Total
   number of components over all structures: $"Conn" dot "All"$;
@@ -131,15 +131,15 @@ numbers of Counting formulas.
   $c_n = a_n - sum_(k = 1)^(n - 1) binom(n - 1, k - 1) c_k a_(n - k)$
   in $O(n^2)$.]
 #full[
-- Connected labelled graphs: $"All" = sum_n 2^(binom(n, 2)) x^n\/n!$;
+- Connected labeled graphs: $"All" = sum_n 2^(binom(n, 2)) x^n\/n!$;
   $c = 1, 1, 4, 38, 728$ for $n = 1..5$.
 - Permutations are sets of cycles: $1\/(1 - x) = exp(ln 1\/(1 - x))$;
   set partitions: $exp(e^x - 1)$; functional graphs: sets of
   cycles of rooted trees.
 ]
-- Unlabelled multisets (Euler transform): \
+- Unlabeled multisets (Euler transform): \
   $product_k (1 - x^k)^(-a_k) = exp(sum_(j >= 1) A(x^j)\/j)$; e.g.
-  unlabelled rooted trees satisfy $T = x exp(sum_j T(x^j)\/j)$.
+  unlabeled rooted trees satisfy $T = x exp(sum_j T(x^j)\/j)$.
 
 === Lagrange inversion
 #fact[Theorem][If $F = x R(F)$ with $R(0) != 0$, then for
@@ -157,7 +157,7 @@ numbers of Counting formulas.
   tree in preorder as (children $- 1$) per node: trees with a
   given multiset of child counts number (arrangements)$\/n$.
 #full[
-- Rooted labelled trees $T = x e^T$: $n! [x^n] T = n^(n - 1)$;
+- Rooted labeled trees $T = x e^T$: $n! [x^n] T = n^(n - 1)$;
   forests of $k$ rooted trees: $binom(n - 1, k - 1) n^(n - k)$.
 - Sum 0: the rotations of a $plus.minus 1$ sequence with sum 0 whose
   prefix sums all stay $>= 0$ are exactly those starting right
@@ -177,7 +177,7 @@ $n a_n = sum_(k = 1)^n k l_k a_(n - k)$ ($a_0 = 1$).
 
 === Pitfalls
 #full[
-- Labelled vs unlabelled gives plausible wrong numbers: check
+- Labeled vs unlabeled gives plausible wrong numbers: check
   $n <= 4$ by brute force.
 ]
 - Constants: $a^(binom(n, 2))$ reduces the exponent mod $p - 1$, but

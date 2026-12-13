@@ -49,7 +49,7 @@ Example:
   ([0, 1], [[1.0, 0.0, -1.0], [0.0, 1.0, 2.0]])
   >>> # Random walk on 0..3, reflecting at 0: expected steps to
   >>> # reach 3. E_3 = 0, else E_v = 1 + average of E_w over the
-  >>> # neighbours w. The system has cycles, so no plain DP.
+  >>> # neighbors w. The system has cycles, so no plain DP.
   >>> n = 4
   >>> a = [[float(i == j) for j in range(n)] for i in range(n)]
   >>> b = [1.0] * (n - 1) + [0.0]

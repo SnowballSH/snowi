@@ -32,15 +32,15 @@
     cells(144pt, 36pt, ([2], [5], [7], [8]), marks: ("0": tint, "1": tint)),
     span(145pt, 169pt, 51pt, [below 1]),
     place(dx: 0pt, dy: 74pt, box(width: 226pt, align(center)[
-      Vertices named by `tin`; grey: the subtree of $v = 1$, `tin` in
+      Vertices named by `tin`; gray: the subtree of $v = 1$, `tin` in
       $[1, 6)$. Bold: depth 2. Its part below $v$ is a range of `byd[2]`.
     ])),
   )
 ]
 #fact[Jump pointers][To shift $t$ levels, store the ancestor
-  $B$ levels up (downwards: the `tin` range $B$ levels below) and
+  $B$ levels up (downward: the `tin` range $B$ levels below) and
   take $t_1$ jumps of $B$ and $t_0$ steps, $t = t_1 B + t_0$.]
-#fact[Upward sequences][To compare the values read upwards from
+#fact[Upward sequences][To compare the values read upward from
   $u$ and from $v$ (root paths, `nxt` chains), store $h_k (v)$, the
   polynomial hash of the $2^k$ values from $v$ up (while the chain
   has that many): $h_k (v) = h_(k - 1)(v) dot B^(2^(k - 1)) +
@@ -81,7 +81,7 @@
 #fact[Small to large][Keep the counts of the heavy child's subtree
   and add the light subtrees vertex by vertex: $O(n log n)$ calls
   of `add` and `remove` give any statistic of the multiset of each
-  subtree (distinct colours, most frequent colour, depth counts).
+  subtree (distinct colors, most frequent color, depth counts).
   Iterative, with `tree/hld` (heavy child first in `pos`):]
 #lang-code(
   cpp: "// HLD h(adj); at[h.pos[v]] = v for every vertex v.
@@ -145,7 +145,7 @@ for i in range(n - 1, -1, -1):  # children before parents
   children pairwise and pulls. Each step destroys a node, so all
   merges of $n$ one-element trees cost $O(n log V)$ in total. For
   subtrees, merge the children into the parent; answer a vertex's
-  queries before its tree is merged upwards (nodes are reused).]
+  queries before its tree is merged upward (nodes are reused).]
 #fact[Long paths][For DP arrays indexed by the depth below $v$
   (length $h_v + 1$, $h_v$ the height): $v$ inherits the array of
   its tallest child by an index shift (one buffer per long chain,
@@ -166,7 +166,7 @@ for i in range(n - 1, -1, -1):  # children before parents
     tag(28pt, 27pt, [depth below $c$], fill: soft),
     place(dx: 0pt, dy: 36pt, box(width: 226pt, align(center)[
       One buffer for the chain through $v$ and its tallest child $c$
-      (here $h_v = 5$). Grey: the array of $c$. Entry $d$ of $c$ is
+      (here $h_v = 5$). Gray: the array of $c$. Entry $d$ of $c$ is
       entry $d + 1$ of $v$, so $v$ only writes its own entry 0.
     ])),
   )
@@ -199,19 +199,19 @@ for i in range(n - 1, -1, -1):  # children before parents
     tag(196pt, 10pt, [$D_1 = 4$, $r_1 = 2$], fill: soft),
     tag(196pt, 40pt, [$D_2 = 3$, $r_2 = 2$], fill: soft),
     place(dx: 0pt, dy: 50pt, box(width: 226pt, align(center)[
-      Grey: centers. Joined with $w = 1$: diameter
+      Gray: centers. Joined with $w = 1$: diameter
       $max(4, 3, 2 + 1 + 2) = 5$.
     ])),
   )
 ]
 #fact[Centroid][With weights $w >= 0$ on the vertices, a vertex
-  whose removal leaves parts of weight at most $W \/ 2$ minimises
+  whose removal leaves parts of weight at most $W \/ 2$ minimizes
   $sum_x w_x d(x, v)$ (unit weights: the sum of distances).]
 #full[
 #fact[Weighted medians][$F(s) = sum_x w_x d(x, s)$ ($w >= 0$,
   lengths $> 0$) is convex along every path: crossing an edge from
   side $A$ to side $B$ changes it by the length times
-  $W(A) - W(B)$. Its minimisers are exactly the vertices of
+  $W(A) - W(B)$. Its minimizers are exactly the vertices of
   Centroid.]
 ]
 #fact[Binary-tree split][At most two children per vertex and
@@ -226,12 +226,12 @@ for i in range(n - 1, -1, -1):  # children before parents
   decreasing depth of their top (shallowest) vertex and pick the
   top of each set not hit yet. The count equals the largest number
   of pairwise disjoint sets in the family.]
-#fact[Distance-$k$ cover][Fewest centres with every vertex within
+#fact[Distance-$k$ cover][Fewest centers with every vertex within
   distance $k$ of one: take the deepest uncovered vertex, put a
-  centre at its $k$-th ancestor (the root if shallower), cover all
+  center at its $k$-th ancestor (the root if shallower), cover all
   within $k$ of it, repeat. In $O(n)$ bottom-up: keep the largest
-  distance to an uncovered vertex and the smallest to a centre in
-  the subtree; place a centre when the first reaches $k$ and the
+  distance to an uncovered vertex and the smallest to a center in
+  the subtree; place a center when the first reaches $k$ and the
   second cannot cover it, and one at the root if anything is left.]
 #fact[Cube][List the vertices in DFS order, each on entry if its
   depth is even and on exit if it is odd: cyclically consecutive
@@ -270,7 +270,7 @@ for i in range(n - 1, -1, -1):  # children before parents
   From $v$ with threshold $x$ one reaches exactly the leaves under
   its highest ancestor with $"val" <= x$ (binary lifting), and
   the bottleneck of $u$ and $v$ (the smallest possible largest
-  edge on a path) is $"val"("lca"(u, v))$. Ids grow towards the
+  edge on a path) is $"val"("lca"(u, v))$. Ids grow toward the
   root: decreasing ids are a top-down order.]
 #full[
   #import "/typst/fig.typ": *
@@ -397,7 +397,7 @@ for w, u, v in sorted(es):
 - $n$ up to $10^6$: flat arrays, BFS orders, fast input, an
   $O(1)$ LCA (`tree/lca-rmq`).
 - Shuffled labels make long paths jump around memory.#cpp[
-  Relabelling in BFS or DFS order and rebuilding `adj` vertex by
+  Relabeling in BFS or DFS order and rebuilding `adj` vertex by
   vertex in that order made `tree/centroid` 2.5 to 5 times faster
   on paths and 1.4 to 2 times on random trees, $n$ from
   $2 dot 10^5$ to $10^6$. Rebuilt from the

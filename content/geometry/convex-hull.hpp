@@ -1,7 +1,7 @@
 /**
  * Title: Convex hull
  * Description: `convex_hull` returns the vertices of the convex hull
- *   counter-clockwise, starting from the smallest point (by `x`,
+ *   counterclockwise, starting from the smallest point (by `x`,
  *   then `y`), without collinear points. `in_hull` returns 1 if `p`
  *   is strictly inside such a hull, 0 if on its boundary and -1 if
  *   outside. `hull_diameter` returns the farthest pair of points.
@@ -12,7 +12,7 @@
  *   $O(n)$ for `hull_diameter`.
  * Interface:
  *   `convex_hull(pts)` takes points in any order, duplicates allowed,
- *     and returns the corners of their convex hull counter-clockwise,
+ *     and returns the corners of their convex hull counterclockwise,
  *     starting from the smallest point (by `x`, then `y`). No point is
  *     repeated and no three are collinear: points in the middle of a
  *     hull edge are left out. Fewer than three corners: `{}` for no

@@ -10,6 +10,6 @@
   span(x + 1pt, x + 2 * w - 1pt, 24pt, [`h[2]`]),
   span(x + 1pt, x + 6 * w - 1pt, 37pt, [`h[6]`]),
   place(dx: 0pt, dy: 51pt, box(width: 216pt, align(center)[
-    `get(2, 6)` $=$ `h[6]` $-$ `h[2]` $dot B^4 mod M$: the grey cells `s[2, 6)`.
+    `get(2, 6)` $=$ `h[6]` $-$ `h[2]` $dot B^4 mod M$: the gray cells `s[2, 6)`.
   ])),
 )

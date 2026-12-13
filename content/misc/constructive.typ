@@ -2,7 +2,7 @@
 #let xor = sym.plus.o
 #full[
 
-Workflow: find a necessary condition (an invariant, a colouring, a
+Workflow: find a necessary condition (an invariant, a coloring, a
 count), brute force every small input to see whether it is also
 sufficient and what the answers look like, then build the answer
 and compare it with the brute force through a checker for all
@@ -17,7 +17,7 @@ small inputs, $n = 1, 2, 3$ included.
   when a move adds the same amount to $k$ cells.
 - A weighted sum $sum_i w_i a_i$ with weights chosen so that every
   move sums to 0: alternating signs for "subtract 1 from two
-  neighbours".
+  neighbors".
 - Combine constraints: add (or XOR) several of them so that every
   unknown but one cancels.
 - Three values, where equal inputs give that value and different
@@ -43,7 +43,7 @@ small inputs, $n = 1, 2, 3$ included.
 - The order of tokens that cannot pass each other (colliding ants
   pass through each other with their labels swapped).
 - Degrees mod 2 (there is an even number of odd vertices), the
-  number of components, the number of cells of each colour.
+  number of components, the number of cells of each color.
 #fact[Monovariant][An integer $Phi >= 0$ that every move strictly
   decreases allows at most $Phi("start")$ moves. Typical $Phi$:
   inversions, $sum_i a_i^2$ under averaging moves, the number of
@@ -54,8 +54,8 @@ small inputs, $n = 1, 2, 3$ included.
 - Local repair: start anywhere; while a constraint is violated,
   fix it so that $Phi$ drops. Example: put each vertex in one of
   $k$ classes so that $v$ has at most $floor(deg(v)\/k)$
-  neighbours in its own class. Move a vertex with more to the
-  class least frequent among its neighbours; the number of edges
+  neighbors in its own class. Move a vertex with more to the
+  class least frequent among its neighbors; the number of edges
   inside classes drops by at least 1, so this ends within $m$
   moves ($k = 2$: a cut with at least $m\/2$ edges).
 - Example: a move subtracts 1 from $a_i$ and $a_(i + 1)$; can all
@@ -72,25 +72,25 @@ small inputs, $n = 1, 2, 3$ included.
   monotone lattice paths with the same ends are connected by flips
   of one corner cell.]
 
-=== Parity and colouring
-- Chessboard colouring: a domino covers one black and one white
-  cell. Two opposite corners have the same colour iff $m + n$ is
+=== Parity and coloring
+- Chessboard coloring: a domino covers one black and one white
+  cell. Two opposite corners have the same color iff $m + n$ is
   even, and then the board without them has no tiling. A
-  knight changes colour on every move, so a closed knight's tour
+  knight changes color on every move, so a closed knight's tour
   has even length.
-- $1 times k$ tiles: colour cell $(i, j)$ with $(i + j) mod k$.
-  Every tile covers each colour once, so a tiling needs all $k$
-  colour counts equal.
+- $1 times k$ tiles: color cell $(i, j)$ with $(i + j) mod k$.
+  Every tile covers each color once, so a tiling needs all $k$
+  color counts equal.
 - The 4 classes $(i mod 2, j mod 2)$ are each king-independent (no
   two cells of a class touch, even diagonally). Pigeonhole: of $N$
   objects some class gets at least $ceil(N\/4)$ and some at most
   $floor(N\/4)$. A budget of $floor(k\/3)$ changes means 3 classes:
   use the smallest.
 - Bipartite graphs: every closed walk has even length, and
-  $"dist"(u, v)$ is even iff $u$ and $v$ have the same colour. An
-  odd cycle is the only obstruction to a 2-colouring.
+  $"dist"(u, v)$ is even iff $u$ and $v$ have the same color. An
+  odd cycle is the only obstruction to a 2-coloring.
 - The $n times m$ grid ($n, m >= 2$) has a Hamiltonian cycle iff
-  $n m$ is even (a cycle alternates colours). For even $n$: along
+  $n m$ is even (a cycle alternates colors). For even $n$: along
   row 1, snake over columns $2, dots, m$ of the other rows, then
   back up column 1. If both are odd, all cells but one corner
   form a cycle. A snake that follows a Hamiltonian cycle never
@@ -120,14 +120,14 @@ small inputs, $n = 1, 2, 3$ included.
   off a grid; solve the base cases by brute force.
 - Extremal choices: handle the largest, the leftmost or a leaf
   first. A forced choice is never wrong.
-- Think backwards: what must hold just before the last move? Run
+- Think backward: what must hold just before the last move? Run
   the process in reverse: release times become deadlines, and the
   last slot can take anyone.
 - Exact test, then greedy: with a test "can the rest still be
   completed?", fill positions left to right with the smallest
   choice that passes it. This never gets stuck and gives the
   lexicographically smallest answer. Example: $n$ items can be
-  ordered with no two equal neighbours iff the largest count $c$
+  ordered with no two equal neighbors iff the largest count $c$
   has $c <= n - c + 1$.
 - Almost-solution, then repair: meet every local constraint (a
   perfect matching, degrees mod $k$), then fix the global one
@@ -139,7 +139,7 @@ small inputs, $n = 1, 2, 3$ included.
   and small $n$ separately; most wrong answers come from $n <= 3$
   or odd sizes.
 - Hamiltonian path by search (a knight's tour): go to the unvisited
-  neighbour with the fewest unvisited neighbours (Warnsdorff), with
+  neighbor with the fewest unvisited neighbors (Warnsdorff), with
   no backtracking. Ties matter: break them at random and restart
   when stuck.
 - Exactly $k$: use gadgets whose contributions add up and take the
@@ -160,8 +160,8 @@ small inputs, $n = 1, 2, 3$ included.
   object's own transcript, query count included. A strategy that
   is right only with high probability, or within the limit only on
   average, can be beaten.
-- "Minimise $d$" with tiny answers: prove $d <= c$ by a
-  construction, then characterise $d = 1$, $d = 2$, ... one by one.
+- "Minimize $d$" with tiny answers: prove $d <= c$ by a
+  construction, then characterize $d = 1$, $d = 2$, ... one by one.
 - Two runs (encode, then decode after the judge shuffles or
   relabels): make the message the unique structure of its kind,
   or add parity bits and XOR checksums.
@@ -327,20 +327,20 @@ vector<vector<bool>> tournament(vi s) {
   $sum_i d_i = 2 n - 2$ ($n >= 2$): join a vertex of remaining
   degree 1 to one of remaining degree at least 2, repeat, then join
   the last two. A $k$-regular bipartite multigraph as $k$ rounds of
-  perfect matchings, or a bipartite edge colouring with $Delta$
-  colours: _Graph theory facts_.
+  perfect matchings, or a bipartite edge coloring with $Delta$
+  colors: _Graph theory facts_.
 
 === Exchange arguments
 Take an optimal solution and the first place where it differs from
-the greedy one; swap it towards the greedy choice without making it
-worse. For an order, compare neighbours $a, b$: $a$ goes first iff
+the greedy one; swap it toward the greedy choice without making it
+worse. For an order, compare neighbors $a, b$: $a$ goes first iff
 $"cost"(a, b) <= "cost"(b, a)$. Check that this comparison is
 transitive, and cross-multiply instead of dividing.
 - Smallest concatenation of strings: sort by $a + b < b + a$ (this
   order is transitive).
 - Pairing two lists: $sum_i a_i b_(pi(i))$ is largest with both
   sorted the same way and smallest with opposite orders. Opposite
-  orders also maximise $min_i (a_i + b_(pi(i)))$ and minimise
+  orders also maximize $min_i (a_i + b_(pi(i)))$ and minimize
   $max_i (a_i + b_(pi(i)))$.
 - Uncrossing: if two chosen tuples can be replaced by their
   coordinatewise maximum and minimum without becoming invalid or
@@ -374,9 +374,9 @@ transitive, and cross-multiply instead of dividing.
 ]
 === Scheduling
 #full[
-- Minimise $sum_i w_i C_i$ (weighted completion times): sort by
+- Minimize $sum_i w_i C_i$ (weighted completion times): sort by
   $t_i \/ w_i$ (Smith's rule).
-- Minimise the maximum lateness: earliest deadline first. With
+- Minimize the maximum lateness: earliest deadline first. With
   release times: at every moment run the released job with the
   earliest deadline; for unit jobs (or with preemption) this meets
   all deadlines whenever any schedule does.
@@ -385,7 +385,7 @@ transitive, and cross-multiply instead of dividing.
   time exceeds its deadline, drop the longest job so far (a
   max-heap; Moore-Hodgson).
 - From the end: the total time $T$ is known, so choose the last
-  job. To minimise $max_j f_j (C_j)$ with non-decreasing $f_j$,
+  job. To minimize $max_j f_j (C_j)$ with non-decreasing $f_j$,
   put last the job with the smallest $f_j (T)$ and repeat on the
   rest (Lawler). Least $sum_j C_j$ subject to deadlines
   $C_j <= d_j$: put last the longest job with $d_j >= T$.
@@ -395,13 +395,13 @@ transitive, and cross-multiply instead of dividing.
 #full[
 - Cache of size $k$ with all requests known: on a miss evict the
   item whose next request is farthest away (Belady); this
-  minimises the misses.
+  minimizes the misses.
 - Unit jobs with deadlines and profits: _Matroids_.
 - Threshold jobs: job $i$ needs the current value $v >= a_i$ and
   then sets $v <- v + b_i$ (money, health, free cells). If some
   order does every job, so does this one: the gains ($b_i >= 0$)
   by increasing $a_i$, then the losses by decreasing $a_i + b_i$
-  (swap neighbours). A floor $v >= 0$ after each job is
+  (swap neighbors). A floor $v >= 0$ after each job is
   $a_i <- max(a_i, -b_i)$. Most jobs: take every gain that fits,
   then a knapsack over the losses in that order, $"dp"[k]$ = the
   largest $v$ left after $k$ of them.

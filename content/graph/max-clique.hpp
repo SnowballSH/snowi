@@ -60,7 +60,7 @@ struct MaxClique {
   void expand(B cand) {
     vi vs, col;
     int k = 0;
-    for (B left = cand; left.any(); k++) // colour classes
+    for (B left = cand; left.any(); k++) // color classes
       for (B q = left; q.any();) {
         int v = (int)q._Find_first();
         q &= ~adj[v], q[v] = 0, left[v] = 0;

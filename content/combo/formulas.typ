@@ -87,8 +87,8 @@ Lists start at $n = 0$, triangles at $n = 1$.
   or with $k$ prefix maxima.
   $c(n + 1, k) = n c(n, k) + c(n, k - 1)$;
   $x^(overline(n)) = sum_k c(n, k) x^k$; $c(n, 1) = (n - 1)!$.]
-#fact[Second kind][$S(n, k)$: partitions of $n$ labelled items into
-  $k$ non-empty unlabelled blocks. $S(n + 1, k) = k S(n, k) +
+#fact[Second kind][$S(n, k)$: partitions of $n$ labeled items into
+  $k$ non-empty unlabeled blocks. $S(n + 1, k) = k S(n, k) +
   S(n, k - 1)$; $x^n = sum_k S(n, k) x^(underline(k))$;
   $S(n, k) = 1/(k!) sum_i (-1)^(k - i) binom(k, i) i^n$ (one row by
   convolution).]
@@ -111,7 +111,7 @@ Lists start at $n = 0$, triangles at $n = 1$.
 
 === Twelvefold way
 #block(breakable: false)[
-$n$ balls into $k$ boxes; L = labelled, U = identical. $p_k (n)$:
+$n$ balls into $k$ boxes; L = labeled, U = identical. $p_k (n)$:
 partitions of $n$ into $k$ parts. With $k = 0$ boxes every
 count is $[n = 0]$; the U, L binomials assume $k >= 1$.
 #table(
@@ -201,18 +201,18 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
 
 === Symmetry, trees, determinants
 #fact[Burnside][Orbits $= 1/(|G|) sum_(g in G) |"Fix"(g)|$; a
-  permutation with $c$ cycles fixes $k^c$ colourings. Rotation by
+  permutation with $c$ cycles fixes $k^c$ colorings. Rotation by
   $i$ of an $n$-cycle has $gcd(i, n)$ cycles, so necklaces of length
-  $n$ with $k$ colours number $1/n sum_(d | n) phi(d) k^(n\/d)$.]
+  $n$ with $k$ colors number $1/n sum_(d | n) phi(d) k^(n\/d)$.]
 #fact[Bracelets][Up to rotation and reflection: necklaces$\/2$ plus
   $k^((n + 1)\/2)\/2$ for odd $n$, $(k + 1) k^(n\/2)\/4$ for even
   $n$. Cube faces: $(k^6 + 3k^4 + 12k^3 + 8k^2)\/24$.]
-#fact[Cayley][$n^(n - 2)$ labelled trees, $n^(n - 1)$ rooted.
+#fact[Cayley][$n^(n - 2)$ labeled trees, $n^(n - 1)$ rooted.
   Degrees $d_i$: $(n - 2)! \/ product_i (d_i - 1)!$. Forests with $k$
   trees whose roots are $k$ given vertices: $k n^(n - k - 1)$.
   $K_(n, m)$ has $n^(m - 1) m^(n - 1)$ spanning trees.]
 #full[#fact[Prüfer][Remove the smallest leaf $n - 2$ times, writing
-  its neighbour: a bijection between labelled trees and
+  its neighbor: a bijection between labeled trees and
   $[n]^(n - 2)$; vertex $v$ appears $deg(v) - 1$ times. Decode: set
   $deg(v) = 1 +$ (occurrences of $v$); for each entry $x$ in order
   join $x$ to the smallest $v$ with $deg(v) = 1$ and lower both
@@ -249,7 +249,7 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
   with flat steps): 1, 1, 2, 4, 9, 21, 51, 127, 323. Narayana
   $N(n, k) = 1/n binom(n, k) binom(n, k - 1)$, Dyck paths with $k$
   peaks: 1; 1 1; 1 3 1; 1 6 6 1; 1 10 20 10 1.
-- Unlabelled rooted trees: 1, 1, 2, 4, 9, 20, 48, 115, 286; free
+- Unlabeled rooted trees: 1, 1, 2, 4, 9, 20, 48, 115, 286; free
   trees: 1, 1, 1, 2, 3, 6, 11, 23, 47, 106 ($n = 1, 2, dots$).
 #full[
 - $n!$ for $n = 0..12$: 1, 1, 2, 6, 24, 120, 720, 5040, 40320,
@@ -281,14 +281,14 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
   composite modulus, compute modulo each prime power and use CRT.
 
 === Recognition
-- "Every value/row/colour appears": PIE over missing ones, or
+- "Every value/row/color appears": PIE over missing ones, or
   surjections $k! S(n, k)$.
 - "Exactly $k$ of ...": force $k$, count, binomial inversion.
 - "Never below zero", "prefix balance", "first return":
   reflection or Catalan; a step sequence with steps $>= -1$
   summing to $-1$ has exactly one valid rotation (cycle lemma).
   "Maximum subarray sum" of a $plus.minus 1$ sequence: sticky walk.
-- "Up to rotation", "distinct colourings": Burnside.
+- "Up to rotation", "distinct colorings": Burnside.
 - "Non-intersecting paths", "disjoint routes in a grid": LGV.
 - "Value at position $i$ at most $b_i$": position bounds. LIS or
   LDS over all permutations or matchings: RSK and hook lengths.

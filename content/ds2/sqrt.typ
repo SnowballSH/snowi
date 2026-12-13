@@ -50,7 +50,7 @@ time) are in _Offline techniques_.
 #fact[Heavy and light][Sum of degrees $2 m$ means at most
   $2 m / D$ vertices have degree $> D$. Heavy vertices get
   precomputed answers or are updated eagerly, light ones are
-  scanned: neighbour sums under point updates in
+  scanned: neighbor sums under point updates in
   $O(sqrt(m))$ per operation; all triangles in $O(m sqrt(m))$
   (_Graph theory facts_). The same split works for values by
   frequency: at most $n / D$ values occur more than $D$ times.]
@@ -204,7 +204,7 @@ for x, c in b.items():  # sets: a |= b
   arbitrary ranges, each cell once: a DSU where `find(i)` is the
   first unpainted cell `>= i`; painting `i` joins it to `i + 1`.
   $O(n alpha(n))$ in total. The same gives "next alive
-  neighbour" after deletions.]
+  neighbor" after deletions.]
 
 === Heap tricks
 #fact[Wake-up lists][Waiters watch values that only fall; each
@@ -221,7 +221,7 @@ for x, c in b.items():  # sets: a |= b
   #cpp[0.05 ms (`bitset`)]#py[0.2 ms (a big int)].#full[ DAG
   reachability: OR the successors' sets in reverse topological
   order, $O(n m / 64)$. Typical uses: subset sums (_DP
-  techniques_), common neighbours and triangles ($O(n^3 / 64)$
+  techniques_), common neighbors and triangles ($O(n^3 / 64)$
   with row ANDs), Gaussian elimination mod 2, shift-and string
   matching.] To rebuild a subset sum, record for each sum the item
   that first made it reachable (the bits of `nb & ~b`); walking

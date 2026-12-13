@@ -36,7 +36,7 @@
  *   // Cross step for CDQ on time. Start idx in operation
  *   // order and merge by Y. Operation t adds (X[t], Y[t]) or,
  *   // if ask[t], counts prior points with both coordinates
- *   // <= its own. Compress X for fw and initialise res to 0.
+ *   // <= its own. Compress X for fw and initialize res to 0.
  *   int k = l;
  *   rep(i, m, r) {
  *     int t = idx[i];

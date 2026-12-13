@@ -28,7 +28,7 @@
 - $k$ independent draws, outcome $s$ with probability $p_s$: the
   expected number of distinct outcomes is
   $sum_s (1 - (1 - p_s)^k) = sum_(i = 1)^k (-1)^(i + 1) binom(k, i)
-  sum_s p_s^i$; the power sums factorise when $p_s$ is a product
+  sum_s p_s^i$; the power sums factorize when $p_s$ is a product
   over independent choices.
 - Hypergeometric ($n$ drawn without replacement from $N$, $K$
   marked): mean $n K\/N$, variance
@@ -140,9 +140,9 @@ $2^(-60)$.
 === Continuous
 - A walk of $n$ steps of length $ell$ in uniformly random
   directions in the plane is close to a Gaussian with independent
-  coordinates of variance $n ell^2 \/ 2$ (CLT). A centred 2D
+  coordinates of variance $n ell^2 \/ 2$ (CLT). A centered 2D
   Gaussian with coordinate variance $sigma^2$ lies within distance
-  $R$ of its centre with probability $1 - e^(-R^2 \/ (2 sigma^2))$.
+  $R$ of its center with probability $1 - e^(-R^2 \/ (2 sigma^2))$.
 
 === Recognition
 - A uniformly random process often hides a uniform permutation:

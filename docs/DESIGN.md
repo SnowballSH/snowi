@@ -38,7 +38,7 @@ ICPC packet. The full packet prints everything, plus the `Interface`,
   about three quarters of the file size for these code-dense pages and
   adds nothing to a printed notebook.
 - The syntax theme (`typst/theme.tmTheme`) uses dark colors plus bold
-  keywords and grey comments (Inconsolata has no italic), so it still
+  keywords and gray comments (Inconsolata has no italic), so it still
   reads on a grayscale printer.
 
 ## Typing hash

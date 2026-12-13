@@ -24,7 +24,7 @@
   dot(3, 1),
   arrow(pt(3, 1), pt(3.75, 1.5), thickness: 0.9pt),
   at(4.5, 1.7, $c = (3, 2)$),
-  at(6.5, 3.1, [maximise $3 x + 2 y$], width: 90pt),
+  at(6.5, 3.1, [maximize $3 x + 2 y$], width: 90pt),
   at(6.5, 2.7, [optimum 11 at $(3, 1)$], width: 90pt),
   at(1.4, 0.8, [$A x <= b$, $x >= 0$], width: 90pt),
 )

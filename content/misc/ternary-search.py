@@ -1,9 +1,9 @@
 """
 Title: Ternary search
 Description: `ternary(lo, hi, f)` returns the smallest integer `x`
-  in `[lo, hi]` that minimises `f`, by binary search for the
+  in `[lo, hi]` that minimizes `f`, by binary search for the
   first `x` with `f(x) <= f(x + 1)`. `golden(a, b, f)` returns a
-  real `x` in `[a, b]` that minimises `f`, by golden-section
+  real `x` in `[a, b]` that minimizes `f`, by golden-section
   search. Both return the position `x`, not the value `f(x)`.
 Precondition: `ternary`: `lo <= hi`; `f` strictly decreases up to
   its first minimum and never decreases after it. Every convex
@@ -16,18 +16,18 @@ Interface:
   `ternary(lo, hi, f)` searches the integers `lo, ..., hi`, both ends
     included. It returns the first `x` in `[lo, hi)` with
     `f(x) <= f(x + 1)`, and `hi` if there is none; under the
-    precondition that is the smallest minimiser. `f` is called only on
+    precondition that is the smallest minimizer. `f` is called only on
     `[lo, hi]`, and not at all when `lo == hi`.
   `golden(a, b, f)` searches the reals in `[a, b]` and returns a float:
     the middle of the final interval, whose width is `b - a` times
     $0.618^100 approx 10^(-21)$. On a flat bottom it returns some point
     of it; equal values move the search right, so a constant `f` gives
     `b`.
-  `f(x)` is the function to minimise; `x` is an int for `ternary` and a
+  `f(x)` is the function to minimize; `x` is an int for `ternary` and a
     float for `golden`. It may return anything comparable with `<` and
     `<=`, and must return the same value whenever it is called with
     the same `x`.
-  `ternary(lo, hi, lambda x: -f(x))` returns the smallest maximiser of
+  `ternary(lo, hi, lambda x: -f(x))` returns the smallest maximizer of
     `f`; negate inside `golden` in the same way.
 Usage:
   x = ternary(0, n - 1, cost)
@@ -55,7 +55,7 @@ Notes: Unimodality does not survive sums but convexity does:
   $min_y F(x, y)$ is convex in $x$: nest two searches. A product
   of monotone functions such as $i dot f(i)$ is often not
   unimodal: print `f` on small cases before trusting it. Near a
-  smooth minimum `f` is flat, so `golden` finds the minimiser
+  smooth minimum `f` is flat, so `golden` finds the minimizer
   only to about $10^(-8)$ relative error, but the minimum value
   to full precision: print `f(x)`, not a formula in `x`.
   On integers prefer `ternary`; rounding `golden`'s answer can
@@ -63,7 +63,7 @@ Notes: Unimodality does not survive sums but convexity does:
   (factor 0.618), plain ternary search two (factor 0.667 per
   step, 0.816 per call). Each call of `f` is a Python call: keep
   `f` a plain function over flat lists. Cues: "choose a time,
-  position or parameter minimising the maximum (or the total)
+  position or parameter minimizing the maximum (or the total)
   cost", "the answer first improves, then gets worse".
 Source: kactl (CC0).
 Status: stress-tested against brute force

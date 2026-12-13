@@ -57,7 +57,7 @@ of the ICPC packet (see CONTRIBUTING.md).
 | Constructive and ad hoc | 81 | 28 | 33 | 4 |
 | Dynamic programming | 90 | 72 | 24 | 5 |
 | Data structures | 91 | 89 | 46 | 13 |
-| Games, matroids, randomisation | 56 | 46 | 9 | 11 |
+| Games, matroids, randomization | 56 | 46 | 9 | 11 |
 | Graphs and flows | 53 | 52 | 32 | 9 |
 | Number theory | 93 | 41 | 28 | 21 |
 | Strings and geometry | 58 | 50 | 39 | 3 |
@@ -97,7 +97,7 @@ at their 25-page limit and did not change.
    text of all four PDFs.
 3. 14 reusable ideas went into the notes, written as general facts rather than
    contest write-ups. Each statement has its own fresh brute force or exact
-   check of its wording (a measurement for the relabelling speed-up), with a
+   check of its wording (a measurement for the relabeling speed-up), with a
    deliberately wrong variant to show the check can fail. The same holds for
    the claims in the new cue rows.
 4. Three read-only reviews of the additions raised 10 findings, all fixed, on
@@ -129,18 +129,18 @@ cues* and 2 extended lines in *Technique finder*.
 
 | # | Idea | Problem | Note |
 |---|---|---|---|
-| 1 | All minimum cuts from the residual SCCs, global cuts, their count | B | *Flow and cut modelling*, pointer in `flow/global-min-cut` |
+| 1 | All minimum cuts from the residual SCCs, global cuts, their count | B | *Flow and cut modeling*, pointer in `flow/global-min-cut` |
 | 2 | Exactly X ways by double-and-add, exactly X domino tilings on two rails, snake graphs | L | *Constructive problems and invariants*, *Number theory facts* |
 | 3 | Commuting moves | A | *Constructive problems and invariants* |
 | 4 | Wake-up lists | A | *Sqrt decomposition and small tricks* |
 | 5 | Paths through a chain of rectangles, binomial kernel | E | *Counting formulas*, *Polynomial techniques* |
 | 6 | Weighted tree medians | K | *Tree techniques* |
 | 7 | Three-part split | M | *Constructive problems and invariants* |
-| 8 | Neighbour-distinct grid colouring | I | *Constructive problems and invariants* |
+| 8 | Neighbor-distinct grid coloring | I | *Constructive problems and invariants* |
 | 9 | One question per level in a query, injective transcripts | D | *Constructive problems and invariants*, pointer in `misc/interactive` |
 | 10 | Removing a block so a scan succeeds | H | *DP techniques* |
 | 11 | Sequential overwrite on a functional graph | J | *Graph theory facts* |
-| 12 | Greedy walk to the root, stable bucket split and parity in centroid decomposition, relabelling first | G | *Tree techniques* |
+| 12 | Greedy walk to the root, stable bucket split and parity in centroid decomposition, relabeling first | G | *Tree techniques* |
 | 13 | Best in a group | J | *Designing a segment tree node* |
 | 14 | Partition into collapsing segments | C | *DP techniques* |
 
@@ -160,9 +160,9 @@ Known gaps:
 - The cactus representation in *All minimum cuts* is a citation, not computed.
   Flow statements were tested with integer weights only.
 - *Sequential overwrite* is exhaustive up to n = 4 and random above. The
-  Hamiltonian path claims in the colouring bullet are exhaustive up to 36
+  Hamiltonian path claims in the coloring bullet are exhaustive up to 36
   cells, and larger boards rest on a proof.
-- The relabelling speed-ups were measured on one loaded box.
+- The relabeling speed-ups were measured on one loaded box.
 
 ## UCup Season 4 Semifinals and Season 5 Stages 4-8 (2026)
 
@@ -237,14 +237,14 @@ and has no known key idea.
 | 13 | Cyclic 0/1 strings as polynomials over $FF_2$ | S5-7 M | *Linear algebra facts* |
 | 14 | Electrical flow, star-mesh elimination | S5-8 H | *Linear algebra facts* |
 | 15 | Concave gap costs: the candidate stack | S5-8 F | *DP techniques* |
-| 16 | Two centres: quadrangle inequality, level-by-level sweep | S5-5 J | *DP techniques* |
+| 16 | Two centers: quadrangle inequality, level-by-level sweep | S5-5 J | *DP techniques* |
 | 17 | Signed digits | S5-6 K | *DP techniques* |
 | 18 | Segment-tree node lengths, the splitting node | S5-5 A | *Designing a segment tree node* |
 | 19 | Dynamic MST, offline | S5-6 F | *Offline techniques* |
 | 20 | Peeling leaves | S5-4 B | *Tree techniques* |
 | 21 | Pairs priced $max(c_u, c_v)$ | S4-SFW E | *Graph theory facts* |
 | 22 | Labels (time, resource) with random pick-up points | S5-8 G | *Graph theory facts* |
-| 23 | Parameterised matching | S5-8 E | *String facts* |
+| 23 | Parameterized matching | S5-8 E | *String facts* |
 | 24 | Primitive vectors and convex lattice polygons | S5-8 M | *Geometry facts* |
 | 25 | Triangle around a point | S5-5 E | *Geometry facts* |
 | 26 | Power diagram | S5-7 H | *Geometry facts* |
@@ -260,7 +260,7 @@ and has no known key idea.
 | 36 | Forest labels from DFS brackets (merged into Two runs) | S5-5 I | *Constructive problems and invariants* |
 | 37 | $[l, r] xor k$ as aligned blocks | S5-4 G | *Bit tricks* |
 | 38 | Edge-count and sign-only oracles | S5-6 L, S4-SF D | `misc/interactive` Notes |
-| 39 | Random relabelling against a non-adaptive judge | S5-7 L | `misc/interactive` Notes |
+| 39 | Random relabeling against a non-adaptive judge | S5-7 L | `misc/interactive` Notes |
 | 40 | Deque passes with few distinct values; answers that suit many objects | S5-5 H | `misc/interactive` Notes |
 
 Known gaps:

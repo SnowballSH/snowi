@@ -24,7 +24,7 @@
   tag(83pt, 42pt, [3], fill: soft),
   tag(123pt, 42pt, [5], fill: soft),
   tag(83pt, 60pt, [4], fill: soft),
-  tag(40pt, 82pt, [grey: `tin[v]`], fill: soft),
+  tag(40pt, 82pt, [gray: `tin[v]`], fill: soft),
   tag(128pt, 21pt, [`order[i]`]),
   cells(148pt, 16pt, ([0], [2], [1], [4], [5], [3]), marks: ("2": tint, "3": tint, "4": tint, "5": tint)),
   span(174pt, 226pt, 31pt, []),

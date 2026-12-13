@@ -48,7 +48,7 @@
  *     are fine. `pts` is not changed.
  *   `circle_poly(c, r, poly)` returns the area common to the disk and
  *     the polygon `poly` (vertices in order, first not repeated), as a
- *     positive number if `poly` is counter-clockwise and a negative one
+ *     positive number if `poly` is counterclockwise and a negative one
  *     if clockwise. 0 if they do not overlap.
  * Usage:
  *   vector<P<double>> v = circle_line(c, r, a, b); // 0 to 2 points
@@ -75,7 +75,7 @@
  *   (circles touch iff $d^2 = (r_1 plus.minus r_2)^2$; line `ab` is
  *   tangent iff $((b - a) times (c - a))^2 = r^2 |b - a|^2$) and
  *   use these functions only for the points. The minimum enclosing
- *   circle hides behind "place one station to minimise the farthest
+ *   circle hides behind "place one station to minimize the farthest
  *   distance". For the largest circle inside a convex polygon,
  *   binary search the radius, push every edge inward by it and test
  *   whether the half-plane intersection is empty. Circumradius from

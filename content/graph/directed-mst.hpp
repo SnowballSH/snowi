@@ -41,7 +41,7 @@
  * Notes: Think of it when every vertex needs exactly one supplier
  *   along directed edges and all must be reachable from a source:
  *   "broadcast from 1", "each node copies from one other node",
- *   "a one-way pipe from a neighbour". An undirected MST is wrong
+ *   "a one-way pipe from a neighbor". An undirected MST is wrong
  *   for one-way edges. "Build your own well for `c[v]` or take a
  *   pipe": a super root with edges of weight `c[v]` (several roots
  *   allowed, no `B` needed). Idea: each vertex picks its cheapest

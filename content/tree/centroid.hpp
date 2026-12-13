@@ -13,7 +13,7 @@
  *   `Centroid cd(adj)` builds the centroid tree. Its root is a
  *     centroid of the whole tree; the children of `c` are the
  *     centroids of the parts that are left of `c`'s piece when `c`
- *     is removed. `adj[v]` lists the neighbours of `v`; vertices
+ *     is removed. `adj[v]` lists the neighbors of `v`; vertices
  *     are `0..n-1`.
  *   `cd.par[v]` is the parent of `v` in the centroid tree, and -1
  *     for its root. The piece of `c` is `c` with its descendants in
@@ -85,7 +85,7 @@
  *   counts and sums it is (the Example's `sub`). Cues: "count paths
  *   of length `K` or at most `K`", "number of pairs whose path has
  *   a property", "distance to the nearest red vertex with
- *   recolouring", "sum of distances to a changing set", and DP
+ *   recoloring", "sum of distances to a changing set", and DP
  *   transitions $min_v ("val"_v + d(u, v))$ over active `v` (keep
  *   $"val"_v + d(v, c)$ in a multiset per centroid `c`). Size
  *   arrays per centroid by the piece size, never by `n`. Paths of
@@ -113,7 +113,7 @@ struct Centroid {
       for (int v : q) size[v] = 1;
       for (int i = sz(q); --i;) size[bpar[q[i]]] += size[q[i]];
     };
-    auto centroid = [&](int s) { // walk towards the big part
+    auto centroid = [&](int s) { // walk toward the big part
       for (int p = -1, tot = size[s]; p != s;) {
         p = s;
         for (int v : adj[p])

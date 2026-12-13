@@ -12,7 +12,7 @@
  *   `pair<vi, ll> gauss(vector<vector<ll>>& a, int m)` reduces `a`,
  *     whose rows have at least `m` entries, in place and returns
  *     `{piv, d}`. `piv` lists the pivot columns in increasing order and
- *     `r = sz(piv)` is the rank of the first `m` columns. Afterwards
+ *     `r = sz(piv)` is the rank of the first `m` columns. Afterward
  *     row `i < r` has a 1 in column `piv[i]`, which is 0 in every
  *     other row, and rows `r..n-1` are 0 in the first `m` columns.
  *     `d` is 0 if `r < n`; for a square `a` with `m = n` it is

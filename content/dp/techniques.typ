@@ -93,7 +93,7 @@ first.]
 #fact[Ratios][The largest $sum a \/ sum b$ (all $b > 0$) over a
   family of sets is $>= lambda$ iff $max sum (a - lambda b) >= 0$:
   binary search $lambda$, or Dinkelbach: from any feasible ratio,
-  set $lambda$ to the ratio of a set maximising
+  set $lambda$ to the ratio of a set maximizing
   $sum (a - lambda b)$ until it stops growing (a few rounds).]
 #fact[(min, +) power][Shortest walks with exactly $e$ edges:
   use matrix power with `min` to choose a walk and `+` to join
@@ -179,14 +179,14 @@ for x in a:
 Insert the values of a permutation in increasing order and track
 the number of blocks $j$ that the final order will glue together.
 A new value opens a block ($j + 1$ places), sticks to an end of a
-block ($2 j$ places) or joins two neighbouring blocks ($j - 1$
+block ($2 j$ places) or joins two neighboring blocks ($j - 1$
 places). Counts permutations with given up/down patterns, or costs
-that depend on whether a neighbour is larger.
+that depend on whether a neighbor is larger.
 
 #full[
 === More patterns
 - Exchange argument: if we choose the order (jobs, stacking),
-  find when swapping neighbours `a, b` helps: `a` goes first iff
+  find when swapping neighbors `a, b` helps: `a` goes first iff
   `cost(a, b) <= cost(b, a)`, e.g. $t_a w_b < t_b w_a$ for
   weighted completion time. Sort by it, then run the DP or
   knapsack in that order. Cross-multiply instead of dividing and
@@ -209,13 +209,13 @@ that depend on whether a neighbour is larger.
   marking) pairs instead, with the number of boxes still waiting
   for their mark in the state.
 - Lexicographically smallest optimum, or rebuilding without
-  parent pointers: run the DP backwards (best completion, or "can
-  finish", from each state), then walk forwards taking the
+  parent pointers: run the DP backward (best completion, or "can
+  finish", from each state), then walk forward taking the
   smallest transition that keeps the optimum.
 - Huffman in $O(n)$ after sorting: merged weights come out
   non-decreasing, so keep two FIFO queues (sorted leaves, merged
   nodes) and take the two smallest fronts.
-- Replacing two neighbours by one: the number of operations is $N$
+- Replacing two neighbors by one: the number of operations is $N$
   minus the final length, so most operations means fewest segments
   in a partition into segments that collapse to one element.
   Collapsing is usually not hereditary, and taking the longest

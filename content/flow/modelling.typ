@@ -177,7 +177,7 @@ clamp the minimum to zero. An edge carries $l$ plus its flow.
     tag(112pt, 19pt, [$p$]),
     tag(176pt, 34pt, [$b_v$]),
     tag(150pt, 12pt, [$b_u$]),
-    tag(113pt, 53pt, [grey: source side, $x_u = 0$, $x_v = 1$; the cut pays $a_v + p + b_u$], fill: soft, width: 220pt),
+    tag(113pt, 53pt, [gray: source side, $x_u = 0$, $x_v = 1$; the cut pays $a_v + p + b_u$], fill: soft, width: 220pt),
   )
 ]
 
@@ -245,7 +245,7 @@ total $13 - 9 = 4$, from the source side {P1, P2, T1, T2}.
     tag(186pt, 24pt, [3]),
     tag(184pt, 39pt, [4]),
     tag(186pt, 66pt, [3]),
-    tag(110pt, 88pt, [grey: source side = what to take; thick: the cut, $2 + 3 + 4 = 9$], fill: soft, width: 220pt),
+    tag(110pt, 88pt, [gray: source side = what to take; thick: the cut, $2 + 3 + 4 = 9$], fill: soft, width: 220pt),
   )
 }
 
@@ -309,7 +309,7 @@ on the source side and $v_"out"$ not.
 === Two objectives
 The lower convex hull of all achievable points $(x(S), y(S))$,
 such as $(|S|, |N(S)|)$, needs only an oracle minimizing
-$B y - A x$ for $A, B >= 0$ (a closure min cut). For neighbouring
+$B y - A x$ for $A, B >= 0$ (a closure min cut). For neighboring
 hull points $P$, $Q$ ask with $A = Q_y - P_y$, $B = Q_x - P_x$: a
 point strictly below $P Q$ splits it, else $P Q$ is a hull edge.
 One call per hull vertex and edge; lattice points in an

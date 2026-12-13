@@ -13,7 +13,7 @@ Time: $O(n log n)$ time and memory to build (iterative), $O(1)$
   0.1 s for $2 dot 10^5$ `lca` queries.
 Interface:
   `lc = RmqLCA(adj, root)` roots the tree at `root` (0 if left out).
-    `adj[v]` lists the neighbours of `v`; vertices are `0..n-1`.
+    `adj[v]` lists the neighbors of `v`; vertices are `0..n-1`.
   `lc.lca(u, v)` returns the deepest vertex that is an ancestor
     of both, where a vertex is its own ancestor: `u` if `u == v`
     or `u` is an ancestor of `v`.

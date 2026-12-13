@@ -3,7 +3,7 @@
 #full[
 Tools: `poly/ntt` (products), `poly/poly-ops` (inverse, log, exp,
 power, division), `poly/lagrange`, `poly/linear-rec`,
-`poly/subset-transforms`. Modelling with series is in the
+`poly/subset-transforms`. Modeling with series is in the
 generating functions note; this note is about computing them.
 ]
 

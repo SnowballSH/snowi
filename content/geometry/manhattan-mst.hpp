@@ -38,7 +38,7 @@
  *   $p$ into octant $O$, it enters $q$ from the opposite octant, and
  *   among the points of one octant of $q$ the nearest one is at
  *   least as close to every other point of that octant, so only
- *   nearest neighbours are needed. Each sweep keeps the points that
+ *   nearest neighbors are needed. Each sweep keeps the points that
  *   have not found their partner yet, keyed by $-y$.
  * Source: kactl ManhattanMST (CC0).
  * Status: stress-tested against brute force

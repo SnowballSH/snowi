@@ -69,7 +69,7 @@
     ..range(9).map(v => node(..p.at(v), str(v), fill: if v in (0, 2, 5, 8) { tint } else { white })),
     place(dx: 0pt, dy: 54pt, box(width: 216pt, align(center)[
       `s = abaabaab`, `pi = {0, 0, 1, 1, 2, 3, 4, 5}`, root 0 on the left.
-      Grey: the whole string (8) and its borders 5, 2, 0.
+      Gray: the whole string (8) and its borders 5, 2, 0.
     ])),
   )
 ]
@@ -158,7 +158,7 @@
   gives the same string. The smallest result deletes from the
   first run followed by a smaller letter, else from the last run.
 - Equal up to renaming letters ($s_i = s_j <=> t_i = t_j$,
-  parameterised matching): replace each letter by the distance back
+  parameterized matching): replace each letter by the distance back
   to its previous occurrence, 0 if none; two strings match iff these
   codes are equal. In a window, an entry $a$ at index $i$ (from 0)
   reads $a$ if $a <= i$, else 0. KMP, Z and Aho-Corasick work on the

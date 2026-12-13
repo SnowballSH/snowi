@@ -1,5 +1,5 @@
 // Small drawing helpers for figures (content/**/<item>.fig.typ and
-// notes). Coordinates are points, x to the right and y downwards,
+// notes). Coordinates are points, x to the right and y downward,
 // from the top-left corner of the canvas. Draw edges before nodes:
 // later items cover earlier ones.
 
@@ -10,7 +10,7 @@
 // Figures are drawn at full size and printed slightly smaller.
 #let fig-scale = 88%
 
-/// A centred drawing area. `items` are the helpers below.
+/// A centered drawing area. `items` are the helpers below.
 #let canvas(width, height, ..items) = align(center, scale(fig-scale, reflow: true, box(
   width: width,
   height: height,
@@ -21,20 +21,20 @@
   },
 )))
 
-/// Text centred on (x, y).
+/// Text centered on (x, y).
 #let tag(x, y, body, fill: ink, width: 100pt) = place(
   dx: x - width / 2,
   dy: y - 10pt,
   box(width: width, height: 20pt, align(center + horizon, text(fill: fill, body))),
 )
 
-/// A round vertex centred on (x, y).
+/// A round vertex centered on (x, y).
 #let node(x, y, body, r: 5.5pt, fill: white, stroke: 0.5pt + ink) = {
   place(dx: x - r, dy: y - r, circle(radius: r, fill: fill, stroke: stroke))
   tag(x, y, body)
 }
 
-/// A square vertex centred on (x, y), for nodes of a second kind.
+/// A square vertex centered on (x, y), for nodes of a second kind.
 #let square-node(x, y, body, r: 5.5pt, fill: white, stroke: 0.5pt + ink) = {
   place(dx: x - r, dy: y - r, rect(width: 2 * r, height: 2 * r, fill: fill, stroke: stroke))
   tag(x, y, body)

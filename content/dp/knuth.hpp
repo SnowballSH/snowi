@@ -1,5 +1,5 @@
 /**
- * Title: Knuth optimisation
+ * Title: Knuth optimization
  * Description: The interval DP
  *   $"dp"[l][r] = w(l, r) + min_(l < k < r) "dp"[l][k] + "dp"[k][r]$
  *   for all $0 <= l < r <= n$, with $"dp"[i][i + 1] = 0$, in
@@ -46,13 +46,13 @@
  *     return pre[r - 1] - pre[l]; // pre: prefix sums of f
  *   });
  *   ll ans = dp[0][n + 1]; // f = {4, 2, 6, 3}: 26
- * Notes: Signals: merging neighbours where a merge costs the
+ * Notes: Signals: merging neighbors where a merge costs the
  *   total size (slimes, file merging, optimal alphabetic code),
  *   cutting a stick or string where a cut costs the current
  *   length (cut positions as boundaries), optimal BSTs. When
  *   unsure, test both conditions on all quadruples of small
  *   random inputs. If any two piles may merge (not only
- *   neighbours), it is Huffman instead: a greedy with a heap.
+ *   neighbors), it is Huffman instead: a greedy with a heap.
  *   Merging `K > 2` piles at once breaks the form; use an
  *   $O(n^3 / K)$ DP over `(l, r)` alone: `[l, r)` ends as
  *   $(r - l - 1) mod (K - 1) + 1$ piles, and a split's left part

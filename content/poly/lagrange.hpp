@@ -52,7 +52,7 @@
  *   piecewise polynomial; sample beyond the last breakpoint (or per
  *   piece), and above any small $K$ the statement treats specially.
  *   Cues: "$K$ up to $10^9$" next to $n <= 3000$, "values in
- *   $[1, K]$", "$sum i^k$", child $<=$ parent labellings of a tree
+ *   $[1, K]$", "$sum i^k$", child $<=$ parent labelings of a tree
  *   (degree = size). A DP dimension that only adds under merges can
  *   be replaced by a variable $z$: run the DP at $n + 1$ numbers $z$
  *   and interpolate.

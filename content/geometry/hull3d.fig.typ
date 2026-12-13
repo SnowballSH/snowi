@@ -19,7 +19,7 @@
   tag(142pt, 54pt, [`b`]),
   tag(104pt, 2pt, [`c`]),
   tag(34pt, 26pt, [seen from outside:], fill: soft),
-  tag(34pt, 34pt, [counter-clockwise], fill: soft),
+  tag(34pt, 34pt, [counterclockwise], fill: soft),
   tag(182pt, 26pt, [the normal points], fill: soft),
   tag(182pt, 34pt, [at the viewer], fill: soft),
 )

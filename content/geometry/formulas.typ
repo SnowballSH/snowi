@@ -27,7 +27,7 @@ passes through a point.
   increasing $x$) and take the better one. Tangents from an
   outside point are the ends of the run of edges it sees.]
 #fact[Hull edges][Points in general position: $p_i -> p_j$ is a
-  counter-clockwise edge of the hull of a subset $S$ with
+  counterclockwise edge of the hull of a subset $S$ with
   $|S| >= 3$ iff $p_i, p_j in S$ and no point of $S$ lies right of
   it. So twice the hull area summed over subsets is
   $sum_(i != j) (p_i times p_j) N_(i j)$, with $N_(i j) =
@@ -64,7 +64,7 @@ and area $S = |u times v|\/2$:
   $alpha_1 = arccos((d^2 + r_1^2 - r_2^2)\/(2 d r_1))$, half the
   angle the lens spans at center 1 ($alpha_2$ likewise).
 #fact[Area by arcs][Twice the area is $integral.cont (x dif y -
-  y dif x)$ counter-clockwise along the boundary: a segment
+  y dif x)$ counterclockwise along the boundary: a segment
   $p -> q$ adds $p times q$, an arc of circle $(c, r)$ from angle
   $alpha$ to $beta > alpha$ adds $r^2 (beta - alpha) +
   r (c_x (sin beta - sin alpha) - c_y (cos beta - cos alpha))$.
@@ -72,14 +72,14 @@ and area $S = |u times v|\/2$:
   (remove duplicate circles first).]
 #fact[Around a point][Of $n$ points with no two on a line through
   $O$, $binom(n, 3) - sum_i binom(c_i, 2)$ triangles contain $O$, where
-  $c_i$ counts the points less than a half-turn counter-clockwise
+  $c_i$ counts the points less than a half-turn counterclockwise
   of $p_i$ (angular sort, two pointers).]
 
 === 3D
 - Line $a + t d$: distance of $p$ is $|d times (p - a)|\/|d|$;
   between two lines
   $|(a_2 - a_1) dot (d_1 times d_2)|\/|d_1 times d_2|$ (not parallel).
-- Polyhedron with triangle faces $a b c$ counter-clockwise seen
+- Polyhedron with triangle faces $a b c$ counterclockwise seen
   from outside: $V = 1/6 sum a dot (b times c)$.
 - Rotation about the unit axis $k$ by $theta$ (Rodrigues):
   $v cos theta + (k times v) sin theta + k (k dot v)(1 - cos theta)$.
@@ -118,7 +118,7 @@ $1 + n + binom(n, 2)$, $n$ pairwise crossing circles $n^2 - n + 2$.
 
 #full[
 === Rotating calipers
-On a convex polygon in counter-clockwise order, when the answer
+On a convex polygon in counterclockwise order, when the answer
 for edge $i$ is a vertex $j(i)$ that only moves forward as $i$
 does, walk $j$ with a pointer: $O(n)$ in total, no binary search.
 Uses: the diameter (`hull_diameter`), the width (for each edge
@@ -271,14 +271,14 @@ a line through it whose direction turns with the vertex.
   $"area"(X) + r "per"(X) + pi r^2$ and perimeter
   $"per"(X) + 2 pi r$.
 - Green: $integral.double_D (Q_x - P_y) dif A =
-  integral.cont P dif x + Q dif y$, counter-clockwise.
+  integral.cont P dif x + Q dif y$, counterclockwise.
 - Midpoint polygon $Q_i = (P_i + P_(i + 1))\/2$:
   $P_(i + 1) = 2 Q_i - P_i$. For odd $n$, $P_0 = sum_i (-1)^i Q_i$
   is unique; for even $n$ a preimage exists iff
   $sum_i (-1)^i Q_i = 0$, and then $P_0$ is free.
 - Any points can be ordered with only left or straight turns:
   start at the lowest point heading in $+x$, and repeatedly move
-  to the remaining point with the smallest counter-clockwise turn
+  to the remaining point with the smallest counterclockwise turn
   from the current direction, the nearer one on ties.
 - Disjoint curves in a disk joining given pairs of distinct points
   exist iff no two pairs with both ends on the boundary alternate

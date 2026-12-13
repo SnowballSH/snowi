@@ -62,10 +62,10 @@ matrix can have different ranks over $FF_2$ and over $RR$.
 )
 ]
 #fact[Tridiagonal][$a_i x_(i - 1) + b_i x_i + c_i x_(i + 1) = d_i$
-  in $O(n)$ (Thomas): forwards
+  in $O(n)$ (Thomas): forward
   $c'_i = c_i \/ (b_i - a_i c'_(i - 1))$ and
   $d'_i = (d_i - a_i d'_(i - 1)) \/ (b_i - a_i c'_(i - 1))$, then
-  $x_i = d'_i - c'_i x_(i + 1)$ backwards. Safe without pivoting
+  $x_i = d'_i - c'_i x_(i + 1)$ backward. Safe without pivoting
   when $|b_i| > |a_i| + |c_i|$; mod $p$ it only needs nonzero
   pivots.#full[ Expectations on a line or level by level are such
   systems.]]
@@ -142,7 +142,7 @@ matrix can have different ranks over $FF_2$ and over $RR$.
 #full[
 === Rank tests with random values
 Schwartz-Zippel, Freivalds and the Tutte matrix are in
-Randomisation and hashing; two disjoint bases (union of linear
+Randomization and hashing; two disjoint bases (union of linear
 matroids) by random lifting in Matroids.
 - Perfect matching in a bipartite graph: random $x_(u v)$ in the
   $n times n$ Edmonds matrix; a matching exists iff $det != 0$
@@ -175,7 +175,7 @@ matroids) by random lifting in Matroids.
   $v$ it is the effective resistance between $s$ and $v$.]
 - Removing a vertex $v$ is the star-mesh transform (a Schur
   complement). With $S_v$ the sum of the conductances at $v$ ($s$
-  included), any two neighbours $a, b$ of $v$ gain conductance
+  included), any two neighbors $a, b$ of $v$ gain conductance
   $c_(v a) c_(v b) \/ S_v$, each $t_a$ gains $t_v c_(v a) \/ S_v$,
   and the cost gains $t_v^2 \/ S_v$.
   Removing a vertex of least current degree each time, trees and

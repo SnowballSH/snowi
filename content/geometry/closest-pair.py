@@ -24,7 +24,7 @@ Example:
   >>> dist2(p, q)
   2
 Notes: "Minimum distance between any two" of $10^5$ or more
-  points, or "minimise $(i - j)^2 + g(i, j)^2$" (a distance in
+  points, or "minimize $(i - j)^2 + g(i, j)^2$" (a distance in
   disguise), call for this. Manhattan distance becomes the $L_oo$
   distance $max(|Delta x|, |Delta y|)$ of the points
   $(x + y, x - y)$: measure that instead, and compare `best` with

@@ -9,7 +9,7 @@
  * Interface:
  *   `ll floor_sum(ll n, ll m, ll a, ll b)` returns
  *     $sum_(i=0)^(n-1) floor((a i + b) / m)$: `i` runs over `[0, n)`, and
- *     `floor` rounds down, towards $-infinity$, unlike `/` in C++.
+ *     `floor` rounds down, toward $-infinity$, unlike `/` in C++.
  *     $0 <= n < 2^32$ and $1 <= m < 2^32$; `a` and `b` may be any `ll`
  *     of either sign. `n = 0` gives 0. The result is exact whenever the
  *     true sum fits in `ll`.

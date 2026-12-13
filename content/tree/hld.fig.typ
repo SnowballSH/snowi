@@ -31,7 +31,7 @@
   tag(25pt, 60pt, [3], fill: soft),
   tag(51pt, 60pt, [4], fill: soft),
   tag(101pt, 42pt, [7], fill: soft),
-  wide(52pt, 77pt, [grey: `pos`; thick: heavy edges], fill: soft),
+  wide(52pt, 77pt, [gray: `pos`; thick: heavy edges], fill: soft),
   cells(120pt, 12pt, ([0], [1], [4], [6], [5], [3], [2], [7]), marks: (
     "0": tint,
     "1": tint,

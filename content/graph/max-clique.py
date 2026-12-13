@@ -1,7 +1,7 @@
 """
 Title: Maximum clique
 Description: Returns the vertices of one maximum clique (sorted).
-Precondition: `adj[u]` is an int bitmask of the neighbours of `u`,
+Precondition: `adj[u]` is an int bitmask of the neighbors of `u`,
   symmetric, without bit `u` itself.
 Time: Exponential. Random graphs with edge probability 0.9: PyPy
   needs about 0.2 s for $n = 100$ and 1 s for $n = 128$; sparser or
@@ -53,7 +53,7 @@ def max_clique(adj):
   n = len(adj)
   pc = lambda x: bin(x).count("1")
   ord_ = sorted(range(n), key=lambda v: -pc(adj[v]))
-  g = [0] * n  # relabelled by decreasing degree
+  g = [0] * n  # relabeled by decreasing degree
   for i in range(n):
     for j in range(n):
       if adj[ord_[i]] >> ord_[j] & 1:
@@ -63,7 +63,7 @@ def max_clique(adj):
   def expand(cand):
     nonlocal best
     vs, col, k, left = [], [], 0, cand
-    while left:  # colour classes
+    while left:  # color classes
       k += 1
       q = left
       while q:

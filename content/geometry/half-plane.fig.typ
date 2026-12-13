@@ -23,10 +23,10 @@
   tag(80pt, 39pt, [`e`]),
   tag(46pt, 20pt, [kept: on or left of `s -> e`]),
   tag(60pt, 58pt, [dropped], fill: soft),
-  // the result: corners counter-clockwise
+  // the result: corners counterclockwise
   shape(..q),
   ..range(0, 4).map(i => line-through(q.at(i), q.at(calc.rem(i + 1, 4)))),
   ..q.map(p => dot(p)),
   tag(170pt, 30pt, [result, corners]),
-  tag(170pt, 38pt, [counter-clockwise]),
+  tag(170pt, 38pt, [counterclockwise]),
 )

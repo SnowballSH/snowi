@@ -28,7 +28,7 @@
  *     returns true and `ts.val[x]` is the value of variable `x` in one
  *     satisfying assignment; `val` is a `vector<bool>` of size `ts.n`, helper
  *     variables included, and is meaningless after a false result. Clauses
- *     may be added afterwards and `solve()` called again.
+ *     may be added afterward and `solve()` called again.
  * Usage:
  *   TwoSat ts(n);
  *   ts.add_clause(a, ~b); // a or not b

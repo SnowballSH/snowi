@@ -2,7 +2,7 @@
 Title: Point and vector
 Description: Points and vectors are plain tuples `(x, y)`.
   `cross3(o, a, b) > 0` iff `o -> a -> b` turns left. `angle_sort`:
-  polar angle order from the positive x-axis, counter-clockwise;
+  polar angle order from the positive x-axis, counterclockwise;
   `angle_cmp` is the same order as a three-way comparison. Both are
   exact for integers.
 Precondition: Extra tuple fields after `x, y` are ignored, so
@@ -17,18 +17,18 @@ Interface:
   `dot(a, b)` returns $a_x b_x + a_y b_y = |a| |b| cos theta$: positive
     iff the vectors are less than 90 degrees apart.
   `cross(a, b)` returns $a_x b_y - a_y b_x = |a| |b| sin theta$:
-    positive iff `b` points to the left of `a` (counter-clockwise of
+    positive iff `b` points to the left of `a` (counterclockwise of
     it by less than a half turn), 0 iff they are parallel.
   `cross3(o, a, b)` returns `cross(sub(a, o), sub(b, o))`, twice the
     signed area of triangle `o a b`: positive iff the path
-    `o -> a -> b` turns left (counter-clockwise), negative iff it
+    `o -> a -> b` turns left (counterclockwise), negative iff it
     turns right, 0 iff the three points are collinear.
   `dist2(a, b)` returns the squared distance between the points `a`
     and `b`.
   `half(a)` is False for directions with angle in $[0, pi)$ and True
     for $[pi, 2 pi)$.
   `angle_cmp(a, b)` returns -1, 0 or 1: the angle of `a`, measured
-    counter-clockwise from the positive x-axis in $[0, 2 pi)$, is
+    counterclockwise from the positive x-axis in $[0, 2 pi)$, is
     smaller than, equal to or larger than that of `b`. Vectors of
     the same direction give 0, whatever their lengths.
   `angle_sort(v)` sorts the list `v` by that angle in place and

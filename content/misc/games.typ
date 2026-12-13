@@ -2,13 +2,13 @@
 #let xor = sym.plus.o
 
 === Winning and losing positions
-- Retrograde analysis, cycles allowed: BFS backwards from the
+- Retrograde analysis, cycles allowed: BFS backward from the
   terminal positions. A position becomes winning once one
   successor is losing, and losing once all its successors are
   winning (count them down). Positions never decided are draws.
-- A number that one player maximises and the other minimises:
+- A number that one player maximizes and the other minimizes:
   binary search the threshold $L$ and solve the win/lose game
-  "can the maximiser force at least $L$?".
+  "can the maximizer force at least $L$?".
 
 === Sprague-Grundy
 #full[
@@ -111,8 +111,8 @@
 === Strategy arguments
 #full[
 - Mirror: on a symmetric position the second player copies the
-  first through the centre (two equal piles, a symmetric board);
-  if the centre is a legal move, the first player takes it and
+  first through the center (two equal piles, a symmetric board);
+  if the center is a legal move, the first player takes it and
   then mirrors.
 - Pairing: split the moves into pairs and answer each move with
   its partner.
@@ -141,7 +141,7 @@
   stalls.
 - Zero-sum game with mixed strategies (simultaneous moves, or the
   opponent sees your probabilities but not your draw): over your
-  mix $x$, maximise $v$ with $sum_i x_i A_(i j) >= v$ for every $j$
+  mix $x$, maximize $v$ with $sum_i x_i A_(i j) >= v$ for every $j$
   and $sum_i x_i = 1$ by LP (`linalg/simplex`), after adding a
   constant to $A$ so that $v > 0$; the dual prices of the $j$
   constraints are the opponent's best mix.
@@ -150,7 +150,7 @@
   $f(s) = max("gain" - f(s'))$ over moves $s -> s'$.
 - A fixed, huge number $N$ of alternating moves, scored at the
   end: the value tables (max or min over the moves, built
-  backwards) take only score values, so the two-move step is
+  backward) take only score values, so the two-move step is
   eventually periodic. With a proven bound $s$ on where the cycle
   starts (in moves) and its length $l$ (in two-move steps): for
   $N >= s$ use $s + ((N - s) mod 2 l)$ moves. Clamping $N$ with
@@ -158,12 +158,12 @@
 - Hidden information that the opponent need not commit to (a
   hider that only has to stay consistent with the answers): play
   against the set of positions still possible; the hider becomes
-  an adversary choosing each answer. Memoise on that set.
+  an adversary choosing each answer. Memoize on that set.
 - Recognition: "both play optimally" plus independent piles,
   subtrees or segments: Sprague-Grundy. Huge counts with a simple
   rule: tables and periods. A modification step before the game
-  ("change the fewest cells so Alice wins"): characterise the
-  winner exactly first, then optimise.
+  ("change the fewest cells so Alice wins"): characterize the
+  winner exactly first, then optimize.
 
 === Patterns from brute force
 Large inputs with a simple rule hide a period or a formula. Write

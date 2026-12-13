@@ -21,7 +21,7 @@
   tag(101pt, 34pt, [2/2]),
   tag(76pt, 62pt, [3/3]),
   tag(62pt, 72pt, [`max_flow(0, 3)`: `flow`/`cap` per edge;], width: 130pt, fill: soft),
-  tag(62pt, 80pt, [grey: `source_side`; thick: the cut], width: 130pt, fill: soft),
+  tag(62pt, 80pt, [gray: `source_side`; thick: the cut], width: 130pt, fill: soft),
   arrow((152pt, 17pt), (208pt, 17pt), gap: g),
   arrow((208pt, 25pt), (152pt, 25pt), gap: g),
   node(152pt, 21pt, [`u`]),

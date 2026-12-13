@@ -138,7 +138,7 @@ for p in primes:  # a[k] = sum of old a[m], k | m
 ]
 #fact[Prefix sums][If $h = f * g$ and the prefix sums of $g$ and
   $h$ are easy, $g(1) S_f (n) = S_h (n) - sum_(d = 2)^n g(d)
-  S_f (floor(n\/d))$ over floor blocks, memoised on the values
+  S_f (floor(n\/d))$ over floor blocks, memoized on the values
   $floor(n\/i)$ and sieved up to $n^(2\/3)$: $O(n^(2\/3))$ (Du).
   $phi$: $g = 1$, $h = op("id")$; $mu$: $g = 1$, $h = epsilon$.]
 #fact[Min_25][Multiplicative $f$ with $f(p)$ a polynomial in $p$:

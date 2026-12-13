@@ -18,7 +18,7 @@
   tag(26pt, 16pt, [2], fill: soft),
   tag(56pt, 22pt, [3], fill: soft),
   tag(56pt, 38pt, [4], fill: soft),
-  tag(42pt, 57pt, [edge ids in grey], fill: soft),
+  tag(42pt, 57pt, [edge ids in gray], fill: soft),
   tag(104pt, 19pt, [`vs`]),
   cells(116pt, 14pt, ([0], [1], [2], [3], [2], [0]), w: w),
   tag(104pt, 43pt, [`es`]),

@@ -14,7 +14,7 @@ icpc = true
 
 [[entry]]
 note = "random"
-title = "Randomisation and hashing"
+title = "Randomization and hashing"
 icpc = true
 
 [[entry]]

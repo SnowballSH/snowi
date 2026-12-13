@@ -40,7 +40,7 @@ and print in input order.
 #fact[Rectangles in the $(l, r)$ plane][To count pairs or triples
   over all subarrays of `[L, R]`, describe the valid $(l, r)$ of
   each element as $O(1)$ rectangles $[a, b] times [c, d]$, $O(n)$ in
-  total. Sweep $L$ downwards: a rectangle adds $(b + 1 - L) g(R)$
+  total. Sweep $L$ downward: a rectangle adds $(b + 1 - L) g(R)$
   while $a <= L <= b$ and $(b - a + 1) g(R)$ once $L < a$, with
   $g(R) = |[c, d] inter [1, R]|$. Range adds on $[c, d]$ into
   Fenwick trees for the count, $sum (b + 1)$ and $sum (b - a + 1)$
@@ -89,17 +89,17 @@ for r in range(n + 1):
   ])),
 )
 #fact[Reverse time][Only deletions (cut edges, remove vertices,
-  block cells): apply all of them, then walk backwards so that
+  block cells): apply all of them, then walk backward so that
   each deletion becomes an insertion into a DSU or a growing set,
   and reverse the answers. "Components after each removal" is the
   standard case; an element that is never deleted is inserted at
   the start.]
 ]
 #fact[Final positions]["Insert after the `k`-th element", mixed
-  with queries: walk the insertions backwards over $q$ free slots
+  with queries: walk the insertions backward over $q$ free slots
   (a Fenwick tree of ones); each takes the $(k + 1)$-th free slot
   (`lower_bound`) and removes it. That slot is its final index, so
-  the sequence becomes static: replay forwards, switching slots
+  the sequence becomes static: replay forward, switching slots
   on, and find the `k`-th active slot with the same descent.]
 #fact[Thresholds][$max - min$ of a set is the number of integers
   $t$ with some value $<= t$ and some value $> t$, and
@@ -110,7 +110,7 @@ for r in range(n + 1):
   followed by a 0 exactly for $t$ in $[a_(i + 1), a_i)$: one range
   add per pair on a segment tree over thresholds, two pairs per
   point update. MST weight by thresholds: _Graph theory facts_.]
-#fact[Nested thresholds][To minimise such a cost over free cells,
+#fact[Nested thresholds][To minimize such a cost over free cells,
   solve each 0/1 problem; the optima add up to the true optimum if
   they can be chosen nested (decreasing in $t$). That holds when
   every threshold has the same cost $f$, submodular:
@@ -177,7 +177,7 @@ for r in range(n + 1):
   span(111pt, 149pt, 24pt, [prefix `[m, r)`]),
   place(dx: 0pt, dy: 36pt, box(width: 220pt, align(center)[
     `[lo, hi) = [0, 10)`, `m = 5`: the query `[2, 8)` joins the table of
-    `[2, 5)`, grown leftwards from `m`, with that of `[5, 8)`, grown rightwards.
+    `[2, 5)`, grown leftward from `m`, with that of `[5, 8)`, grown rightward.
   ])),
 )
 ]

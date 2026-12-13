@@ -16,7 +16,7 @@ Interface:
   `rr = Reroot(adj, e, merge, lift, fin)` runs the whole DP; read the
     results from the four arrays below. `e` is the value of "no children
     yet".
-  `merge(a, b)` combines what two neighbours contribute to the same
+  `merge(a, b)` combines what two neighbors contribute to the same
     vertex. Associative and commutative, `merge(e, a) = a`.
   `lift(x, u, v)` crosses the edge from `u` to `v`: `x` is the finished
     value of the part of the tree on `u`'s side, and the result is what
@@ -25,7 +25,7 @@ Interface:
   `fin(acc, v)` adds the vertex itself: `acc` is the merge of everything
     lifted into `v`, and the result is the finished value of `v` with
     those parts hanging below it (count `v`, add its weight).
-  `rr.dp[v]` is `fin(acc, v)` with `acc` merged over all neighbours `u`
+  `rr.dp[v]` is `fin(acc, v)` with `acc` merged over all neighbors `u`
     of `v` of `lift(`value of `u`'s side`, u, v)`.
   `rr.par[v]` is the parent of `v` in the tree rooted at 0, and -1 for
     vertex 0.
@@ -59,7 +59,7 @@ Example:
   >>> rr.dn[2], rr.up[2]  # edge 1-2: {2, 4} and {1, 0, 3} sides
   ((2, 3), (3, 5))
   >>> # Connected vertex sets containing v, mod a prime: product
-  >>> # over neighbours of (1 + count on their side); no division.
+  >>> # over neighbors of (1 + count on their side); no division.
   >>> MOD = 998244353
   >>> cs = Reroot(adj, 1, lambda a, b: a * b % MOD,
   ...             lambda x, u, v: (x + 1) % MOD, lambda x, v: x)

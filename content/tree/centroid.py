@@ -14,7 +14,7 @@ Interface:
   `cd = Centroid(adj)` builds the centroid tree. Its root is a
     centroid of the whole tree; the children of `c` are the
     centroids of the parts that are left of `c`'s piece when `c`
-    is removed. `adj[v]` lists the neighbours of `v`; vertices
+    is removed. `adj[v]` lists the neighbors of `v`; vertices
     are `0..n-1`.
   `cd.par[v]` is the parent of `v` in the centroid tree, and -1
     for its root. The piece of `c` is `c` with its descendants in
@@ -100,7 +100,7 @@ Notes: Every path is counted at exactly one centroid: the first
   counts and sums it is (the Example's `sub`). Cues: "count
   paths of length `K` or at most `K`", "number of pairs whose
   path has a property", "distance to the nearest red vertex with
-  recolouring", "sum of distances to a changing set", and DP
+  recoloring", "sum of distances to a changing set", and DP
   transitions $min_v ("val"_v + d(u, v))$ over active `v` (keep
   $"val"_v + d(v, c)$ in a multiset per centroid `c`). Size
   arrays per centroid by the piece size, never by `n`. Paths of
@@ -128,7 +128,7 @@ class Centroid:
       bpar[v] = min(g[v])
       size[bpar[v]] += size[v]
 
-    def centroid(s):  # walk towards the big part
+    def centroid(s):  # walk toward the big part
       half, p = size[s] // 2, -1
       while p != s:
         p = s

@@ -14,7 +14,7 @@
  *   `cut(u, v)`: the edge exists. `lca`, `query`: `u` and `v`
  *   connected. `op` is associative and commutative (paths get
  *   reversed) with identity `e`.
- * Time: Amortised $O(log n)$ per operation.
+ * Time: Amortized $O(log n)$ per operation.
  * Interface:
  *   `LinkCut lc(a)` makes `sz(a)` one-vertex trees; vertex `v` holds
  *     the value `a[v]` from the `vector<T> a`. `T`, `e` and `op` are
@@ -30,7 +30,7 @@
  *     the other part keeps its root. If `u` is a root, nothing
  *     happens.
  *   `lc.cut(u, v)` removes the edge `u - v`, which must exist; the
- *     order of `u` and `v` does not matter for that. Afterwards
+ *     order of `u` and `v` does not matter for that. Afterward
  *     `v` is the root of its part and `u` the root of the other.
  *   `lc.connected(u, v)` returns whether `u` and `v` are in the same
  *     tree (`true` for `u == v`). No root changes.

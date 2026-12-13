@@ -19,7 +19,7 @@ Interface:
     $sum_(T subset.eq S) a_T$ (zeta: the sum over submasks); for
     `"&"`, $sum_(T supset.eq S) a_T$ (the sum over supermasks); for
     `"^"`, $sum_T (-1)^(|S inter T|) a_T$ (Walsh-Hadamard, not
-    normalised).
+    normalized).
   `bit_transform(a, op, True)` is the exact inverse of the same
     `op`. `"|"` gives $sum_(T subset.eq S) (-1)^(|S| - |T|) a_T$
     (Möbius), `"&"` gives $sum_(T supset.eq S) (-1)^(|T| - |S|) a_T$,

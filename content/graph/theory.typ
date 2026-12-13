@@ -28,7 +28,7 @@ vertex cover, minimum edge cover.
   vertices of $T$ get odd degree. Likewise, bottom-up
   multiplicities $0 <= m_e < k$ on the tree edges reach any
   degrees mod $k$ at all vertices but the root. The root's residue
-  is then forced: both colour classes of the 2-coloured tree have
+  is then forced: both color classes of the 2-colored tree have
   degree sum $sum_e m_e$ (for $k = 2$: the total must be even).]
 #full[
   #import "/typst/fig.typ": *
@@ -49,9 +49,9 @@ vertex cover, minimum edge cover.
     node(50pt, 48pt, [4], fill: tint),
     node(84pt, 48pt, [5], fill: tint),
     place(dx: 104pt, dy: 6pt, box(width: 120pt, align(left)[
-      Grey: $T = {0, 3, 4, 5}$. Bold: the kept edges. The edge above
+      Gray: $T = {0, 3, 4, 5}$. Bold: the kept edges. The edge above
       1 is dropped, since the subtree of 1 holds two vertices of $T$.
-      In the bold edges exactly the grey vertices have odd degree.
+      In the bold edges exactly the gray vertices have odd degree.
     ])),
   )
 ]
@@ -169,9 +169,9 @@ vertex cover, minimum edge cover.
   tournament iff $sum_(i <= k) s_i >= binom(k, 2)$ for every $k$,
   with equality at $k = n$.]
 
-=== Colouring and extremal facts
+=== Coloring and extremal facts
 - Vizing: a simple graph needs $Delta$ or
-  $Delta + 1$ edge colours (a multigraph up to
+  $Delta + 1$ edge colors (a multigraph up to
   $floor(3 Delta \/ 2)$); bipartite, even with parallel edges,
   exactly $Delta$.
 - Chromatic number, $n <= 20$: $chi <= k$ iff
@@ -195,7 +195,7 @@ vertex cover, minimum edge cover.
 - Grids: free cells under 4-adjacency are cut apart exactly by
   chains of blocked cells under 8-adjacency, the outside counting
   as blocked.#full[ Planar minimum cuts: _Flow and cut
-  modelling_.]
+  modeling_.]
 
 === Shortest paths
 - Multi-source Dijkstra with $"own"(v)$, the source that reaches
@@ -207,7 +207,7 @@ vertex cover, minimum edge cover.
 - Event times: $T_v$ is the least of a start value and $f(T_u)$
   over rules $u -> v$, each $f$ non-decreasing with $f(x) >= x$
   (adding a cost $>= 0$, waiting for a departure). Dijkstra
-  computes them, always finalising the smallest tentative value.
+  computes them, always finalizing the smallest tentative value.
 - Steiner tree, terminals $t_0, dots, t_(k - 1)$: $"dp"[S][v]$ is
   the lightest tree joining $v$ and the terminals in $S$, with
   $"dp"[{i}][t_i] = 0$. For each $S$ by increasing mask, first
@@ -224,7 +224,7 @@ vertex cover, minimum edge cover.
 - Borůvka: every component takes its cheapest outgoing edge (ties
   by index), so $O(log n)$ rounds. Implicit dense graphs (XOR MST,
   Manhattan MST) need per round one query per vertex for its
-  cheapest edge out of its component (Another colour in
+  cheapest edge out of its component (Another color in
   _Designing a segment tree node_).
 - Connected, integer weights in $[0, W]$: the MST weighs
   $sum_(v = 0)^(W - 1) (c_v - 1)$, with $c_v$ the number of
@@ -257,7 +257,7 @@ vertex cover, minimum edge cover.
 ]
 - Two groups maximizing the lightest edge inside a group: add
   edges by increasing weight to a parity DSU; the first one that
-  closes an odd cycle is the answer, and the parity colouring at
+  closes an odd cycle is the answer, and the parity coloring at
   that moment attains it.
 
 === Cycles
@@ -273,7 +273,7 @@ vertex cover, minimum edge cover.
   $k$ edges ending at $v$, with $d_0 = 0$ everywhere. The answer
   is $min_v max_(k < n) (d_n (v) - d_k (v))\/(n - k)$ over $v$
   with finite $d_n (v)$, $O(n m)$.
-- Triangles in $O(m sqrt(m))$: orient each edge towards the
+- Triangles in $O(m sqrt(m))$: orient each edge toward the
   endpoint of larger (degree, id), then intersect out-lists.
 - Cycle space: $m - n + c$ independent cycles. XOR (or sum mod 2)
   of any $u$-$v$ path = tree path XOR a combination of
@@ -322,7 +322,7 @@ vertex cover, minimum edge cover.
     tag(84pt, 76pt, [down tree], fill: soft),
     tag(198pt, 76pt, [up tree], fill: soft),
     place(dx: 0pt, dy: 86pt, box(width: 226pt, align(center)[
-      The range $[0, 3)$ is the two grey nodes. Left: 2 bold edges
+      The range $[0, 3)$ is the two gray nodes. Left: 2 bold edges
       give $x -> 0, 1, 2$. Right: they give $0, 1, 2 -> x$. Here
       the leaves are the vertices themselves.
     ])),
@@ -351,7 +351,7 @@ vertex cover, minimum edge cover.
   self-loop, merge parallel edges, replace a degree-2 vertex and
   its two edges by one edge (carry DP values on the edges through
   the reductions).
-- Vertex elimination (delete $v$, join its remaining neighbours
+- Vertex elimination (delete $v$, join its remaining neighbors
   pairwise): after eliminating a set $D$, in any order, two
   remaining vertices are adjacent iff some path joins them with
   all inner vertices in $D$ (fill path lemma). In a tree: iff
@@ -365,8 +365,8 @@ vertex cover, minimum edge cover.
   suffice; in general $O(2^n n^2)$ bitmask DP. Every tournament
   has a Hamiltonian path (insertion sort with the edges as
   comparator).
-- Edge colouring a bipartite graph with $Delta$ colours:
-  recolour along alternating paths, or split a $Delta$-regular
+- Edge coloring a bipartite graph with $Delta$ colors:
+  recolor along alternating paths, or split a $Delta$-regular
   supergraph into perfect matchings.
 - Pairs (length, edges) compared lexicographically give the
   fewest edges among shortest paths.
@@ -389,7 +389,7 @@ vertex cover, minimum edge cover.
 === Cues
 - Implicit dense graphs (XOR MST, Manhattan MST, "cheapest
   partner" queries): Borůvka, one data structure query per vertex
-  and round that skips its own component (Another colour in
+  and round that skips its own component (Another color in
   _Designing a segment tree node_).
 - A walk that must pass every edge, or fix degrees or visit
   counts mod 2: Euler tours plus parity fixing on a spanning tree.
