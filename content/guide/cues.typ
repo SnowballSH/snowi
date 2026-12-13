@@ -8,8 +8,8 @@
   ..cells,
 )
 
-Left: what the statement says. Right: what to think of first, with
-the snowi item. The notes named under each heading hold the details.
+Find a clue from the problem statement on the left. The right column
+suggests a first approach. Each section lists notes with more detail.
 
 === Counting
 _Counting formulas_, _Generating functions_, _Polynomial
@@ -17,7 +17,7 @@ techniques_, _DP techniques_.
 #cues(
   ["count ...", $n <= 5000$], [DP in a canonical build order],
   ["number of distinct results"], [one canonical build per result],
-  [count inputs that a greedy accepts], [DP over the greedy's counters],
+  [count inputs a greedy algorithm accepts], [DP on the algorithm's counters],
   [$product_v c_v$ inside the sum], [mark one item in every box],
   ["for every $k = 1, dots, n$"], [convolution: `poly/ntt`],
   [binomials mixing $i$ and $k$], [split into $i$ and $k - i$ parts],

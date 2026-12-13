@@ -25,7 +25,8 @@
  *   `bool d.source_side(v)` is true iff the residual graph of the last
  *     `max_flow(s, t)` has a path from `s` to `v`. Read it before
  *     adding edges or resetting the flow. The reachable set is the
- *     smallest source side among all minimum cuts. For each edge,
+ *     smallest source side among all minimum cuts. Using the
+ *     original capacities from `add_edge` for each edge,
  *     count `cap` if `u` is in this set and `v` is outside, or
  *     `rev_cap` if only `v` is in it. The sum equals the total flow.
  *   `d.g[u]` holds the residual arcs out of `u` as `{to, rev, cap,

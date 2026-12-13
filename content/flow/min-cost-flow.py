@@ -1,8 +1,8 @@
 """
 Title: Min-cost max flow
-Description: Sends as much flow as possible from `s` to `t`, at
-  most `limit` units, at the least total cost for that amount.
-  Returns `(flow, cost)`. `flow(i)` is the flow on edge `i`.
+Description: Send as much flow as possible from `s` to `t` up
+  to `limit` units. Among flows of that size, minimize total cost.
+  Return `(flow, cost)`.
 Precondition: Vertices 0-indexed, `s != t`, `cap >= 0`. Costs may
   be negative but no cycle of positive capacity may have negative
   total cost, and $8 n max|"cost"| < 2^62$.
@@ -12,19 +12,17 @@ Interface:
   `mcf = MinCostFlow(n)` is a network on vertices `0..n-1` with no
     edges.
   `i = mcf.add_edge(u, v, cap, cost)` adds a directed edge `u -> v`
-    that can carry `cap` units, each costing `cost`. Both are ints: a
-    float cost raises `TypeError`. Returns its id, which is even: 0,
+    that can carry `cap` units, each costing `cost`. Both must be integers.
+    Returns the forward arc ID, always even: 0,
     2, 4, ... in call order. An undirected edge is two calls, one per
     direction, and needs `cost >= 0`.
-  `mcf.max_flow(s, t, limit=inf)` sends units along cheapest paths
-    until `limit` units are sent or `t` cannot take more. Returns
-    `(f, c)`: `f` is the smaller of `limit` and the maximum flow, and
-    `c` is the least cost of any flow of `f` units, the sum of
-    `flow(i) * cost` over the edges. Each unit costs at least as much
-    as the one before it. A later call with the same `s`, `t`
-    continues and returns only what it added; do not add edges in
-    between (a new edge can close a negative cycle with the flow
-    already sent).
+  `mcf.max_flow(s, t, limit=float("inf"))` returns
+    `(f, c)`. Here `f` is the flow added by this call and `c` is
+    the change in total cost. Each call stops after sending
+    `limit` more units or when no augmenting path remains.
+    Use a nonnegative integer limit or omit it. To continue,
+    keep the same terminals and edges. A new edge could create
+    a negative cycle in the residual graph.
   `mcf.flow(i)` is the number of units on edge `i`, in `[0, cap]`.
 Usage:
   mcf = MinCostFlow(n)

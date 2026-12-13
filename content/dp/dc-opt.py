@@ -2,8 +2,9 @@
 Title: Divide-and-conquer optimization
 Description: Compute one DP layer by splitting the range of `i`.
   For `1 <= i < n`, minimize `old[j] + cost(j, i)` over `0 <= j < i`.
-Precondition: For `n >= 1`, the smallest minimizing `j` never
-  decreases as `i` grows. The quadrangle inequality suffices.
+Precondition: `n >= 1`. Break ties by choosing the smallest `j`.
+  This index must never decrease as `i` grows. The quadrangle
+  inequality guarantees this.
   Use `INF = 1 << 62` for unreachable states. Keep all
   finite optima below `INF` and group costs nonnegative since
   the code adds them even to `INF`.
