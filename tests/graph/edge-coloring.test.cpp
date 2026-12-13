@@ -1,15 +1,15 @@
 #include "../testlib.hpp"
-#include "../../content/graph/edge-colouring.hpp"
+#include "../../content/graph/edge-coloring.hpp"
 
-// Proper (distinct colours at every vertex) with exactly the colours
+// Proper (distinct colors at every vertex) with exactly the colors
 // [0, Delta), Delta the maximum degree: Konig's bound is tight.
 void check(int L, int R, const vector<pii>& edges) {
-  vi col = edge_colouring(L, R, edges);
+  vi col = edge_coloring(L, R, edges);
   CHECK_EQ(sz(col), sz(edges));
   vi deg(L + R);
   for (auto [u, v] : edges) deg[u]++, deg[L + v]++;
   int D = sz(deg) ? *max_element(all(deg)) : 0;
-  set<pii> seen; // (vertex, colour)
+  set<pii> seen; // (vertex, color)
   rep(e, 0, sz(edges)) {
     CHECK(0 <= col[e] && col[e] < D);
     CHECK(seen.insert({edges[e].first, col[e]}).second);
@@ -17,7 +17,7 @@ void check(int L, int R, const vector<pii>& edges) {
   }
 }
 
-// vizing: proper, with colours in [0, Delta].
+// vizing: proper, with colors in [0, Delta].
 void check_vizing(int n, const vector<pii>& edges) {
   vi col = vizing(n, edges);
   CHECK_EQ(sz(col), sz(edges));
@@ -79,7 +79,7 @@ int main() {
   vector<pii> edges(m);
   for (auto& [u, v] : edges) u = (int)rnd(0, L - 1), v = (int)rnd(0, R - 1);
   double start = elapsed();
-  vi col = edge_colouring(L, R, edges);
+  vi col = edge_coloring(L, R, edges);
   fprintf(stderr, "  2e5 edges on 2000 + 2000 vertices: %.2fs\n",
           elapsed() - start);
   check(L, R, edges);
@@ -92,5 +92,5 @@ int main() {
   fprintf(stderr, "  vizing, %d edges on 2000 vertices: %.2fs\n", sz(es),
           elapsed() - start);
   check_vizing(L, es);
-  puts("OK graph/edge-colouring");
+  puts("OK graph/edge-coloring");
 }

@@ -1,17 +1,17 @@
 /**
  * Title: Edge coloring
  * Description: Color edges so that no two incident edges share
- *   a color. For maximum degree $Delta$, `edge_colouring` uses
+ *   a color. For maximum degree $Delta$, `edge_coloring` uses
  *   $Delta$ colors on a bipartite multigraph (Kőnig). On a simple
  *   graph, `vizing` uses at most $Delta + 1$ colors (Misra-Gries).
- * Precondition: `edge_colouring`: edges `(u, v)` with `u` in
+ * Precondition: `edge_coloring`: edges `(u, v)` with `u` in
  *   `[0, L)` on the left and `v` in `[0, R)` on the right; parallel
  *   edges are fine. `vizing`: vertices `0..n-1`, no loops or
  *   parallel edges.
  * Time: $O(m (n + Delta))$ time and $4 n Delta$ bytes, $n$ the
  *   number of vertices.
  * Interface:
- *   `edge_colouring(L, R, edges)` returns `col`, a `vi` with `col[e]` the
+ *   `edge_coloring(L, R, edges)` returns `col`, a `vi` with `col[e]` the
  *     color of edge `edges[e] = {u, v}`. Here `u` is a left vertex in `[0,
  *     L)` and `v` a right vertex in `[0, R)`: the two sides are numbered
  *     separately, each from 0. Colors are in `[0, D)`, where `D` is the
@@ -20,7 +20,7 @@
  *     graph on vertices `0..n-1`, with colors in `[0, D]`. It may use all `D
  *     + 1` colors even when `D` are enough.
  * Usage:
- *   vi col = edge_colouring(L, R, edges); // in [0, Delta)
+ *   vi col = edge_coloring(L, R, edges); // in [0, Delta)
  *   vi col2 = vizing(n, edges); // in [0, Delta]
  * Example:
  *   // Games between a_i of league A and b_i of league B, each
@@ -42,7 +42,7 @@
  */
 #pragma once
 
-vi edge_colouring(int L, int R, const vector<pii>& edges) {
+vi edge_coloring(int L, int R, const vector<pii>& edges) {
   int D = 0;
   vi deg(L + R), col(sz(edges)), ends; // XOR of the two ends
   for (auto [u, v] : edges) {
