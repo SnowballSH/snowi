@@ -1,9 +1,9 @@
 """
 Title: Lazy segment tree
-Description: Range apply, range query. Nodes form a monoid under
-  `op` with identity `e`; tags act on nodes through `mapping(f, s)`
-  and compose by `composition(f, g)` = "`g`, then `f`", with
-  identity `id`.
+Description: Update or query an entire range. Combine node
+  summaries with `op` (identity `e`). Apply tag `f` to summary
+  `s` with `mapping(f, s)`. The tag `composition(f, g)` applies
+  `g` first, then `f`. The identity tag is `id`.
 Precondition: 0-indexed, half-open ranges. `mapping(f, op(a, b))
   = op(mapping(f, a), mapping(f, b))` and `mapping(id, s) = s`.
   `pred(e)` is true and `pred` is monotone.
@@ -39,10 +39,10 @@ Interface:
     `pred(query(l, r))` true; `st.min_left(r, pred)` the smallest
     `l` in `[0, r]`. `pred` takes a node value, must be true for
     `e`, and once false must stay false as the range grows.
-  `st.d[v]` is the summary of node `v`'s range with `lz[v]` already
-    applied but not the tags waiting on `v`'s ancestors. `st.lz[v]`
-    still has to be applied to both children. Root 1, children
-    `2v` and `2v + 1`, leaf `i` at `st.size + i`.
+  `st.d[v]` includes updates at `v` but excludes pending updates
+    at its ancestors. For an internal node, `st.lz[v]` is the
+    tag still owed to both children. The root is 1, the children
+    of `v` are `2*v` and `2*v + 1`, and leaf `i` is at `st.size + i`.
 Usage:
   from operator import add  # range add, range min:
   st = LazySegTree(a, min, INF, add, add, 0)

@@ -1,8 +1,8 @@
 """
 Title: Gaussian elimination (real)
-Description: Gaussian elimination mod $p$ redone for a real
-  matrix in floats, with partial pivoting. `solve_real` also
-  tells one solution from many.
+Description: Gaussian elimination with partial pivoting for
+  real matrices. `solve_real` classifies the system and returns
+  the status and a solution, or `(0, None)` if inconsistent.
 Precondition: `a` is `n x m` and `b` has length `n`. `det_real`
   needs a square matrix. A pivot of magnitude at most `eps` counts
   as zero.

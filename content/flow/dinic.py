@@ -1,10 +1,8 @@
 """
 Title: Dinic max flow
-Description: Maximum flow from `s` to `t`. Afterwards `flow(i)`
-  is the flow on edge `i` (negative if it runs backwards on an
-  undirected edge), and `source_side(v)` tells whether `v` is on
-  the source side of a minimum cut: reachable from `s` in the
-  residual graph.
+Description: Compute the maximum flow from `s` to `t`. Then
+  `flow(i)` gives the net flow on each edge, and
+  `source_side(v)` identifies the source side of a minimum cut.
 Precondition: Vertices 0-indexed, `s != t`, capacities `>= 0`.
 Time: $O(n^2 m)$, far faster in practice. Unit capacities:
   $O(m sqrt(m))$, and $O(m sqrt(n))$ if every vertex but $s$, $t$
@@ -15,20 +13,18 @@ Interface:
   `i = d.add_edge(u, v, cap, rev_cap=0)` adds one edge that can carry
     up to `cap` from `u` to `v` and up to `rev_cap` from `v` to `u`
     (ints). Returns its id, which is even: 0, 2, 4, ... in call order.
-  `d.max_flow(s, t)` sends flow until `t` cannot take more and returns
-    the amount this call added: the maximum flow on the first call, 0
-    if `s` cannot reach `t`. A later call, also with another `s`, `t`
-    or after more `add_edge` calls, starts from the flow that is
-    already there.
+  `d.max_flow(s, t)` returns the additional flow sent from `s`
+    to `t`. The first call returns the maximum flow. Call again
+    after adding edges to extend that flow. Reset the flow before
+    changing either endpoint for an independent query.
   `d.flow(i)` is the net flow from `u` to `v` on edge `i`, in
     `[-rev_cap, cap]`. Negative means it runs from `v` to `u`.
   `d.source_side(v)` is `True` iff the residual graph of the last
-    `max_flow(s, t)` has a path from `s` to `v`. Call it only after
-    `max_flow`. These vertices form the source side of a minimum
-    cut, the smallest one: every other minimum cut contains it. A
-    directed edge `u -> v` is cut iff `source_side(u) and not
-    source_side(v)`, an undirected one iff the two values differ; the
-    cut capacities add up to the maximum flow.
+    `max_flow(s, t)` has a path from `s` to `v`. Read it before
+    adding edges or resetting the flow. The reachable set is the
+    smallest source side among all minimum cuts. For each edge,
+    count `cap` if `u` is in this set and `v` is outside, or
+    `rev_cap` if only `v` is in it. The sum equals the total flow.
   `d.to[i]`, `d.cap[i]`, `d.orig[i]` describe arc `i`: its head, the
     capacity still free and the capacity given to `add_edge`. Edge
     `i` is the arc `u -> v`, and `i ^ 1` is its opposite arc `v -> u`.

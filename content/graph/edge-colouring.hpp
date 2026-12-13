@@ -1,8 +1,9 @@
 /**
  * Title: Edge colouring
- * Description: `edge_colouring`: a bipartite multigraph with
- *   $Delta$ colours, the maximum degree (Kőnig). `vizing`: a simple
- *   graph with at most $Delta + 1$ colours (Misra-Gries).
+ * Description: Color edges so that no two incident edges share
+ *   a color. For maximum degree $Delta$, `edge_colouring` uses
+ *   $Delta$ colors on a bipartite multigraph (Kőnig). On a simple
+ *   graph, `vizing` uses at most $Delta + 1$ colors (Misra-Gries).
  * Precondition: `edge_colouring`: edges `(u, v)` with `u` in
  *   `[0, L)` on the left and `v` in `[0, R)` on the right; parallel
  *   edges are fine. `vizing`: vertices `0..n-1`, no loops or

@@ -1,32 +1,29 @@
 /**
- * Title: Divide and conquer optimisation
- * Description: One layer of a DP,
- *   $"new"[i] = min_(0 <= j < i) "old"[j] + "cost"(j, i)$ for
- *   every `i`, by divide and conquer on `i`.
- * Precondition: The smallest optimal `j` is non-decreasing in `i`.
- *   The quadrangle inequality on `cost` (DP techniques) ensures
- *   it; a monotone choice among tied `j` is not enough.
- *   Unreachable states are `LLONG_MAX / 4`, which is also `new[0]`
- *   and a cap on results; `old[j] + cost(j, i)` fits in `ll`.
+ * Title: Divide-and-conquer optimization
+ * Description: Compute one DP layer by splitting the range of `i`.
+ *   For `1 <= i < n`, minimize `old[j] + cost(j, i)` over `0 <= j < i`.
+ * Precondition: For `n >= 1`, the smallest minimizing `j` never
+ *   decreases as `i` grows. The quadrangle inequality suffices.
+ *   Use `INF = LLONG_MAX / 4` for unreachable states. Keep all
+ *   finite optima below `INF` and group costs nonnegative since
+ *   the code adds them even to `INF`. All sums must fit in `ll`.
  * Time: $O(n log n)$ calls to `cost` per layer.
  * Interface:
- *   `vector<ll> dc_layer(const vector<ll>& old, F cost)` returns `res`
- *     with `n = sz(old)` entries: `res[0] = LLONG_MAX / 4`, and for
- *     `1 <= i < n`, `res[i]` is the smallest `old[j] + cost(j, i)` over
- *     `0 <= j < i`, capped at `LLONG_MAX / 4`. It returns values only,
- *     no optimal `j`. `old` is not changed.
- *   `ll cost(int j, int i)` is the price of the step from state `j` to
- *     state `i`. When a state is a prefix length, it is the cost of
- *     one group made of the elements `j..i-1` (0-indexed; the
- *     half-open range `[j, i)`, never empty). It is called only with
- *     `0 <= j < i < n`, in no fixed order, also for a `j` whose
- *     `old[j]` is unreachable. Quadrangle inequality:
- *     `cost(a, c) + cost(b, d) <= cost(a, d) + cost(b, c)` for all
- *     `a <= b <= c <= d`.
- *   `dp = dc_layer(dp, cost)` run `K` times from `dp[0] = 0` and
- *     `LLONG_MAX / 4` elsewhere leaves in `dp[i]` the least cost of
- *     cutting the first `i` elements into exactly `K` non-empty
- *     groups, and `LLONG_MAX / 4` when `i < K`.
+ *   `vector<ll> dc_layer(const vector<ll>& old, F cost)` returns a
+ *     new vector of the same length as `old`. Entry 0 is `INF`.
+ *     Each other entry is the minimum above, capped at `INF`.
+ *     The function leaves `old` unchanged and omits the argmins.
+ *   `ll cost(int j, int i)` returns the cost of one nonempty group
+ *     `[j, i)`. Calls can come in any order, even for unreachable `j`.
+ *     The quadrangle inequality requires
+ *     `cost(a, c) + cost(b, d) <= cost(a, d) + cost(b, c)`
+ *     for `0 <= a <= b < c <= d < n`.
+ *   `dp = dc_layer(dp, cost)` computes one more group. Start with
+ *     `dp[0] = 0` and `INF` elsewhere. After `K` layers, `dp[i]` is
+ *     the minimum cost to split the first `i` elements into exactly
+ *     `K` nonempty groups, or `INF` if `i < K`. For negative costs,
+ *     add a constant `C` to every group cost to make it nonnegative.
+ *     Subtract `K * C` from each finite answer.
  * Usage:
  *   // dp[i]: best split of the first i elements; cost(j, i)
  *   // is the cost of one group [j, i).

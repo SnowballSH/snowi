@@ -1,11 +1,10 @@
 """
 Title: Persistent segment tree
-Description: Point add and range sum over `[0, n)`; every `add`
-  returns the root of a new version. Root 0 is the all-zero array.
-  `kth(a, b, k)` reads version `b` minus version `a` as counts and
-  returns the smallest `i` whose count over `[0, i]` exceeds `k`:
-  the `k`-th smallest (0-indexed) value of a subarray when version
-  `j` counts the compressed values of `a[:j]`.
+Description: Point updates and range sums with access to every
+  version. `add` creates a new version from any previous one.
+  For subarray order statistics, build a histogram for each
+  prefix. `kth` subtracts two histograms to find the value
+  with zero-based rank `k` in the subarray.
 Precondition: 0-indexed, half-open ranges, `n >= 1`. For `kth`,
   every count of `b` minus `a` is $>= 0$ and `0 <= k <` their
   total.
@@ -14,28 +13,27 @@ Time: $O(log n)$ per operation; $2 dot 10^5$ adds plus
   Memory: each `add` creates at most $ceil(log_2 n) + 1$ nodes, 24
   bytes each in three flat lists.
 Interface:
-  `PersistentSegTree(n)` starts with one version, number 0: an array
+  `st = PersistentSegTree(n)` starts with one version, number 0: an array
     of `n` zeros. A version is an int (the id of its root node).
     Store the ones you need, usually in a list; no call ever
     changes an existing version.
-  `st.add(v, i, delta)` returns a new version: a copy of version `v`
-    with `delta` added at index `i`, `0 <= i < n`. `v` may be any
-    version, not only the newest. `delta` may be negative.
-  `st.prefix(v, r)` returns the sum of the indices `[0, r)` of
-    version `v`: 0 for `r <= 0` and the total for `r >= n`.
-  `st.query(v, l, r)` returns the sum of the indices `[l, r)` of
-    version `v` as `prefix(v, r) - prefix(v, l)`. It needs
-    `l <= r`: with `l > r` the result is minus the sum of `[r, l)`.
-  `st.kth(a, b, k)` lets `c[i]` be the value at index `i` in version
-    `b` minus the value at index `i` in version `a`, reads `c[i]`
-    as the number of copies of `i` in a multiset, and returns the
-    `k`-th smallest element of that multiset, counting from 0:
-    the smallest `i` with `c[0] + ... + c[i] > k`. Needs
-    every `c[i] >= 0` and `0 <= k <` the sum of `c`; a larger `k`
-    returns `n - 1`. `kth(0, b, k)` uses version `b` alone.
-  `st.L[x]`, `st.R[x]` and `st.S[x]` are the child ids (0 for an
-    all-zero subtree) and the sum of node `x`. Descend two or more
-    versions together, as `kth` does, for other walks.
+  `st.add(x, i, delta)` returns a new root. Its array matches
+    version `x` except that entry `i` increases by `delta`, which
+    may be negative. Requires `0 <= i < n`.
+  `st.prefix(x, r)` sums the first `r` values of version `x`,
+    clamping `r` to `[0, n]`.
+  `st.query(x, l, r)` sums the values in `[l, r)` in version `x`.
+    It returns `prefix(x, r) - prefix(x, l)`, so swapping the
+    endpoints negates the result.
+  `st.kth(a, b, k)` returns the smallest index `i` where the
+    prefix sum through `i` in version `b` exceeds the same sum
+    in version `a` by more than `k`. For prefix histograms,
+    pass the roots for lengths `l` and `r` to search `[l, r)`.
+    The result is a compressed index. Map it back to the
+    original value if you compressed the coordinates.
+  `st.L[x]` and `st.R[x]` are the child IDs of node `x`.
+    ID 0 represents an all-zero subtree. `st.S[x]` is the sum
+    over the node's range.
 Usage:
   st = PersistentSegTree(n)
   v1 = st.add(0, i, 5); v2 = st.add(v1, j, 3)

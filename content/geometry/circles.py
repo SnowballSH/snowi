@@ -1,17 +1,14 @@
 """
 Title: Circles
-Description: `circle_line` meets circle `(c, r)` with line `ab`: no
-  point, one (tangent) or two, in the direction `a -> b`.
-  `circle_inter` meets two circles: no point, one (touching) or two,
-  the first left of the line from `a` to `b`. `tangents` gives the
-  common tangents as pairs of touch points (on circle 1, on circle
-  2): the outer ones, the inner ones if `r2` is negated, and the
-  tangents from point `c2` if `r2 = 0`. `circumcircle` returns the
-  center and radius of the circle through three points, `mec` those
-  of the smallest circle containing all points (Welzl, randomised).
-  `circle_poly` is the signed area of the circle's intersection with
-  a simple polygon (positive if counter-clockwise).
-Precondition: Results are floats. Lengths within `eps` $= 10^(-9)$
+Description: `circle_line` and `circle_inter` find where a
+  circle intersects a line or another circle. `tangents` returns
+  pairs of contact points on the two circles. Negate `r2` for
+  inner tangents or set it to zero for tangents from a point.
+  `circumcircle` fits a circle through three points. `mec` finds
+  the smallest enclosing circle. `circle_poly` gives the signed
+  area of overlap with a polygon (positive for CCW order).
+Precondition: `circle_line` requires `a != b`.
+  Results are floats. Lengths within `eps` $= 10^(-9)$
   count as equal (fine for coordinates up to about $10^4$).
   Concentric circles give no point and no tangent. `circumcircle`:
   points not collinear. `mec`: at least one point. `circle_poly`: no
@@ -21,8 +18,7 @@ Interface:
   `circle_line(c, r, a, b)` returns the points where the circle with
     center `c` and radius `r` meets the infinite line through `a` and
     `b`: `[]` if the line misses it; one point if it is tangent; else
-    two points, in the order a traveller going from `a` towards `b`
-    passes them.
+    two points in order along the line from `a` to `b`.
   `circle_inter(a, r1, b, r2)` returns the points on both circles
     (centers `a`, `b`): `[]` if they are apart, one is inside the other,
     or `a == b`; one point if they touch from outside or inside; else
@@ -45,9 +41,9 @@ Interface:
     inside.
   `circumcircle(a, b, c)` returns `((x, y), radius)` of the circle
     through the three points.
-  `mec(pts)` returns `((x, y), radius)` of the smallest circle with
+  `mec(ps)` returns `((x, y), radius)` of the smallest circle with
     every point inside or on it. Radius 0 for one point; equal points
-    are fine. `pts` is not changed.
+    are fine. `ps` is not changed.
   `circle_poly(c, r, poly)` returns the area common to the disk and the
     polygon `poly` (vertices in order, first not repeated), as a
     positive number if `poly` is counter-clockwise and a negative one if

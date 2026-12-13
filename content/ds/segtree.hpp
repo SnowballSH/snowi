@@ -1,13 +1,14 @@
 /**
  * Title: Segment tree
- * Description: Bottom-up point assign, range query over a monoid.
- *   The largest `r` with `pred(query(l, r))` true is
- *   `max_right(l, pred)`, and the smallest such `l` is
- *   `min_left(r, pred)`.
- * Precondition: 0-indexed, half-open ranges. `op` need not be
- *   commutative (left operand is the left part). `pred(e)` is true
- *   and `pred` is monotone: once false for a range, false for
- *   every range containing it.
+ * Description: Update one element or combine a range from left
+ *   to right. `max_right(l, pred)` extends a range to the right
+ *   from `l` while `pred` holds. `min_left(r, pred)` extends it
+ *   to the left from `r`.
+ * Precondition: Use zero-based indices and half-open ranges.
+ *   `op` is associative with identity `e`. Order matters for
+ *   noncommutative operations. `pred(e)` must be true. Once
+ *   `pred` fails, extending in the search direction must keep
+ *   it false.
  * Time: $O(n)$ build, $O(log n)$ per operation.
  * Interface:
  *   `SegTree st(a)` builds from `vector<T> a` with leaf `i` = `a[i]`,

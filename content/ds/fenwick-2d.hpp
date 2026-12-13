@@ -1,8 +1,8 @@
 /**
  * Title: 2D Fenwick tree
- * Description: Point add and rectangle sums on a dense `n` x `m`
- *   grid. `query(x, y)` is the sum over `[0, x) x [0, y)`;
- *   `rect(x1, y1, x2, y2)` the sum over `[x1, x2) x [y1, y2)`.
+ * Description: Add to one cell or sum a rectangle on a dense
+ *   `n` by `m` grid. `query(x, y)` sums `[0, x) x [0, y)`.
+ *   `rect(x1, y1, x2, y2)` sums `[x1, x2) x [y1, y2)`.
  * Precondition: 0-indexed, `0 <= x <= n`, `0 <= y <= m`; `add` at
  *   `x = n` or `y = m` does nothing. Memory is $n m$ values, so
  *   $n m <= 10^7$ or so.
