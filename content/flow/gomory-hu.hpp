@@ -10,6 +10,17 @@
  *   overflow bounds as `flow/dinic`.
  * Time: $n - 1$ max flows; a random graph with $n = 1000$,
  *   $m = 10^4$ takes about 0.2 s.
+ * Interface:
+ *   `vector<array<ll, 3>> gomory_hu(n, edges)` takes the vertex count
+ *     and `edges` as `vector<array<ll, 3>>`, one `{u, v, c}` per
+ *     undirected edge of capacity `c`. Returns `tree` with `n - 1`
+ *     entries (none for `n <= 1`): `tree[v - 1] = {v, p, w}` for
+ *     `v = 1..n-1` is the tree edge from `v` to its parent `p` in the
+ *     tree rooted at 0, and `w` is the minimum cut between `v` and `p`
+ *     in the graph. For any `u != v` the minimum cut between them is
+ *     the smallest `w` on the tree path from `u` to `v`, 0 if the graph
+ *     does not connect them. Deleting the tree edge `{v, p, w}` leaves
+ *     two components; the graph edges between them weigh `w` in total.
  * Usage:
  *   vector<array<ll, 3>> edges; // {u, v, capacity}
  *   auto tree = gomory_hu(n, edges); // {u, v, min cut}
@@ -17,6 +28,13 @@
  *   parent and the cut, ready for binary lifting of path minima.
  * Uses: flow/dinic
  * Example:
+ *   // The figure: a square 0-1-2-3 with the diagonal 1-3.
+ *   vector<array<ll, 3>> edges{{0, 1, 3}, {1, 2, 2}, {2, 3, 4},
+ *       {3, 0, 1}, {1, 3, 1}};
+ *   auto tree = gomory_hu(4, edges);
+ *   // {1, 0, 4}, {2, 1, 4}, {3, 2, 6}: the path 0 - 1 - 2 - 3.
+ *   // Min cut between 1 and 3: min(4, 6) = 4. Deleting {2, 1, 4}
+ *   // gives the sides {0, 1} and {2, 3}: 2 + 1 + 1 = 4.
  *   // Sum of the minimum cut over all pairs: join tree edges
  *   // heaviest first; joining sets of sizes a and b gives a * b
  *   // pairs whose minimum cut is that edge (ds/dsu).
@@ -25,6 +43,7 @@
  *   ll total = 0;
  *   for (auto [u, v, c] : tree)
  *     total += c * dsu.size(u) * dsu.size(v), dsu.join(u, v);
+ *   // total = 26 for the square
  * Notes: Gusfield's method: no graph contraction, each step one
  *   max flow on the original graph between `s` and its current
  *   tree parent. Answers all $binom(n, 2)$ pairwise min cuts,

@@ -7,6 +7,16 @@
  *   `i` for which the rotation `s[i, n) + s[0, i)` is
  *   lexicographically smallest.
  * Time: $O(n)$.
+ * Interface:
+ *   `vi duval(s)` takes a `string` or a vector whose values compare
+ *     with `<`, and returns the increasing start indices of the
+ *     factors, beginning with 0: factor `j` is `s[st[j], st[j + 1])`
+ *     and the last one ends at `n`. Equal factors are listed one by
+ *     one. An empty `s` gives an empty vector.
+ *   `int min_rotation(s)` takes the same types and returns `r` in
+ *     $[0, n)$ such that `s[r, n) + s[0, r)` is the smallest rotation;
+ *     when several starts give it, the smallest `r`. 0 for an empty
+ *     `s`. `s` is not changed.
  * Usage:
  *   vi st = duval(s); // start of each factor
  *   int suf = st.back(); // smallest suffix: s[suf, n), n >= 1
@@ -16,9 +26,12 @@
  * Tweak: Largest rotation: the smallest one with the order flipped
  *   (`-x` for numbers, `'z' + 'a' - c` for letters).
  * Example:
- *   // duval("abbabbaba") = {0, 3, 6, 8}: abb, abb, ab, a.
- *   // min_rotation("baba") = 1 (abab, the first of 1 and 3).
- *   // Is s a Lyndon word? sz(duval(s)) == 1.
+ *   string s = "abbabbaba";
+ *   vi st = duval(s); // {0, 3, 6, 8}: abb, abb, ab, a
+ *   min_rotation(string("baba")); // 1: abab starts at 1 and 3
+ *   min_rotation(string("cabcab")); // 1
+ *   // Is it a Lyndon word?
+ *   bool lyn = sz(duval(string("aabab"))) == 1; // true
  * Notes: Duval keeps `s[i, j)` as $w^m w'$ with $w$ Lyndon of
  *   length `j - k` and $w'$ a proper prefix of $w$: `s[j] > s[k]`
  *   merges everything into one Lyndon word, `s[j] == s[k]` extends
@@ -34,7 +47,7 @@
  *   `abac < ac`. Cues: "smallest rotation", "canonical form of a
  *   necklace", "lexicographically smallest result of a cut",
  *   "count substrings smaller than all their suffixes".
- * Source: Duval (1983); UCup Packet 19.
+ * Source: Duval (1983).
  * Status: stress-tested against brute force
  */
 #pragma once

@@ -1,11 +1,17 @@
 """
 Title: Maximum clique
 Description: Returns the vertices of one maximum clique (sorted).
-Precondition: `adj[u]` is an int bitmask of the neighbours of `u`,
+Precondition: `adj[u]` is an int bitmask of the neighbors of `u`,
   symmetric, without bit `u` itself.
 Time: Exponential. Random graphs with edge probability 0.9: PyPy
   needs about 0.2 s for $n = 100$ and 1 s for $n = 128$; sparser or
   smaller ones are far faster.
+Interface:
+  `max_clique(adj)` returns a list of vertices, increasing, every two of them
+    joined by an edge, and as many as possible; any one such set if there are
+    several. `adj` has one int per vertex `0..n-1`: bit `v` of `adj[u]` is 1
+    iff `u` and `v` are joined by an edge. `adj` is not changed. For $n >= 1$
+    the result has at least one vertex; for $n = 0$ it is `[]`.
 Usage:
   adj = [0] * n
   adj[u] |= 1 << v; adj[v] |= 1 << u
@@ -47,7 +53,7 @@ def max_clique(adj):
   n = len(adj)
   pc = lambda x: bin(x).count("1")
   ord_ = sorted(range(n), key=lambda v: -pc(adj[v]))
-  g = [0] * n  # relabelled by decreasing degree
+  g = [0] * n  # relabeled by decreasing degree
   for i in range(n):
     for j in range(n):
       if adj[ord_[i]] >> ord_[j] & 1:
@@ -57,7 +63,7 @@ def max_clique(adj):
   def expand(cand):
     nonlocal best
     vs, col, k, left = [], [], 0, cand
-    while left:  # colour classes
+    while left:  # color classes
       k += 1
       q = left
       while q:

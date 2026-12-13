@@ -10,8 +10,9 @@ and hands Typst a manifest (`build/manifest.json`) with the fields, the
 printable code and a typing hash.
 
 `section.toml` fixes the order and whether an entry is in the 25-page
-ICPC packet. The full packet prints everything, plus the `Example`,
-`Notes` and `Source` fields.
+ICPC packet. The full packet prints everything, plus the `Interface`,
+`Example`, `Notes` and `Source` fields and each item's figure
+(`<item>.fig.typ`, drawn with `typst/fig.typ`).
 
 ## Typst
 
@@ -37,7 +38,7 @@ ICPC packet. The full packet prints everything, plus the `Example`,
   about three quarters of the file size for these code-dense pages and
   adds nothing to a printed notebook.
 - The syntax theme (`typst/theme.tmTheme`) uses dark colors plus bold
-  keywords and grey comments (Inconsolata has no italic), so it still
+  keywords and gray comments (Inconsolata has no italic), so it still
   reads on a grayscale printer.
 
 ## Typing hash
@@ -62,6 +63,11 @@ The ICPC packets carry no contents list and no recognition advice
 (notes wrap cues in `#full[...]`), and textbook facts are left out of all
 notes. `icpc` in `section.toml` may name languages, because the PyPy code
 is longer and its 25 pages fill first.
+
+The full packets open with a contents list: one heading per section and
+one line per item with its page, in two halves read top to bottom.
+Figures are drawn at full size in points and printed at `fig-scale`
+(`typst/fig.typ`), the one knob for trading figure size against pages.
 
 ## Tests
 

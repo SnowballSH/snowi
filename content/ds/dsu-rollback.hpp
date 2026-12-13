@@ -7,6 +7,20 @@
  *   comes from an earlier `time()` not yet rolled past.
  * Time: $O(log n)$ per `find`/`join`, $O(1)$ amortized per undone
  *   join.
+ * Interface:
+ *   `RollbackDSU d(n)` starts with the `n` sets `{0}`, ..., `{n-1}`.
+ *   `d.find(x)`, `d.size(x)` and `d.join(a, b)` are those of the
+ *     plain DSU: `join` returns true if it merged two sets and
+ *     false, changing nothing, otherwise. There is no `same`; compare
+ *     `find(a) == find(b)`.
+ *   `d.time()` returns a checkpoint for the current state: 0 at the
+ *     start, and 2 larger after each join that merged.
+ *   `d.rollback(t)` restores the state in which `time()` returned
+ *     `t`, undoing every join made since. Needs `t <= time()`;
+ *     checkpoints larger than `t` can no longer be used.
+ *   `d.e[x]` is the parent of `x`, or minus the size of the set when
+ *     `x` is a representative. `d.st` lists the overwritten entries
+ *     as `(index, old value)`, two for each join.
  * Usage:
  *   RollbackDSU d(n);
  *   int t = d.time();
@@ -16,6 +30,11 @@
  *   Other state (a parity bit, per-set sums) needs its own stack:
  *   push once per `join`, pop back to size `t / 2` in `rollback`.
  * Example:
+ *   RollbackDSU r(4);
+ *   r.join(0, 1);
+ *   int t0 = r.time();          // 2
+ *   r.join(2, 3); r.join(1, 3); // one set, r.time() is 6
+ *   r.rollback(t0);             // {0, 1}, {2}, {3} again
  *   // Offline dynamic connectivity: an edge alive during [l, r)
  *   // is stored in O(log q) nodes at[v] of a segment tree over
  *   // query times; each leaf answers its query.

@@ -1,0 +1,25 @@
+#import "/typst/fig.typ": *
+#let m = 1.3pt + ink
+#canvas(
+  220pt,
+  70pt,
+  edge((30pt, 12pt), (90pt, 12pt)),
+  edge((30pt, 12pt), (90pt, 32pt), stroke: m),
+  edge((30pt, 32pt), (90pt, 12pt), stroke: m),
+  edge((30pt, 52pt), (90pt, 12pt)),
+  node(30pt, 12pt, [0], fill: tint),
+  node(30pt, 32pt, [1]),
+  node(30pt, 52pt, [2]),
+  square-node(90pt, 12pt, [0], fill: tint),
+  square-node(90pt, 32pt, [1]),
+  square-node(90pt, 52pt, [2]),
+  tag(12pt, 32pt, [left], fill: soft),
+  tag(110pt, 32pt, [right], fill: soft),
+  tag(60pt, 65pt, [thick: matched; gray: `cover()`], fill: soft, width: 120pt),
+  tag(148pt, 15pt, [`ml`]),
+  cells(160pt, 10pt, ([1], [0], [$-1$])),
+  tag(148pt, 49pt, [`mr`]),
+  cells(160pt, 44pt, ([1], [0], [$-1$])),
+  tag(180pt, 26pt, [index: left vertex], fill: soft),
+  tag(180pt, 60pt, [index: right vertex], fill: soft),
+)

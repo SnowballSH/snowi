@@ -6,6 +6,19 @@ Description: All maximal palindromes. A palindrome `s[l, r)` has
   `plen[c]` is the length of the longest palindrome with center
   `c`.
 Time: $O(n)$. PyPy: about 0.2 s for $n = 10^6$.
+Interface:
+  `manacher(s)` takes a `str`, `bytes` or list and returns the list
+    `plen` of `2n - 1` ints, `[]` for an empty `s`.
+  `plen[2 * i]` is the length of the longest palindrome whose middle
+    is character `i`: odd, at least 1.
+  `plen[2 * i + 1]` is the length of the longest palindrome whose
+    middle is the gap between characters `i` and `i + 1`: even, and 0
+    when `s[i] != s[i + 1]`.
+  `plen[c]` as a range: the longest palindrome with center `c` is
+    `s[l:r]` with `l = (c + 1 - plen[c]) // 2` (the division is exact)
+    and `r = l + plen[c]`.
+  `plen[l + r - 1] >= r - l` tells whether `s[l:r]` is a palindrome,
+    for `0 <= l < r <= n`.
 Usage:
   plen = manacher(s)  # length 2n - 1
   pal = plen[l + r - 1] >= r - l  # s[l, r), l < r

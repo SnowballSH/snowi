@@ -1,18 +1,37 @@
 """
 Title: Binary trie
-Description: Multiset of integers in $[0, 2^B)$ stored as a trie of
-  their bits, highest bit first, with a count per node.
-  `kth(k, x)` is the `k`-th smallest (0-indexed) of the values
-  $y xor x$ over stored `y`; so `kth(k)` is the `k`-th smallest
-  value, and `kth(0, x)` and `kth(size() - 1, x)` are the minimum
-  and maximum xor with `x`. `count_less(x, k)` counts stored `y`
-  with $(x xor y) < k$.
-Precondition: $0 <= x, y < 2^B$; `add(y, -1)` needs `y` stored;
-  `kth` needs `0 <= k < size()`; `count_less` takes any
-  $k >= 0$.
+Description: A multiset of integers in $[0, 2^B)$, stored as a
+  trie of their bits from the highest bit down, with a count in
+  every node. `kth(k, x)` is the `k`-th smallest (0-indexed) of
+  the values $y xor x$ over the stored `y`. So `kth(k)` is the
+  `k`-th smallest stored value, and `kth(0, x)` and
+  `kth(size() - 1, x)` are the minimum and maximum xor with `x`.
+  `count_less(x, k)` counts the stored `y` with $(x xor y) < k$.
+Precondition: $0 <= x, y < 2^B$. `add(y, -1)` needs `y` stored.
+  `kth` needs `0 <= k < size()`, so `min_xor` and `max_xor` need
+  a non-empty trie. `count_less` takes any $k >= 0$.
 Time: $O(B)$ per operation, about 0.7 s for $2 dot 10^5$ inserts
   with $B = 30$. Memory: 3 list slots (24 bytes) per node, at most
   $n (B + 2 - log_2 n)$ nodes.
+Interface:
+  `BinaryTrie(bits=30)` is an empty multiset with `B = bits`. Every
+    stored value and every `x` must be in $[0, 2^B)$.
+  `tr.add(y, c=1)` inserts `c` copies of `y` when `c > 0`, and erases
+    `-c` copies when `c < 0`. Erasing more copies than are stored
+    is not detected and makes later answers wrong.
+  `tr.size()` returns the number of stored values, copies counted.
+  `tr.kth(k, x=0)` sorts the numbers `y ^ x` over all stored `y`
+    (copies counted) and returns the one at index `k`, for
+    `0 <= k < size()`. It returns the xor, not `y`; the stored
+    value behind it is the result `^ x`. `tr.kth(k)` is the `k`-th
+    smallest stored value.
+  `tr.min_xor(x)` returns the smallest `y ^ x` over stored `y` and
+    `tr.max_xor(x)` the largest. On an empty trie they return
+    $2^B - 1$ and 0, which mean nothing: test `size()` first.
+  `tr.count_less(x, k)` returns the number of stored `y` (copies
+    counted) with `y ^ x < k`, for any `k >= 0`; it is `size()` for
+    $k >= 2^B$. So `count_less(0, k)` counts the values `< k` and
+    `count_less(y, 1)` the copies of `y`.
 Usage:
   tr = BinaryTrie(30)  # B = 30 bits
   tr.add(y); tr.add(y, -1)  # insert, erase one copy
@@ -42,15 +61,16 @@ Example:
 Notes: Think of it for "maximum xor of a pair", "maximum xor of a
   subarray" (prefix xors, as in the Example), "k-th smallest
   pairwise xor" (binary search on the answer with `count_less`),
-  and online "minimum xor with any stored value". A walk follows
-  the bit of `x` to keep a 0 in the answer and crosses to the
-  other child for a 1; `kth` crosses when the 0-side holds at most
-  `k` values. Erasing only decrements counts, so empty nodes stay;
-  a count of 0 means missing. When a query may only use the `y`
-  from an index range `[l, r)`, use a persistent trie (one root
-  per prefix, subtract the counts of two versions) or sort the
-  queries offline. "Max xor of any subset" is a different problem:
-  use a linear basis over $FF_2$.
+  and online "minimum xor with any stored value". To make bit `i`
+  of `y ^ x` a 0, a walk goes to the child labeled with bit `i`
+  of `x`; the other child makes it a 1. `kth` takes the other
+  child when the first one holds at most `k` values. Erasing only
+  decrements counts, so empty nodes stay; a count of 0 means
+  missing. When a query may only use the `y` from an index range
+  `[l, r)`, use a persistent trie (one root per prefix, subtract
+  the counts of two versions) or sort the queries offline. "Max
+  xor of any subset" is a different problem: use a linear basis
+  over $FF_2$.
 Source: Folklore.
 Status: stress-tested against brute force
 """

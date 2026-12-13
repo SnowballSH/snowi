@@ -2,7 +2,7 @@
  * Title: Half-plane intersection
  * Description: Intersects the half-planes left of the directed
  *   lines `s -> e` inside the box $[-"big", "big"]^2$ and returns
- *   the vertices of the result counter-clockwise.
+ *   the vertices of the result counterclockwise.
  * Precondition: Floating `T`; `s != e` in each half-plane. Points
  *   within `eps` $= 10^(-9)$ of a line, plus $10^(-15) (|x| + |y|)$
  *   for rounding far out, count as on it: the result is empty when
@@ -11,6 +11,15 @@
  *   closer than `eps` count as parallel. Fine for coordinates up to
  *   about $10^4$.
  * Time: $O(n log n)$.
+ * Interface:
+ *   `half_plane(hs)` takes a `vector<array<P<T>, 2>>` of `{s, e}`; each
+ *     stands for the half-plane on or left of the line directed from
+ *     `s` to `e`. Returns the corners of the region common to all of
+ *     them and the box $[-10^9, 10^9]^2$, counterclockwise (which
+ *     corner comes first is not fixed). Returns `{}` if the region is
+ *     empty or has zero area. With no half-planes the result is the
+ *     box. `hs` is not changed.
+ *   `half_plane(hs, big)` uses the box $[-"big", "big"]^2$ instead.
  * Usage:
  *   vector<array<P<double>, 2>> hs; // keep left of s -> e
  *   hs.push_back({s, e});
@@ -21,7 +30,7 @@
  *   the problem bounds the plane.
  * Example:
  *   // Kernel of a simple polygon (where a guard sees everything):
- *   // the polygon counter-clockwise, each edge keeps its left.
+ *   // the polygon counterclockwise, each edge keeps its left.
  *   rep(i, 0, n) hs.push_back({poly[i], poly[(i + 1) % n]});
  *   auto ker = half_plane(hs); // area2(ker) / 2 is its area
  *   // Largest circle inside a convex polygon: binary search r,
@@ -39,7 +48,7 @@
  *   $10^(-7)$: without the rounding term in `out`, a line
  *   through a box corner would split it into two vertices.
  *   Linear programs in two variables are half-plane
- *   intersections: maximise the objective over the vertices. "A
+ *   intersections: maximize the objective over the vertices. "A
  *   point that sees every wall" (polygon kernel), "the region
  *   closer to site $a$ than to all others" (a Voronoi cell:
  *   keep the $a$ side of each perpendicular bisector) and "the

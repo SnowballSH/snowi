@@ -1,23 +1,33 @@
 """
 Title: Sparse table
-Description: Static range minimum.
+Description: Range minimum of a list that never changes.
 Precondition: 0-indexed, `l < r`. The operation is associative
   and idempotent, `op(x, x) = x`: min, max, gcd, bitwise and/or.
 Time: $O(n log n)$ time and memory to build, $O(1)$ per query.
+Interface:
+  `st = SparseTable(values)` builds from a list, $n >= 0$; later
+    changes to the list are not seen.
+  `st.query(l, r)` returns `min(values[l:r])` for
+    `0 <= l < r <= n`. An empty range is not allowed: there is no
+    identity to return.
+  `st.t[j][i]` is the minimum of `values[i : i + 2**j]`; row `j`
+    has $n - 2^j + 1$ entries. For another operation replace both
+    `min` calls; it must be associative with `op(x, x) == x`,
+    because a query combines two blocks that overlap.
 Usage:
   st = SparseTable(a)
-  m = st.query(l, r)  # min of [l, r)
+  m = st.query(l, r)  # min(a[l:r]), l < r
 Tweak: Index of the minimum: build from `(a[i] << 20) + i` and
   take `& (2**20 - 1)`; ties go to the smallest index. Needs
   `n <= 2^20` and $|a_i| < 2^43$; otherwise use tuples `(a[i], i)`
   (packed big ints run twice as slow).
 Example:
-  >>> st = SparseTable([5, 2, 4, 2, 7, 1])
-  >>> st.query(0, 3), st.query(2, 5), st.query(4, 5)
-  (2, 2, 7)
-  >>> a = [5, 2, 4, 2, 7, 1]  # leftmost min of [1, 5) is at 1
+  >>> a = [5, 2, 4, 2, 7, 1, 3, 6]
+  >>> st = SparseTable(a)
+  >>> st.query(1, 7), st.query(4, 5)  # min(t[2][1], t[2][3]); a[4]
+  (1, 7)
   >>> st = SparseTable([(x << 20) + i for i, x in enumerate(a)])
-  >>> st.query(1, 5) & (2**20 - 1)
+  >>> st.query(1, 5) & (2**20 - 1)  # index of the leftmost min
   1
 Notes: Use it when the array never changes and there are many
   queries: $10^6$ range minimum queries, LCA as the shallowest

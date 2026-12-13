@@ -11,13 +11,13 @@ numbers of Counting formulas.
 
 === OGF or EGF
 #full[
-#fact[OGF][$A(x) = sum_n a_n x^n$ for unlabelled objects glued in
+#fact[OGF][$A(x) = sum_n a_n x^n$ for unlabeled objects glued in
   order: strings, compositions, plane trees, dissections.
   $[x^n] A B = sum_i a_i b_(n - i)$ counts ordered pairs whose
   sizes add to $n$.]
-#fact[EGF][$A(x) = sum_n a_n x^n\/n!$ for labelled objects whose $n$
+#fact[EGF][$A(x) = sum_n a_n x^n\/n!$ for labeled objects whose $n$
   atoms carry the labels $1..n$: permutations, set partitions,
-  labelled graphs. $n! [x^n] A B = sum_i binom(n, i) a_i b_(n - i)$:
+  labeled graphs. $n! [x^n] A B = sum_i binom(n, i) a_i b_(n - i)$:
   the product also chooses which labels go left.]
 ]
 #block(breakable: false, table(
@@ -66,38 +66,26 @@ numbers of Counting formulas.
 - Sum of $a_n$ over $n equiv r$ (mod $k$)#full[ (even part:
   $(A(x) + A(-x))\/2$)]: $1/k sum_(j < k) omega^(-j r) A(omega^j)$
   with $omega$ a primitive $k$-th root of unity (mod $p$ it exists
-  iff $k | p - 1$).#full[ Several such constraints (every row sum
-  and column sum $equiv 0$): give each its own root; if a term
-  depends only on how many constraints took each root, sum over
-  those counts with multinomial weights.]
+  iff $k | p - 1$).
 - Taylor shift $A(x + c)$: $n! [x^n] = sum_(m >= n) m! a_m c^(m - n)
   \/ (m - n)!$, one convolution after reversing.
 #full[
-- $sum_m b_m binom(m, k - m) = [x^k] B(x + x^2)$. A quadratic
-  inside a polynomial $A$ costs two Taylor shifts:
-  $A(a x^2 + b x + c) = h(a (x +
-  b\/(2a))^2)$ with $h(z) = A(z + c - b^2\/(4a))$: shift, multiply
-  $h_i$ by $a^i$, spread to even powers, shift by $b\/(2a)$.
+- A quadratic inside a polynomial, $A(a x^2 + b x + c)$: complete
+  the square, two Taylor shifts.
 - Composition $A(B(x))$ with $B(0) = 0$ substitutes a $B$-structure
   for every atom. Naive: Horner on truncated series,
   $O(n^2 log n)$ with NTT.
 - Cycles of blocks: if a block of $k$ consecutive positions has
-  $b_k$ choices ($B = sum_k b_k x^k$), a cycle of $N$ labelled
+  $b_k$ choices ($B = sum_k b_k x^k$), a cycle of $N$ labeled
   positions has $N [x^N] ln 1\/(1 - B) = [x^(N - 1)] B'\/(1 - B)$
   tilings: $r$ blocks give $N\/r [x^N] B^r$, as each of them could
   be the first. If $1 - B = product_i (1 - alpha_i x)$ this is
   $sum_i alpha_i^N$; $B = x + x^2$ gives the Lucas numbers 1, 3, 4,
-  7, 11. Inclusion-exclusion over nonempty sets $S$ of forced cut
-  points, a gap running from a cut point to the next (length
-  $>= 1$, OGF $D$), sums $(-1)^(|S| + 1)$ times the product of the
-  gap weights to $N [x^N] ln(1 + D)$.
+  7, 11 for $N = 1..5$.
 - Iterates: if $Q = x + O(x^2)$ and $Q_m$ is $Q$ composed with
   itself $m$ times, $[x^k] Q_m$ is a polynomial in $m$ of degree
   $< k$: compute $Q_m mod x^(n + 1)$ for $m < n$ and interpolate
   (`poly/lagrange`), also to huge $m$ or to $m = -1$ (the inverse).
-  $x\/(1 - c x)$ has the iterates $x\/(1 - m c x)$, and
-  $[x^n] f(x\/(1 - c x)) = sum_(k = 1)^n binom(n - 1, k - 1)
-  c^(n - k) f_k$ for $n >= 1$, one convolution.
 ]
 
 === Solving recurrences
@@ -133,7 +121,7 @@ numbers of Counting formulas.
 ]
 
 === Exponential formula
-#fact[Components][If every labelled structure is a set of
+#fact[Components][If every labeled structure is a set of
   connected ones: $"All" = exp("Conn")$, $"Conn" = ln "All"$ (EGFs,
   $"All"(0) = 1$). Exactly $k$ components: $"Conn"^k\/k!$. Total
   number of components over all structures: $"Conn" dot "All"$;
@@ -143,15 +131,15 @@ numbers of Counting formulas.
   $c_n = a_n - sum_(k = 1)^(n - 1) binom(n - 1, k - 1) c_k a_(n - k)$
   in $O(n^2)$.]
 #full[
-- Connected labelled graphs: $"All" = sum_n 2^(binom(n, 2)) x^n\/n!$;
-  $c = 1, 1, 4, 38, 728$.
+- Connected labeled graphs: $"All" = sum_n 2^(binom(n, 2)) x^n\/n!$;
+  $c = 1, 1, 4, 38, 728$ for $n = 1..5$.
 - Permutations are sets of cycles: $1\/(1 - x) = exp(ln 1\/(1 - x))$;
   set partitions: $exp(e^x - 1)$; functional graphs: sets of
   cycles of rooted trees.
 ]
-- Unlabelled multisets (Euler transform): \
+- Unlabeled multisets (Euler transform): \
   $product_k (1 - x^k)^(-a_k) = exp(sum_(j >= 1) A(x^j)\/j)$; e.g.
-  unlabelled rooted trees satisfy $T = x exp(sum_j T(x^j)\/j)$.
+  unlabeled rooted trees satisfy $T = x exp(sum_j T(x^j)\/j)$.
 
 === Lagrange inversion
 #fact[Theorem][If $F = x R(F)$ with $R(0) != 0$, then for
@@ -169,25 +157,16 @@ numbers of Counting formulas.
   tree in preorder as (children $- 1$) per node: trees with a
   given multiset of child counts number (arrangements)$\/n$.
 #full[
-- Rooted labelled trees $T = x e^T$: $n! [x^n] T = n^(n - 1)$;
+- Rooted labeled trees $T = x e^T$: $n! [x^n] T = n^(n - 1)$;
   forests of $k$ rooted trees: $binom(n - 1, k - 1) n^(n - k)$.
 - Sum 0: the rotations of a $plus.minus 1$ sequence with sum 0 whose
   prefix sums all stay $>= 0$ are exactly those starting right
   after a minimum of its prefix sums. So a bracket string with as
   many `(` as `)` has a regular rotation.
-- Dissections of an $N$-gon are plane trees: a $c$-gon is a node
-  with $c - 1$ children, the $N - 1$ sides other than the root side
-  are leaves. With $k$ diagonals and face sizes in $S$:
-  $1/(N + k) binom(N + k, k + 1) [x^(N - 2)] (sum_(s in S)
-  x^(s - 2))^(k + 1)$.
 - "For every $k$" ($[x^n] F^k$ for all $k$): one power $R^n$ gives
   all of them. Without a usable $R$ ($F'(0) = 0$) this is power
   projection: $O(n log^2 n)$ by Kinoshita-Li, the transpose of
   composition (no snippet here).
-- $G$ without a closed form: if $F$ satisfies a differential
-  equation in $u$, put $u = G(x)$ with $F(G) = x$ and
-  $F'(G) = 1\/G'$; the result determines $G$ coefficient by
-  coefficient (online convolution when it is quadratic in $G$).
 ]
 
 === Without NTT
@@ -198,7 +177,7 @@ $n a_n = sum_(k = 1)^n k l_k a_(n - k)$ ($a_0 = 1$).
 
 === Pitfalls
 #full[
-- Labelled vs unlabelled gives plausible wrong numbers: check
+- Labeled vs unlabeled gives plausible wrong numbers: check
   $n <= 4$ by brute force.
 ]
 - Constants: $a^(binom(n, 2))$ reduces the exponent mod $p - 1$, but

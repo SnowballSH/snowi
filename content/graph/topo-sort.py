@@ -7,6 +7,13 @@ Precondition: `adj[u]` lists the heads of the edges leaving `u`;
   vertices 0-indexed. Parallel edges are fine; a self-loop is a
   cycle.
 Time: $O(n + m)$.
+Interface:
+  `topo_sort(adj)` returns every vertex `0..n-1` exactly once, ordered so that
+    each edge `u -> v` has `u` before `v`. `adj[u]` lists the `v` of the edges
+    `u -> v` and is not changed. If the graph has a cycle the result is
+    `None`; for $n = 0$ it is `[]`.
+  `order` starts with the vertices that have no incoming edge, by increasing
+    index. It is one valid order, not the lexicographically smallest (Tweak).
 Usage:
   order = topo_sort(adj)  # None: cycle
 Tweak: Lexicographically smallest order: keep the ready vertices in

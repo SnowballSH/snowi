@@ -7,12 +7,33 @@
  * Precondition: Edges go from left `u` in `[0, n)` to right `v` in
  *   `[0, m)`; both sides are numbered from 0 separately.
  * Time: $O(m' sqrt(n + m))$ for $m'$ edges.
+ * Interface:
+ *   `HopcroftKarp hk(n, m)` has left vertices `0..n-1`, right vertices
+ *     `0..m-1` and no edges.
+ *   `hk.add_edge(u, v)` joins left `u` and right `v`. Repeated edges
+ *     are fine.
+ *   `int hk.max_matching()` returns the size `k` of a maximum matching
+ *     and fills `ml`, `mr`. After more `add_edge` calls, call it again:
+ *     it extends the matching it already has.
+ *   `hk.ml[u]` is the right vertex matched to left `u`, or -1; `hk.mr[v]`
+ *     is the left vertex matched to right `v`, or -1. `ml[u] == v`
+ *     exactly when `mr[v] == u`. Both are all -1 before `max_matching`.
+ *   `pair<vi, vi> hk.cover()` returns `{cl, cr}`: left vertices `cl` and
+ *     right vertices `cr`, each ascending, with `sz(cl) + sz(cr) == k`,
+ *     such that every edge has its left end in `cl` or its right end in
+ *     `cr`. All other vertices form a maximum independent set. Call it
+ *     only directly after `max_matching`.
  * Usage:
  *   HopcroftKarp hk(n, m);
  *   hk.add_edge(u, v);
  *   int k = hk.max_matching(); // then hk.ml, hk.mr
  *   auto [cl, cr] = hk.cover(); // after max_matching
  * Example:
+ *   HopcroftKarp g(3, 3); // the graph in the figure
+ *   g.add_edge(0, 0), g.add_edge(0, 1);
+ *   g.add_edge(1, 0), g.add_edge(2, 0);
+ *   g.max_matching(); // 2: ml = {1, 0, -1}, mr = {1, 0, -1}
+ *   auto [cl, cr] = g.cover(); // cl = {0}, cr = {0}
  *   // Minimum path cover of a DAG (vertex-disjoint paths):
  *   // match out-copy u to in-copy v for each edge u -> v.
  *   HopcroftKarp hk(n, n);

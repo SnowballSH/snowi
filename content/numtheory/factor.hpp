@@ -7,12 +7,30 @@
  * Time: `is_prime`: 7 modular powers. `factor`: $O(n^(1/4))$
  *   expected: 0.07 ms on average for a random $n <= 10^18$, 3 ms in
  *   the worst case (two primes near $3 dot 10^9$).
+ * Interface:
+ *   `bool is_prime(ll n)` is exact for every `ll`, with no randomness.
+ *     It is false for $n < 2$, negative `n` included.
+ *   `vector<ll> factor(ll n)` returns the primes whose product is `n`,
+ *     smallest first, each repeated as often as it divides `n`. A
+ *     prime gives `{n}` and `factor(1)` is empty. $n >= 1$:
+ *     `factor(0)` recurses until the stack overflows.
+ *   `ll mulmod(ll a, ll b, ll m)` returns $a b mod m$ in `[0, m)` through
+ *     `__int128`, for $0 <= a, b < 2^63$ and $1 <= m < 2^63$.
+ *   `ll powmod(ll b, ll e, ll m)` returns $b^e mod m$ in `[0, m)` for
+ *     $b >= 0$, $e >= 0$ and $1 <= m < 2^63$. `powmod(b, 0, m)` is
+ *     `1 % m`, also for `b = 0`.
+ *   `ll rho(ll n)` is the helper behind `factor`: for an odd composite
+ *     `n` it returns some divisor `d` with $1 < d < n$, not always a
+ *     prime. It loops forever when `n` is prime.
  * Usage:
  *   bool p = is_prime(1'000'000'007);
  *   vector<ll> f = factor(360); // {2, 2, 2, 3, 3, 5}
  * Tweak: `mulmod` and `powmod` take nonnegative arguments and any
  *   modulus $1 <= m < 2^63$.
  * Example:
+ *   is_prime(1); // false
+ *   factor(1'000'000'007LL * 998'244'353);
+ *   // {998244353, 1000000007}
  *   vector<ll> divs = {1}; // all divisors of n, unsorted
  *   ll last = 0;
  *   int from = 0;
@@ -21,7 +39,7 @@
  *     int to = sz(divs);
  *     rep(i, from, to) divs.push_back(divs[i] * p);
  *     from = to;
- *   }
+ *   } // n = 12: divs = {1, 2, 4, 3, 6, 12}
  * Notes: Factor once, then derive what you need: the divisors (at
  *   most 103680 for $n <= 10^18$), $phi(n) = n product_p (1 - 1/p)$,
  *   or the multiplicative order of `a` modulo a prime `p`: start from

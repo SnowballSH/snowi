@@ -6,6 +6,15 @@
  * Precondition: `n <= m` for an `n x m` matrix (transpose if not).
  *   Costs may be negative, with $(n + 4) max |a_(i j)| < 2^63$.
  * Time: $O(n^2 m)$.
+ * Interface:
+ *   `pair<ll, vi> hungarian(a)` takes `a` with `n` rows of the same
+ *     length `m >= n`, where `a[i][j]` is the cost of giving row `i`
+ *     column `j`; `a` is not changed. Returns `{cost, match}`: every
+ *     row `i` gets its own column `match[i]` in `[0, m)`, no column is
+ *     used twice, and `cost` is the sum of `a[i][match[i]]`, the
+ *     smallest possible. The `m - n` unused columns are not reported.
+ *     `n = 0` gives `{0, {}}`. With `n > m` the result is garbage
+ *     (signed overflow).
  * Usage:
  *   vector<vector<ll>> a(n, vector<ll>(m));
  *   auto [cost, match] = hungarian(a);
@@ -13,17 +22,23 @@
  *   cost 0. Real costs: replace every `ll` with `double` (the
  *   `LLONG_MAX` sentinels still work).
  * Example:
+ *   vector<vector<ll>> a{{7, 3, 9, 1}, {8, 2, 6, 5}};
+ *   auto [cost, match] = hungarian(a); // 3, match = {3, 1}
  *   // Maximum total score, each worker on a different job:
  *   for (auto& row : a) for (ll& x : row) x = -x;
- *   auto [c, match] = hungarian(a);
- *   ll best = -c;
+ *   auto [c, best] = hungarian(a); // -17, best = {2, 0}
  * Notes: This is successive shortest paths on the complete
  *   bipartite graph with dense $O(m)$ Dijkstra steps: rows are
  *   added one at a time, and potentials `u` (rows) and `v`
  *   (columns) keep $a_(i j) - u_i - v_j >= 0$, with equality on the
  *   matched pairs. Think of it for "assign workers to jobs", "match
  *   $n$ points to $n$ targets with minimum total distance", or a
- *   permutation minimizing $sum_i a_(i, p(i))$. For $n = 500$ it
+ *   permutation minimizing $sum_i a_(i, p(i))$. Forbidden pairs:
+ *   with allowed costs in $[-C, C]$ give them a cost above
+ *   $2 n C$ (within the overflow bound); the result uses one,
+ *   because none can be avoided, iff its cost exceeds $n C$. With
+ *   dummy columns (`m` real ones), row `i` stayed unassigned iff
+ *   `match[i] >= m`. For $n = 500$ it
  *   takes well under a second. Sparse or capacitated variants fit
  *   min-cost flow better.
  * Source: e-maxx (cp-algorithms) Hungarian with potentials; kactl

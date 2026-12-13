@@ -51,7 +51,19 @@ while t:
   low = t & -t
   i = low.bit_length() - 1
   t ^= low",
-)]
+)
+#import "/typst/fig.typ": *
+#canvas(
+  214pt,
+  38pt,
+  tag(107pt, 5pt, [Submasks of $m = 1011_2$ in the order the loop visits them:], width: 214pt),
+  cells(16pt, 13pt, ([`1011`], [`1010`], [`1001`], [`1000`], [`0011`], [`0010`], [`0001`]), w: 26pt, index: false),
+  tag(107pt, 31pt, [decreasing; it stops before 0, so add the empty set yourself], fill: soft, width: 214pt),
+)
+All submask loops over every $m$ below $2^n$ take $3^n$ steps
+together. The superset loop visits the supersets in increasing
+order, $m$ first.
+]
 #block(breakable: false, lang-code(
   cpp: "using ull = unsigned long long;
 ull next_comb(ull x) { // next larger with the same popcount
@@ -72,7 +84,7 @@ for (ull x = (1ULL << k) - 1; x < 1ULL << n; x = next_comb(x)) {}",
   respectively. The XOR of $[l, r]$ is $f(r) xor f(l - 1)$.
 ]
 - The smallest XOR of two elements of a set is attained by two
-  neighbours in sorted order.#full[ Largest XOR pair: binary
+  neighbors in sorted order.#full[ Largest XOR pair: binary
   trie (`ds2/binary-trie`); of a subset: `linalg/xor-basis`.]
 - Gray code $g(i) = i xor floor(i \/ 2)$ (`i ^ i >> 1`): $g(i)$ and
   $g(i + 1)$ differ exactly in the lowest set bit of $i + 1$, and
@@ -80,6 +92,16 @@ for (ull x = (1ULL << k) - 1; x < 1ULL << n; x = next_comb(x)) {}",
   $0, dots, 2^n - 1$ form a cycle. Inverse: $i$ is the XOR of
   $floor(g \/ 2^j)$ over all $j >= 0$.
 #full[
+  #import "/typst/fig.typ": *
+  #canvas(
+    214pt,
+    48pt,
+    tag(10pt, 17pt, [$g(i)$]),
+    cells(22pt, 12pt, ([`000`], [`001`], [`011`], [`010`], [`110`], [`111`], [`101`], [`100`]), w: 23pt),
+    tag(10pt, 29pt, [bit]),
+    cells(22pt, 24pt, ([], [0], [1], [0], [2], [0], [1], [0]), w: 23pt, index: false, marks: ("0": tint)),
+    tag(107pt, 42pt, [bit: the one that changed from $g(i - 1)$; $g(7)$ and $g(0)$ differ in bit 2], fill: soft, width: 214pt),
+  )
   - $a + b = (a xor b) + 2 (a "&" b)$: XOR adds without carries, so
     $a + b = a xor b$ iff $a "&" b = 0$. For $a >= b >= 0$:
     $a - b <= a xor b <= a + b$.
@@ -101,29 +123,17 @@ for (ull x = (1ULL << k) - 1; x < 1ULL << n; x = next_comb(x)) {}",
 === More facts and cues
 - Gray code, recursively: $0$ followed by $G_(n - 1)$, then $1$
   followed by $G_(n - 1)$ reversed.
-- "XOR each vertex with its children", $t$ times, i.e.
-  $(I + C)^t$ over GF(2): _Tree techniques_.
 - For a fixed right end $r$, the ORs (or ANDs, or GCDs) of
   $a_l, dots, a_r$ over all $l$ take $O(log V)$ distinct values
   (at most $b + 1$ for values below $2^b$): keep the list of
   distinct values with their leftmost $l$ and update it per
   element, $O(n log V)$ in total.
-- Items of sizes $2^j$ ($a_j$ of each) fit into bins of capacities
-  $H_i$ iff for every $l$:
-  $sum_i floor(H_i \/ 2^l) >= sum_(j >= l) a_j 2^(j - l)$.
-  Largest first, into any bin with room, is optimal: powers of two
-  up to $2^l$ with total at least $2^l$ contain a subset summing to
-  exactly $2^l$.
-- $[l, r] xor k$, the set of $y xor k$ for $l <= y <= r$, is a union
-  of at most $B$ ranges for $B$-bit values (exhaustive for
-  $B <= 8$, not proven; reached). Split $[l, r]$ into
-  aligned blocks $[c 2^j, (c + 1) 2^j)$ as a segment tree does (at
-  most $2 B - 2$ for $B >= 2$); XOR by $k$ maps such a block to the
-  aligned block that starts at $(c 2^j) xor k$ with the low $j$
-  bits cleared, and adjacent images merge. In the binary trie,
-  $[0, m]$ is the path to $m$ plus the left sibling subtree at every
-  level where the path goes right, and XOR by $k$ swaps the two
-  children on the levels of the set bits of $k$.
+- Packing items whose sizes are powers of two: largest first, into
+  any bin with room, is optimal.
+- $[l, r] xor k$: split $[l, r]$ into aligned blocks
+  $[c 2^j, (c + 1) 2^j)$ as a segment tree does; XOR by $k$ maps
+  each to the aligned block that starts at $(c 2^j) xor k$ with the
+  low $j$ bits cleared.
 - "Choose numbers so that a bitwise expression is extreme":
   decide bits from the highest down greedily, keeping the
   candidates (or a trie node) that can still reach the prefix.

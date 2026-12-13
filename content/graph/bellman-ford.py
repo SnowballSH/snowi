@@ -10,6 +10,18 @@ Precondition: Edges `(a, b, w)` are directed `a -> b`; vertices
   0-indexed. True distances are below `INF` $= 2^62$ in absolute
   value.
 Time: $O(n m)$; stops as soon as a round changes nothing.
+Interface:
+  `bf = BellmanFord(n, edges, s)` runs it from vertex `s` on vertices
+    `0..n-1`. `edges` holds tuples `(a, b, w)`: a directed edge `a -> b` of
+    weight `w`, any sign. An undirected edge is both directions (and a
+    negative cycle if `w < 0`).
+  `bf.dist[v]` is the smallest total weight of a walk from `s` to `v`. It is
+    `BellmanFord.INF` if `s` does not reach `v`, and `-BellmanFord.INF` if
+    some walk from `s` to `v` passes a negative cycle; that includes the
+    cycle's own vertices, and `s` if it is on one. Otherwise `dist[s]` is 0.
+  `bf.par[v]` is the vertex just before `v` on a shortest path, where
+    `dist[v]` is finite; -1 for `s` and for unreachable `v`. Ignore it where
+    `dist[v]` is `-BellmanFord.INF`.
 Usage:
   bf = BellmanFord(n, edges, s)  # edges: (a, b, w), a -> b
   if bf.dist[v] == -BellmanFord.INF: ...  # no shortest path
@@ -34,8 +46,8 @@ Example:
   >>> bf.dist[:3]  # one solution: x = dist
   [-3, 0, -2]
 Notes: Use it when weights are negative: arbitrage (weights
-  $-log(r)$, see Tweak), difference constraints (Example: feasible iff no
-  `-INF`), "is there a cycle that gains money", or potentials for
+  $-log(r)$, see Tweak), difference constraints (Example: feasible
+  iff no `-INF`), "is there a cycle that gains money", or potentials for
   Johnson's all-pairs algorithm (then Dijkstra on
   $w(u, v) + d(u) - d(v) >= 0$). An undirected negative edge is
   already a negative cycle. SPFA (queue-based) has the same worst

@@ -5,10 +5,32 @@ Description: Maximizes $c^T x$ subject to $A x <= b$, $x >= 0$.
   if no `x` is feasible and `(inf, None)` if the objective is
   unbounded.
 Precondition: `A` is `m x n`, `b` has `m` entries (any signs), `c`
-  has `n`. Data of moderate size: comparisons use `eps`.
+  has `n`. Numbers of moderate size: tests use `eps`.
 Time: Exponential in the worst case, fast in practice: a random
   LP with 100 variables and 200 constraints takes about 0.2 s in
   PyPy.
+Interface:
+  `lp = LPSolver(A, b, c, eps=1e-9)` takes `A` as a list of `m` rows
+    of `n` coefficients, one row per constraint, and lists `b` (`m`
+    entries) and `c` (`n` entries). Constraint `i` reads
+    $sum_j A_(i j) x_j <= b_i$; $x_j >= 0$ for every variable is
+    built in and must not be passed as rows. `A`, `b` and `c` are not
+    changed.
+  `lp.solve()` returns `(best, x)`: the largest value of
+    $sum_j c_j x_j$ and a list of `n` values that reach it (a variable
+    at 0 is the int `0`). It returns `(-inf, None)` if no `x`
+    satisfies the constraints and `(inf, None)` if the objective has
+    no upper bound, with `inf = float("inf")`. Call it once per
+    solver.
+  Other forms: to minimize, negate `c` and the returned value. For
+    $a x >= beta$ pass the row $-a$ with $-beta$. For $a x = beta$
+    pass both `<=` rows, $a$ with $beta$ and $-a$ with $-beta$. A
+    variable that may be negative is the difference of two variables.
+  `lp.N[j]` (`j < n + 1`) and `lp.B[i]` (`i < m`) name the nonbasic
+    and basic variables after `solve`: ids `0..n-1` are the $x_j$,
+    `n + i` is the slack of constraint `i`, -1 is internal.
+    `lp.D[i][n + 1]` is the value of variable `B[i]`, and
+    `lp.D[m][j]` is the reduced cost of variable `N[j]`.
 Usage:
   best, x = LPSolver(A, b, c).solve()  # best = inf or -inf: no x
 Tweak: Exact answers on small inputs: pass `Fraction` data and
@@ -27,6 +49,11 @@ Example:
   ...     y[var - n] = lp.D[m][j]
   >>> [round(v, 9) for v in y]  # b . y = 11 too
   [2.0, 0.0, 1.0]
+  >>> # min x + 2y with x + y = 2, x >= 0.5: negate c and best
+  >>> A, b = [[1, 1], [-1, -1], [-1, 0]], [2, -2, -0.5]
+  >>> best, x = LPSolver(A, b, [-1, -2]).solve()
+  >>> round(-best, 9), [round(v, 9) for v in x]
+  (2.0, [2.0, 0])
   >>> LPSolver([[1], [-1]], [1, -2], [1]).solve()  # 2 <= x <= 1
   (-inf, None)
   >>> LPSolver([[-1]], [0], [1]).solve()  # max x, x >= 0

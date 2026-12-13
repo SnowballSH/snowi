@@ -6,18 +6,25 @@ Description: A square root of `a` modulo a prime `p` by
 Precondition: `p` prime; `a` any integer.
 Time: $O(log^2 p)$ worst case, when $2^k | p - 1$ for large $k$.
   PyPy: about 4 µs for $p = 998244353$.
+Interface:
+  `mod_sqrt(a, p)` returns an int `r` with $r^2 equiv a thick (mod p)$
+    and $0 <= r <= p\/2$, or -1 when no such `r` exists. The other root
+    is $p - r$; there are no more. `a` may be any int, negative too,
+    and is reduced modulo `p` first; $a equiv 0$ gives 0. `p` must be
+    prime (2 is allowed): nothing is checked, and a composite `p` gives
+    a wrong answer or never returns.
 Usage:
   r = mod_sqrt(a, p)  # -1, or roots r and p - r
 Example:
   >>> mod_sqrt(2, 7), mod_sqrt(3, 7), mod_sqrt(-1, 13)
   (3, -1, 5)
+  >>> # 3^2 = 9 = 2 mod 7; squares mod 7 are 0, 1, 2, 4; 25 = -1
   >>> p, b, c = 10**9 + 7, 5, 6  # x^2 + b x + c = 0 mod p
   >>> r = mod_sqrt(b * b - 4 * c, p)  # -1 means no root
   >>> h = (p + 1) // 2  # inverse of 2
-  >>> sorted((-b + s) * h % p for s in (r, -r))
+  >>> sorted((-b + s) * h % p for s in (r, -r))  # -3 and -2
   [1000000004, 1000000005]
-Notes: The roots are `r` and $p - r$, distinct unless $r = 0$ or
-  $p = 2$.
+Notes: The roots `r` and $p - r$ differ unless $r = 0$ or $p = 2$.
   Legendre symbol: $a^((p - 1)\/2) mod p$ is 1 for a nonzero
   square, $p - 1$ for a non-square, 0 for $a equiv 0$; half of the
   nonzero residues are squares. Solve $x^2 + b x + c equiv 0$ for

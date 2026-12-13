@@ -1,55 +1,84 @@
 """
 Title: Dinic max flow
-Description: Maximum flow from `s` to `t`. Afterwards `flow(id)`
-  is the flow on edge `id` (negative if it runs backwards on an
-  undirected edge), and `source_side(v)` tells whether `v` is on
-  the source side of a minimum cut: reachable from `s` in the
-  residual graph.
+Description: Compute the maximum flow from `s` to `t`. Then
+  `flow(i)` gives the net flow on each edge (negative if it
+  runs backward on an undirected edge). `source_side(v)` tells
+  whether `s` reaches `v` in the residual graph: the source
+  side of a minimum cut.
 Precondition: Vertices 0-indexed, `s != t`, capacities `>= 0`.
 Time: $O(n^2 m)$, far faster in practice. Unit capacities:
   $O(m sqrt(m))$, and $O(m sqrt(n))$ if every vertex but $s$, $t$
   has a single edge in or a single edge out (matching, split
   vertices).
+Interface:
+  `d = Dinic(n)` is a network on vertices `0..n-1` with no edges.
+  `i = d.add_edge(u, v, cap, rev_cap=0)` adds one edge that can carry
+    up to `cap` from `u` to `v` and up to `rev_cap` from `v` to `u`
+    (ints). Returns its id, which is even: 0, 2, 4, ... in call order.
+  `d.max_flow(s, t)` returns the additional flow sent from `s`
+    to `t`. The first call returns the maximum flow. Call again
+    after adding edges to extend that flow. Reset the flow before
+    changing either endpoint for an independent query.
+  `d.flow(i)` is the net flow from `u` to `v` on edge `i`, in
+    `[-rev_cap, cap]`. Negative means it runs from `v` to `u`.
+  `d.source_side(v)` is `True` iff the residual graph of the last
+    `max_flow(s, t)` has a path from `s` to `v`. Read it before
+    adding edges or resetting the flow. The reachable set is the
+    smallest source side among all minimum cuts. Using the
+    original capacities from `add_edge` for each edge,
+    count `cap` if `u` is in this set and `v` is outside, or
+    `rev_cap` if only `v` is in it. The sum equals the total flow.
+  `d.to[i]`, `d.cap[i]`, `d.orig[i]` describe arc `i`: its head, the
+    capacity still free and the capacity given to `add_edge`. Edge
+    `i` is the arc `u -> v`, and `i ^ 1` is its opposite arc `v -> u`.
+    The arcs out of `u` are `e = d.head[u]`, then `e = d.nxt[e]` until
+    `e` is -1.
 Usage:
   d = Dinic(n)
   i = d.add_edge(u, v, cap)  # directed u -> v
   d.add_edge(a, b, c, c)  # undirected, capacity c
   f = d.max_flow(s, t)
   d.flow(i); d.source_side(v)
-Tweak: A second `max_flow` call keeps the flow already sent and
-  adds to it. To start over on the same graph, copy `orig` into
-  `cap`.
+Tweak: A later `max_flow` call adds to the flow already sent and
+  returns only the increase. To start over, run
+  `d.cap[:] = d.orig`.
 Example:
-  >>> d = Dinic(4)
-  >>> a = d.add_edge(0, 1, 3); b = d.add_edge(0, 2, 2)
-  >>> c = d.add_edge(1, 2, 5); _ = d.add_edge(1, 3, 2)
-  >>> _ = d.add_edge(2, 3, 3)
-  >>> d.max_flow(0, 3), d.flow(a), d.flow(b), d.flow(c)
-  (5, 3, 2, 1)
+  >>> d = Dinic(4)  # the network in the figure
+  >>> a = d.add_edge(0, 1, 4); b = d.add_edge(0, 2, 2)
+  >>> c = d.add_edge(1, 2, 1); e = d.add_edge(1, 3, 2)
+  >>> f = d.add_edge(2, 3, 3)
+  >>> a, b, f  # ids are even
+  (0, 2, 8)
+  >>> d.max_flow(0, 3), [d.flow(i) for i in (a, b, c, e, f)]
+  (5, [3, 2, 1, 2, 3])
   >>> [v for v in range(4) if d.source_side(v)]
-  [0]
+  [0, 1]
+  >>> # cut edges b, c, e: 2 + 1 + 2 = 5; f is full but not cut
+  >>> d.max_flow(0, 3)  # nothing more fits
+  0
   >>> # Undirected unit edges: two edge-disjoint paths 0 -> 2
   >>> u = Dinic(3)
-  >>> for x, y in [(0, 1), (1, 2), (0, 2)]:
-  ...   _ = u.add_edge(x, y, 1, 1)
-  >>> u.max_flow(0, 2)
-  2
+  >>> es = [(0, 1), (1, 2), (2, 0)]
+  >>> ids = [u.add_edge(x, y, 1, 1) for x, y in es]
+  >>> u.max_flow(0, 2), [u.flow(i) for i in ids]  # 0 -> 2 on (2, 0)
+  (2, [1, 1, -1])
 Notes: Read a minimum cut as the edges from source-side to
   sink-side vertices, not as "saturated edges": flow paths can
-  saturate edges anywhere. An undirected edge is one call with
-  `rev_cap = c`, not two calls. Keep an "infinite" capacity such
-  as `1 << 60` below $2^63$ in sums: bigger ints are correct but
-  slow. The search is iterative and, like the C++ recursion,
-  splits flow over many paths at once, so long paths and long
-  shared prefixes (time chains) are fine. Unit capacities without
-  parallel edges also give $O(m n^(2/3))$; parallel unit edges can
-  force $n - 2$ phases. In PyPy a random
+  saturate edges anywhere. Make an undirected edge with one call
+  and `rev_cap = c`; two opposite calls give the same flow value
+  but twice the arcs and two ids to read. Keep an "infinite"
+  capacity such as `1 << 60` below $2^63$ in sums: bigger ints are
+  correct but slow. The search is iterative and, like the C++
+  recursion, splits flow over many paths at once, so long paths
+  and long shared prefixes (time chains) are fine. Unit capacities
+  without parallel edges also give $O(m n^(2/3))$; parallel unit
+  edges can force $n - 2$ phases. In PyPy a random
   matching network with $10^5$ edges takes about a second; on
   big grids with varied capacities Dinic can take hundreds of
   phases. Think of max flow for "can every demand be met", "pair
   things up, each usable $k$ times", "fewest edges or vertices
   to delete to separate", "pick a subset where taking $x$ forces
-  $y$": see the modelling note. With $n$ up to $10^6$ the
+  $y$": see the modeling note. With $n$ up to $10^6$ the
   intended solution is usually a greedy or a formula proved by
   the cut condition, not a flow.
 Source: kactl Dinic (CC0); edge ids as in the AtCoder Library.

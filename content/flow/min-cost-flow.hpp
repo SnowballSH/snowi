@@ -1,14 +1,32 @@
 /**
  * Title: Min-cost max flow
- * Description: Sends as much flow as possible from `s` to `t` (at
- *   most `limit`), and among maximum flows one of minimum total
- *   cost. Returns `{flow, cost}`. `flow(id)` is the flow on an edge.
+ * Description: Send as much flow as possible from `s` to `t` up
+ *   to `limit` units. Among flows of that size, minimize total cost.
+ *   Return `{flow, cost}`.
  * Precondition: Vertices 0-indexed, `s != t`, `cap >= 0`. Costs
  *   may be negative but no cycle of positive capacity may have
- *   negative total cost. The total cost and $8 n max|"cost"|$
- *   stay below $2^63$.
+ *   negative total cost. Keep $8 n max|"cost"| < 2^63$. Each path
+ *   cost times its flow and every running total must fit in `ll`.
  * Time: $O(F m log m)$ for $F$ augmenting paths (at most the flow
  *   value), plus $O(n m)$ when costs are negative.
+ * Interface:
+ *   `MinCostFlow mcf(n)` is a network on vertices `0..n-1` with no
+ *     edges.
+ *   `int id = mcf.add_edge(u, v, cap, cost)` adds a directed edge
+ *     `u -> v` that can carry `cap` units, each costing `cost` (both
+ *     `ll`). Returns its id: 0, 1, 2, ... in call order. An undirected
+ *     edge is two calls, one per direction, and needs `cost >= 0`.
+ *   `pair<ll, ll> mcf.max_flow(s, t, limit = LLONG_MAX)` returns
+ *     `{f, c}`. Here `f` is the flow added by this call and `c` is
+ *     the change in total cost. Each call stops after sending
+ *     `limit` more units or when no augmenting path remains.
+ *     Each unit costs at least as much as the one before it, so
+ *     the cost is convex in the amount of flow.
+ *     Use a nonnegative integer limit or omit it. To continue,
+ *     keep the same terminals and edges. A new edge could create
+ *     a negative cycle in the residual graph.
+ *   `ll mcf.flow(id)` is the number of units on edge `id`, in
+ *     `[0, cap]`.
  * Usage:
  *   MinCostFlow mcf(n);
  *   int id = mcf.add_edge(u, v, cap, cost);
@@ -22,6 +40,13 @@
  *   edge first (its residual reverse costs $> 0$), then route the
  *   excesses from a super source to a super sink.
  * Example:
+ *   MinCostFlow m(4); // the network in the figure
+ *   int a = m.add_edge(0, 1, 2, 1), b = m.add_edge(0, 2, 1, 5);
+ *   m.add_edge(1, 3, 1, 1), m.add_edge(1, 2, 1, 1);
+ *   m.add_edge(2, 3, 2, 1);
+ *   m.max_flow(0, 3, 2); // {2, 5}: paths 0-1-3 and 0-1-2-3
+ *   m.max_flow(0, 3); // {1, 6}: one more unit, path 0-2-3
+ *   m.flow(a); // 2, and m.flow(b) is 1
  *   // k edge-disjoint paths 0 -> n-1 of minimum total length:
  *   MinCostFlow mcf(n);
  *   for (auto [u, v, w] : edges) mcf.add_edge(u, v, 1, w);

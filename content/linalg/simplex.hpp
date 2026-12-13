@@ -4,9 +4,31 @@
  *   Returns the optimum and writes an optimal `x`, or returns `-inf`
  *   if no `x` is feasible and `inf` if the objective is unbounded.
  * Precondition: `A` is `m x n`, `b` has `m` entries (any signs),
- *   `c` has `n`. Data of moderate size: comparisons use `eps`.
+ *   `c` has `n`. Numbers of moderate size: tests use `eps`.
  * Time: Exponential in the worst case, fast in practice: a random
  *   LP with 200 variables and 400 constraints takes about 0.15 s.
+ * Interface:
+ *   `LPSolver lp(A, b, c)` takes `vector<vector<double>> A` with one
+ *     row of `n` coefficients per constraint and `vector<double>`
+ *     `b` (`m` entries) and `c` (`n` entries). Constraint `i` reads
+ *     $sum_j A_(i j) x_j <= b_i$; $x_j >= 0$ for every variable is
+ *     built in and must not be passed as rows.
+ *   `double lp.solve(vector<double>& x)` returns the largest value of
+ *     $sum_j c_j x_j$ and sets `x` to `n` values that reach it. If no
+ *     `x` satisfies the constraints it returns `-LPSolver::inf` and
+ *     leaves `x` as it was. If the objective has no upper bound it
+ *     returns `LPSolver::inf` and `x` is some feasible point. Call it
+ *     once per solver.
+ *   Other forms: to minimize, negate `c` and the returned value. For
+ *     $a x >= beta$ pass the row $-a$ with $-beta$. For $a x = beta$
+ *     pass both `<=` rows, $a$ with $beta$ and $-a$ with $-beta$. A
+ *     variable that may be negative is the difference of two
+ *     variables.
+ *   `lp.N[j]` (`j < n + 1`) and `lp.B[i]` (`i < m`) name the nonbasic
+ *     and basic variables after `solve`: ids `0..n-1` are the $x_j$,
+ *     `n + i` is the slack of constraint `i`, -1 is internal.
+ *     `lp.D[i][n + 1]` is the value of variable `B[i]`, and
+ *     `lp.D[m][j]` is the reduced cost of variable `N[j]`.
  * Usage:
  *   LPSolver lp(A, b, c);
  *   vector<double> x;
@@ -18,6 +40,17 @@
  *   vector<double> x;
  *   double best = lp.solve(x); // 11, x = {3, 1}
  *   // Dual prices: y_i = D[m][j] where N[j] = n + i, else 0.
+ *   int m = 3, n = 2;
+ *   vector<double> y(m);
+ *   rep(j, 0, n + 1)
+ *     if (lp.N[j] >= n) y[lp.N[j] - n] = lp.D[m][j];
+ *   // y = {2, 0, 1}: 4 * 2 + 7 * 0 + 3 * 1 = 11 too
+ *   // min x + 2y with x + y = 2, x >= 0.5:
+ *   LPSolver eq({{1, 1}, {-1, -1}, {-1, 0}}, {2, -2, -0.5},
+ *               {-1, -2});
+ *   double neg = eq.solve(x); // -2 (the minimum is 2), x = {2, 0}
+ *   LPSolver({{1}, {-1}}, {1, -2}, {1}).solve(x); // -inf
+ *   LPSolver({{-1}}, {0}, {1}).solve(x); // inf: max x, x >= 0
  * Notes: Duality: $max {c^T x : A x <= b, x >= 0} =
  *   min {b^T y : A^T y >= c, y >= 0}$; the optimal dual `y` is in
  *   the objective row (see Example). The answer is real: an integer

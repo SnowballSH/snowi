@@ -1,25 +1,59 @@
 """
 Title: Circles
-Description: `circle_line` meets circle `(c, r)` with line `ab`: no
-  point, one (tangent) or two, in the direction `a -> b`.
-  `circle_inter` meets two circles: no point, one (touching) or two,
-  the first left of the line from `a` to `b`. `tangents` gives the
-  common tangents as pairs of touch points (on circle 1, on circle
-  2): the outer ones, the inner ones if `r2` is negated, and the
-  tangents from point `c2` if `r2 = 0`. `circumcircle` returns the
-  center and radius of the circle through three points, `mec` those
-  of the smallest circle containing all points (Welzl, randomised).
-  `circle_poly` is the signed area of the circle's intersection with
-  a simple polygon (positive if counter-clockwise).
-Precondition: Results are floats. Lengths within `eps` $= 10^(-9)$
+Description: `circle_line` and `circle_inter` find where a
+  circle intersects a line or another circle: zero, one, or two
+  points, ordered along `a -> b` for the line and with the point
+  left of `a -> b` first for two circles. `tangents` returns
+  pairs of contact points on the two circles. Negate `r2` for
+  inner tangents or set it to zero for tangents from a point.
+  `circumcircle` fits a circle through three points. `mec` finds
+  the smallest enclosing circle. `circle_poly` gives the signed
+  area of overlap with a polygon (positive for CCW order).
+Precondition: `circle_line` requires `a != b`.
+  Results are floats. Lengths within `eps` $= 10^(-9)$
   count as equal (fine for coordinates up to about $10^4$).
   Concentric circles give no point and no tangent. `circumcircle`:
   points not collinear. `mec`: at least one point. `circle_poly`: no
   two consecutive vertices equal.
 Time: $O(1)$; `mec` expected $O(n)$, `circle_poly` $O(n)$.
+Interface:
+  `circle_line(c, r, a, b)` returns the points where the circle with
+    center `c` and radius `r` meets the infinite line through `a` and
+    `b`: `[]` if the line misses it; one point if it is tangent; else
+    two points in order along the line from `a` to `b`.
+  `circle_inter(a, r1, b, r2)` returns the points on both circles
+    (centers `a`, `b`): `[]` if they are apart, one is inside the other,
+    or `a == b`; one point if they touch from outside or inside; else
+    two points, first the one left of the line directed from `a` to `b`,
+    then the one right of it.
+  `tangents(c1, r1, c2, r2)` returns a list of pairs `(p1, p2)`, one per
+    tangent line: it touches circle 1 at `p1` and circle 2 at `p2`. The
+    first pair has `p1` right of the line directed from `c1` to `c2`,
+    the second has it left. Which tangents depends on `r2`:
+  `tangents(c1, r1, c2, r2)` with `r2 > 0` gives the outer tangents
+    (both circles on the same side). Two pairs; one pair with `p1 == p2`
+    if the circles touch from inside; none if one is strictly inside the
+    other.
+  `tangents(c1, r1, c2, -r2)` gives the inner tangents (they cross
+    between the circles). Two pairs; one pair with `p1 == p2` if the
+    circles touch from outside; none if they cross or one is inside
+    the other.
+  `tangents(c1, r1, c2, 0)` gives the tangents from the point `c2`, with
+    `p2 == c2`. Two pairs; one if `c2` is on the circle; none if it is
+    inside.
+  `circumcircle(a, b, c)` returns `((x, y), radius)` of the circle
+    through the three points.
+  `mec(ps)` returns `((x, y), radius)` of the smallest circle with
+    every point inside or on it. Radius 0 for one point; equal points
+    are fine. `ps` is not changed.
+  `circle_poly(c, r, poly)` returns the area common to the disk and the
+    polygon `poly` (vertices in order, first not repeated), as a
+    positive number if `poly` is counterclockwise and a negative one if
+    clockwise. 0 if they do not overlap.
+  `(x, y)` results are pairs of floats; inputs may be ints.
 Usage:
-  v = circle_line(c, r, a, b)
-  w = circle_inter(c1, r1, c2, r2)
+  v = circle_line(c, r, a, b)  # 0 to 2 points
+  w = circle_inter(c1, r1, c2, r2)  # 0 to 2 points
   t = tangents(c1, r1, c2, r2)  # t[i][0] on circle 1
   o, rad = circumcircle(a, b, c)
   center, radius = mec(pts)
@@ -47,7 +81,7 @@ Notes: `mec` works relative to its first point, so its precision
   iff $d^2 = (r_1 plus.minus r_2)^2$; line `ab` is tangent iff
   $((b - a) times (c - a))^2 = r^2 |b - a|^2$) and use these
   functions only for the points. The minimum enclosing circle hides
-  behind "place one station to minimise the farthest distance". For
+  behind "place one station to minimize the farthest distance". For
   the largest circle inside a convex polygon, binary search the
   radius, push every edge inward by it and test whether the
   half-plane intersection is empty. Circumradius from side lengths

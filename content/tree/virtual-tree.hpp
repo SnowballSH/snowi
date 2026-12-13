@@ -8,6 +8,23 @@
  * Precondition: Build an `LCA` or `RmqLCA` on the original tree.
  *   Repeated keys count once. Empty `keys` gives empty lists.
  * Time: $O(k (log k + log n))$ for `k` keys.
+ * Interface:
+ *   `auto [vs, par] = virtual_tree(tree, keys)` takes an
+ *     `LCA` or `RmqLCA` of the original tree (any type with `tin`
+ *     and `lca(u, v)`) and a `vi` of vertices in any order, repeats
+ *     allowed. Your `keys` vector is copied, not changed. It
+ *     returns a `pair<vi, vi>`.
+ *   `vs` holds every key once and the LCA of every pair of keys,
+ *     sorted by `tree.tin`: a vertex comes after all its ancestors,
+ *     and `vs[0]` is the LCA of all keys. It has at most $2k - 1$
+ *     vertices for `k` distinct keys.
+ *   `par[i]` is an index into `vs`, not a vertex: `vs[par[i]]` is
+ *     the nearest proper ancestor of `vs[i]` that is in `vs`.
+ *     `par[0] = -1` and `par[i] < i`. The compressed edge stands
+ *     for a path of `depth[vs[i]] - depth[vs[par[i]]]` edges of the
+ *     original tree. Loop `i` from `sz(vs) - 1` down to 1 to see
+ *     children before parents and from 1 up to see parents first;
+ *     `kids[par[i]].push_back(i)` builds child lists.
  * Usage:
  *   LCA lc(adj);
  *   auto [vs, par] = virtual_tree(lc, keys); // vi keys
@@ -45,7 +62,7 @@
  *   keys has $sum_i ("depth"(v_i) + 1) - sum_i ("depth"(l_i) + 1)$
  *   vertices for $l_i = "lca"(v_i, v_(i+1))$, $i < k$. Cues:
  *   "$q$ queries, each with a set of $k_i$ vertices", "cut the
- *   tree to separate the marked cities" (Codeforces 613D).
+ *   tree to separate the marked cities".
  * Source: kactl CompressTree (CC0).
  * Status: stress-tested against brute force over all key pairs
  */

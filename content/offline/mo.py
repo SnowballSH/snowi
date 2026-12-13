@@ -1,15 +1,37 @@
 """
 Title: Mo's algorithm
-Description: Offline subarray queries `[l, r)`: `add(i)` /
-  `remove(i)` move `a[i]` into or out of the window; `answer(q)`
-  runs when it equals `qs[q]`.
-Precondition: $0 <= l <= r <= n < 2^21$. `add` and `remove` are
-  called at both ends. The window grows before it shrinks,
-  so its left end never passes its right end.
+Description: Offline queries on subarrays `a[l, r)` with one
+  sliding window: calls `add(i)` / `remove(i)` when index `i`
+  enters / leaves it and `answer(q)` when it equals `qs[q]`.
+Precondition: $0 <= l <= r <= n < 2^21$. `add` and `remove` happen
+  at both ends, adds first, so the window never has negative
+  length.
 Time: $O(n sqrt(q))$ calls of `add` and `remove` with block size
   $n / sqrt(q)$, plus $O(q log q)$ to sort. In PyPy, distinct
   values for $n = q = 10^5$ take about 1 s, for $2 dot 10^5$ about
   3 s (Hilbert order 20% less).
+Interface:
+  `mo(n, qs, add, remove, answer, hil=False)` takes the array length
+    `n` and the queries `qs[q] = (l, r)`, meaning the indices
+    `l, ..., r - 1` (0-indexed, `l == r` is an empty range). It
+    returns `None`: the results leave through `answer`. It never
+    looks at the array, only your callbacks do.
+  `add(i)`: index `i`, which is not in the window, joins it at its
+    left or right end. Update your state to include `a[i]`.
+  `remove(i)`: index `i`, the first or last index of the window,
+    leaves it. Undo what `add(i)` did.
+  `answer(q)` is called exactly once for each `q` in
+    `range(len(qs))`, in Mo's order and not in input order, when the
+    window is exactly `qs[q]`. Store the answer of the current state,
+    typically `res[q] = cur`.
+  The window starts as the empty range `[0, 0)`, so reaching the
+    first query adds and removes everything left of it. To move to
+    `(l, r)` the calls are, in this order: `add` for the new indices
+    on the left (going left), `add` on the right, `remove` on the
+    left, `remove` on the right. After `mo` returns the window is the
+    last query answered, not empty.
+  `hil=True` orders the queries along a Hilbert curve instead of by
+    blocks; the answers are the same.
 Usage:
   cnt, res, cur = [0] * V, [0] * len(qs), [0]  # qs: [(l, r)]
   def add(i):
@@ -42,6 +64,13 @@ Example:
   ...   res[q] = cur[0]
   >>> mo(len(a), qs, add, remove, answer); res
   [5, 9, 0]
+  >>> # the calls between two answers: +i add(i), -i remove(i)
+  >>> log = []
+  >>> mo(16, [(12, 16), (9, 14)], lambda i: log.append("+%d" % i),
+  ...    lambda i: log.append("-%d" % i),
+  ...    lambda q: log.append("answer %d" % q))
+  >>> log[log.index("answer 0"):]
+  ['answer 0', '+11', '+10', '+9', '-15', '-14', 'answer 1']
 Notes: Think of it when queries are offline, the answer does not
   merge from two halves (distinct values, mode, pairs of equal
   values, "values that occur exactly k times") and moving the

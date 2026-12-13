@@ -7,13 +7,29 @@ Description: Maximum matching in a bipartite graph with `n` left
 Precondition: Edges go from left `u` in `[0, n)` to right `v` in
   `[0, m)`; both sides are numbered from 0 separately.
 Time: $O(m' sqrt(n + m))$ for $m'$ edges.
+Interface:
+  `hk = HopcroftKarp(n, m)` has left vertices `0..n-1`, right vertices
+    `0..m-1` and no edges.
+  `hk.add_edge(u, v)` joins left `u` and right `v`. Repeated edges are
+    fine.
+  `hk.max_matching()` returns the size `k` of a maximum matching and
+    fills `ml`, `mr`. After more `add_edge` calls, call it again: it
+    extends the matching it already has.
+  `hk.ml[u]` is the right vertex matched to left `u`, or -1; `hk.mr[v]`
+    is the left vertex matched to right `v`, or -1. `ml[u] == v`
+    exactly when `mr[v] == u`. Both are all -1 before `max_matching`.
+  `hk.cover()` returns `(cl, cr)`: lists of left vertices `cl` and right
+    vertices `cr`, each ascending, with `len(cl) + len(cr) == k`, such
+    that every edge has its left end in `cl` or its right end in `cr`.
+    All other vertices form a maximum independent set. Call it only
+    directly after `max_matching`.
 Usage:
   hk = HopcroftKarp(n, m)
   hk.add_edge(u, v)
   k = hk.max_matching()  # then hk.ml, hk.mr
   cl, cr = hk.cover()  # after max_matching
 Example:
-  >>> hk = HopcroftKarp(3, 3)
+  >>> hk = HopcroftKarp(3, 3)  # the graph in the figure
   >>> for u, v in [(0, 0), (0, 1), (1, 0), (2, 0)]:
   ...   hk.add_edge(u, v)
   >>> hk.max_matching(), hk.ml, hk.mr
@@ -35,9 +51,10 @@ Notes: Matching facts (bipartite only): minimum vertex cover =
   conflicting" when conflicts only join two classes (grid cells by
   color parity, even and odd numbers), "fewest rows and columns
   covering all marks" (Kőnig). In a path cover, paths start at the
-  `v` with `mr[v] < 0` and continue `v -> ml[v]`. The cover is read
-  off the last search: left vertices not reached by alternating
-  paths from free left vertices, plus right vertices reached.
+  `v` with `mr[v] < 0` and continue `v -> ml[v]` while that is not
+  -1. The cover is read off the last search: left vertices not
+  reached by alternating paths from free left vertices, plus right
+  vertices that were reached.
 Source: kactl hopcroftKarp (CC0), restructured.
 Status: stress-tested against bitmask DP and Kőnig certificates
 """

@@ -63,6 +63,19 @@ for i, v in enumerate(a):
   h[i] = random.getrandbits(62) if left[v] else acc[v]
   acc[v] ^= h[i]",
 )
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  214pt,
+  50pt,
+  tag(34pt, 13pt, [`a`]),
+  cells(46pt, 8pt, ([1], [2], [1], [3], [2], [1]), w: 26pt),
+  tag(34pt, 23pt, [`h`]),
+  cells(46pt, 18pt, ([$x$], [$y$], [$z$], [0], [$y$], [$x xor z$]), w: 26pt, index: false, marks: ("3": tint, "4": tint, "5": tint)),
+  tag(107pt, 34pt, [Pick random $x,y,z$. Shaded entries cancel earlier copies.], fill: soft, width: 214pt),
+  tag(107pt, 43pt, [`h[1..5)` XORs to $z$. The range contains only one of three 1s.], fill: soft, width: 214pt),
+)
+]
 #fact[Counts divisible by $k$][Choose a random subset of values
   and count the range's elements in it. If every count is
   divisible by $k$, so is this number; otherwise it is not with
@@ -94,23 +107,15 @@ hash#cpp[ (`ds2/hash-map`)]#py[: store `x ^ R` for one random
   base at random (`strings/string-hash`).
 ]
 
-=== Randomised algorithms
+=== Randomized algorithms
 - Frequent value (more than $n \/ k$ copies) in a range: take $t$
   random positions as candidates and count each exactly (sorted
   position lists per value, binary search). All miss with
   probability below $(1 - 1 \/ k)^t$.
-- Random order with skipping: run each candidate $u$ in random
-  order unless an earlier run covered it; run $u$ covers
-  $s(u) in.rev u$. If $w in s(u)$ implies $s(w) subset.eq s(u)$
-  and any two sets are nested or disjoint, an element lying in $t$
-  sets is visited by $H_t <= 1 + ln t$ runs in expectation.#full[
-  Example, a DAG: $s(u)$ is $u$ plus, repeatedly, each vertex with
-  all its in-neighbours (at least one) in $s(u)$; the largest
-  $s(u)$ in expected $O((n + m) log n)$.]
-- Colour coding: to find $k$ objects that must all differ (a path
-  through $k$ distinct vertices), colour everything with $k$
-  random colours and search only for solutions with distinct
-  colours, by a DP over subsets of colours. A fixed solution
+- Color coding: to find $k$ objects that must all differ (a path
+  through $k$ distinct vertices), color everything with $k$
+  random colors and search only for solutions with distinct
+  colors, by a DP over subsets of colors. A fixed solution
   survives with probability $k! \/ k^k >= e^(-k)$, so
   $c dot k^k \/ k!$ rounds fail with probability at most $e^(-c)$.
 #full[

@@ -10,16 +10,26 @@ Time: `is_prime`: 7 modular powers. `factor`: $O(n^(1/4))$
   expected. PyPy: 0.3 ms on average for a random $n <= 10^18$. The
   worst case, two primes near $sqrt(n)$, takes about 10 ms below
   $2^63$ and 35 ms up to $2^64$, where every value is a big int.
+Interface:
+  `is_prime(n)` returns a bool, exact for every int $n < 2^64$ with no
+    randomness. It is `False` for $n < 2$, negative `n` included. A
+    prime is never rejected, whatever its size.
+  `factor(n)` returns the primes whose product is `n` as a sorted
+    list, each repeated as often as it divides `n`. A prime gives
+    `[n]` and `factor(1)` is `[]`. $n >= 1$: `factor(0)` never returns.
+  `rho(n)` is the helper behind `factor`: for an odd composite `n` it
+    returns some divisor `d` with $1 < d < n$, not always a prime. It
+    loops forever when `n` is prime.
 Usage:
   p = is_prime(10**9 + 7)
   f = factor(360)  # [2, 2, 2, 3, 3, 5]
 Example:
-  >>> is_prime(2**61 - 1), is_prime(3825123056546413051)
-  (True, False)
+  >>> is_prime(2**61 - 1), is_prime(3825123056546413051), is_prime(1)
+  (True, False, False)
   >>> factor(10**18 - 1)
   [3, 3, 3, 3, 7, 11, 13, 19, 37, 52579, 333667]
   >>> from collections import Counter
-  >>> divs = [1]  # all divisors of n, unsorted
+  >>> divs = [1]  # all divisors of n = 360, unsorted
   >>> for p, e in sorted(Counter(factor(360)).items()):
   ...   divs = [d * p**k for d in divs for k in range(e + 1)]
   >>> len(divs), sum(divs)

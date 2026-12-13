@@ -10,6 +10,26 @@ Precondition: Vertices 0-indexed. Self-loops are ignored
   (`comp[e] = -1`). Parallel edges form a cycle: they share a block
   and are never bridges. Isolated vertices are in no block.
 Time: $O(n + m)$, iterative.
+Interface:
+  `b = BCC(n, edges)` takes vertices `0..n-1` and a list of pairs `(u, v)`,
+    one per undirected edge; edge `e` is `edges[e]`. A block is a maximal set
+    of edges in which every two lie on a common simple cycle.
+  `b.nb` is the number of blocks, numbered `0..nb-1`.
+  `b.comp[e]` is the block of edge `e`: every edge is in exactly one, except
+    self-loops, which get -1.
+  `b.bridge[e]` is true iff removing edge `e` disconnects its two ends, which
+    holds iff `e` is the only edge of its block.
+  `b.cut[v]` is true iff removing vertex `v` disconnects two of its
+    neighbors, which holds iff `v` is in two or more blocks.
+  `b.tree` is the adjacency list of a forest on `n + nb` nodes: node `v < n`
+    is vertex `v` and node `n + c` is block `c`. `tree[n + c]` lists the
+    vertices of block `c` (2 or more) and `tree[v]` lists `n + c` for every
+    block `c` that contains `v`; it is empty if `v` has no edge to another
+    vertex. Two vertices are connected iff their nodes are.
+  `b.tree` rooted: take the smallest vertex of each connected component as the
+    root. Then the parent of block `c` is the last entry of `tree[n + c]`, the
+    parent of a non-root vertex `v` is `tree[v][0]`, and a block's number is
+    smaller than its parent block's, so increasing `c` goes bottom-up.
 Usage:
   b = BCC(n, edges)  # edges: list of (u, v)
   b.comp[e]; b.bridge[e]; b.cut[v]  # b.nb blocks

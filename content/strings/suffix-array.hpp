@@ -8,6 +8,22 @@
  * Precondition: Values of `s` in $[1, "lim")$: ASCII strings work
  *   as is.
  * Time: $O(n log n)$.
+ * Interface:
+ *   `SuffixArray S(s, lim = 256)` takes a `string` or `vector<int>`
+ *     with every value in $[1, "lim")$; 0 is taken by the end marker
+ *     added inside, and a negative `char` (above 127) is out of
+ *     range. `n = sz(s)`; `n = 0` gives three empty arrays.
+ *   `S.sa[i]`, `i` in $[0, n)$, is the start of the `i`-th smallest
+ *     suffix: `s[sa[0], n) < s[sa[1], n) < ...`. Only the `n` non-empty
+ *     suffixes are listed, and a suffix that is a prefix of another
+ *     comes before it.
+ *   `S.rank[p]` is the position of the suffix `s[p, n)` in `sa`:
+ *     `sa[rank[p]] == p`.
+ *   `S.lcp[i]`, `i` in $[0, n - 1)$, is the number of leading
+ *     characters shared by the suffixes at `sa[i]` and `sa[i + 1]`;
+ *     `n - 1` entries. For suffixes at `a != b` with ranks `i < j`
+ *     the shared length is `min(lcp[i], ..., lcp[j - 1])`; for `a == b`
+ *     it is `n - a`.
  * Usage:
  *   SuffixArray S(s); // string or vector<int>
  *   ll d = (ll)n * (n + 1) / 2; // distinct substrings:
@@ -16,6 +32,11 @@
  *   k + 1`. Sorted cyclic shifts: build on `s + s` and keep the
  *   starts `< n`.
  * Example:
+ *   string s = "banana", pat = "an";
+ *   int n = sz(s);
+ *   SuffixArray S(s);
+ *   // S.sa = {5, 3, 1, 0, 4, 2}, S.rank = {3, 2, 5, 1, 4, 0},
+ *   // S.lcp = {1, 3, 0, 0, 2}
  *   // LCP of the suffixes at a and b in O(1), sparse table
  *   // over lcp (needs n >= 2):
  *   SparseTable<int> st(S.lcp);
@@ -24,14 +45,15 @@
  *     auto [i, j] = minmax(S.rank[a], S.rank[b]);
  *     return st.query(i, j);
  *   };
- *   // The suffixes starting with pat are those in [lo, hi):
+ *   lcp(1, 3); // 3: "anana" and "ana"
+ *   // The suffixes starting with pat are sa[lo..hi):
  *   auto lo = partition_point(all(S.sa), [&](int i) {
  *     return s.compare(i, sz(pat), pat) < 0;
  *   });
  *   auto hi = partition_point(lo, end(S.sa), [&](int i) {
  *     return s.compare(i, sz(pat), pat) == 0;
  *   });
- *   int occurrences = hi - lo;
+ *   int occurrences = hi - lo; // 2: they start at 3 and 1
  * Notes: The LCP of two suffixes is the minimum of `lcp` between
  *   their ranks (Example). The suffixes sharing a prefix of length
  *   `>= k` with a given one form a block of consecutive ranks: find

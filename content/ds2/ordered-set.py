@@ -8,6 +8,27 @@ Precondition: Elements are comparable with `<` (ints, tuples,
   strings). `s[k]` and `pop(k)` need $-n <= k < n$.
 Time: $O(sqrt(n))$ per operation; at $n = 2 dot 10^5$, about
   $4 dot 10^5$ to $8 dot 10^5$ operations per second.
+Interface:
+  `SortedList(values=())` builds from any iterable in $O(n log n)$ and
+    keeps duplicates. Below, `n = len(s)`. `list(s)` and
+    `for x in s` give the elements in increasing order.
+  `s.add(x)` inserts one more copy of `x`.
+  `s.discard(x)` removes one copy of `x` and returns `True`. If `x`
+    is absent it changes nothing and returns `False`.
+    `s.remove(x)` does the same but raises `ValueError` if absent.
+  `s[k]` is the element with exactly `k` elements before it in
+    sorted order, for `0 <= k < n`. `s[-1]` is the maximum and
+    `s[-n]` the minimum. `k >= n` raises `IndexError`; `k < -n` is
+    not checked and returns a wrong element.
+  `s.pop(k=-1)` removes `s[k]` and returns it: the maximum by
+    default, the minimum with `pop(0)`.
+  `s.bisect_left(x)` returns the number of elements `< x`. That is
+    also the index of the first element `>= x`, or `n` if there is
+    none. `x` need not be stored.
+  `s.bisect_right(x)` returns the number of elements `<= x`: the
+    index of the first element `> x`, or `n`.
+  `s.count(x)` returns the number of copies of `x`, and `x in s`
+    tells whether there is at least one.
 Usage:
   s = SortedList(a)  # or SortedList()
   s.add(x); s.discard(x)  # one copy; remove(x) raises if absent

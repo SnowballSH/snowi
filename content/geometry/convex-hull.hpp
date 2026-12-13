@@ -1,7 +1,7 @@
 /**
  * Title: Convex hull
  * Description: `convex_hull` returns the vertices of the convex hull
- *   counter-clockwise, starting from the smallest point (by `x`,
+ *   counterclockwise, starting from the smallest point (by `x`,
  *   then `y`), without collinear points. `in_hull` returns 1 if `p`
  *   is strictly inside such a hull, 0 if on its boundary and -1 if
  *   outside. `hull_diameter` returns the farthest pair of points.
@@ -10,6 +10,21 @@
  *   exact for `P<ll>` with $|x|, |y| <= 10^9$.
  * Time: $O(n log n)$ for the hull, $O(log n)$ per `in_hull` query,
  *   $O(n)$ for `hull_diameter`.
+ * Interface:
+ *   `convex_hull(pts)` takes points in any order, duplicates allowed,
+ *     and returns the corners of their convex hull counterclockwise,
+ *     starting from the smallest point (by `x`, then `y`). No point is
+ *     repeated and no three are collinear: points in the middle of a
+ *     hull edge are left out. Fewer than three corners: `{}` for no
+ *     points, one point if all are equal, the two ends if all are
+ *     collinear. `pts` is not changed.
+ *   `in_hull(h, p)` takes `h` as returned by `convex_hull` (any size)
+ *     and returns 1 if `p` is strictly inside, 0 if on an edge or a
+ *     corner, -1 if outside. A 1- or 2-point `h` has no inside: 0 on
+ *     the point or segment, else -1. Always -1 for an empty `h`.
+ *   `hull_diameter(h)` returns `{a, b}`, two corners of `h` at the
+ *     largest distance between any two of the points; `a == b` if `h`
+ *     is a single point. `h` as returned by `convex_hull`, not empty.
  * Usage:
  *   vector<P<ll>> h = convex_hull(pts); // 1 or 2 if degenerate
  *   int where = in_hull(h, p); // 1 in, 0 edge, -1 out
@@ -39,8 +54,7 @@
  *   arrive sorted by `x`, then `y`, without duplicates, can skip
  *   the sort (each chain is $O(n)$); sorted by `x` alone is not
  *   enough.
- * Source: kactl ConvexHull, PointInsideHull, HullDiameter (CC0);
- *   UCup S4-S5 Training Packet 20.
+ * Source: kactl ConvexHull, PointInsideHull, HullDiameter (CC0).
  * Status: stress-tested against brute force
  */
 #pragma once

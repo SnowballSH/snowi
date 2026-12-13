@@ -1,7 +1,7 @@
 """
 Title: Random test generators
 Description: Seeded random inputs. Edge lists are 0-indexed,
-  randomly relabelled, shuffled and oriented (`mix(e, n)` does
+  randomly relabeled, shuffled and oriented (`mix(e, n)` does
   this to any list); `dag` orients along a random order; a
   connected `graph` contains `tree(n, shape)`. Shapes: `UNIFORM`
   (Prüfer), `PARENT`, `PATH`, `STAR`, `CATERPILLAR`. `UNIFORM`
@@ -11,6 +11,43 @@ Precondition: `tree`, `graph`: `n >= 1`. `array(n, lo, hi,
   True)`: `hi - lo + 1 >= n`. `graph`, `dag`: `m <= n(n-1)/2`,
   and `m >= n - 1` if connected.
 Time: $O((n + m) log n)$.
+Interface:
+  `g = Gen(seed)` seeds the generator. The same seed and the same calls
+    give the same output.
+  `g.rnd(lo, hi)` is an int uniform in `[lo, hi]`, both ends included,
+    `lo <= hi`.
+  `g.array(n, lo, hi, distinct=False)` returns a list of `n` ints in
+    `[lo, hi]`, both ends included. With `distinct` they are `n`
+    different values in random order.
+  `g.perm(n)` is a random permutation of `0..n-1` as a list; add 1 when
+    printing a 1-indexed one.
+  `g.str(n, alphabet="ab")` returns a string of `n` characters, each a
+    uniformly random character of `alphabet`.
+  `g.tree(n, shape=Gen.UNIFORM)` returns the `n - 1` edges `(u, v)` of
+    a tree on vertices `0..n-1` (none for `n = 1`), each edge once
+    with its ends in either order.
+  `g.graph(n, m, connected=True, shape=Gen.UNIFORM)` returns exactly
+    `m` edges `(u, v)` of an undirected graph on `0..n-1` without loops
+    or repeated edges, each edge once with its ends in either order. If
+    `connected`, the graph is connected: it is `tree(n, shape)` plus
+    `m - n + 1` random other edges. If not, it is a random set of `m`
+    pairs and may be disconnected.
+  `g.dag(n, m)` returns `m` directed edges `(u, v)`, from `u` to `v`,
+    with no directed cycle and at most one edge between two vertices.
+    The DAG may be disconnected.
+  `g.mix(e, n, acyclic=False)` returns a new list: the edges of `e` on
+    `0..n-1` with the vertices renamed by a random permutation, the
+    ends of each edge swapped with probability $1\/2$ and the edges
+    shuffled; `e` itself is not changed. With `acyclic`, every edge
+    instead points from its smaller old label to its larger one, so
+    the result has no directed cycle.
+  `Gen.UNIFORM`, `PARENT`, `PATH`, `STAR`, `CATERPILLAR` are the values
+    of `shape` (figure). `UNIFORM`: all $n^(n-2)$ labeled trees are
+    equally likely. `CATERPILLAR`: the path has a random number of
+    vertices in `[1, n]`, and every other vertex is a leaf on a random
+    path vertex. `PARENT`: before the final `mix`, vertex `i > 0` is
+    joined to a random `j < i`. The labels of every shape are random in
+    the end.
 Usage:
   import sys
   g = Gen(int(sys.argv[1]) if len(sys.argv) > 1 else 1)

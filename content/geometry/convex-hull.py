@@ -1,7 +1,7 @@
 """
 Title: Convex hull
 Description: `convex_hull` returns the vertices of the convex hull
-  counter-clockwise, starting from the smallest point (by `x`, then
+  counterclockwise, starting from the smallest point (by `x`, then
   `y`), without collinear points. `in_hull` returns 1 if `p` is
   strictly inside such a hull, 0 if on its boundary and -1 if
   outside. `hull_diameter` returns the farthest pair of points.
@@ -10,6 +10,23 @@ Precondition: `in_hull` and `hull_diameter` take a hull as returned
   integers.
 Time: $O(n log n)$ for the hull, $O(log n)$ per `in_hull` query,
   $O(n)$ for `hull_diameter`.
+Interface:
+  `convex_hull(pts)` takes a list of `(x, y)` tuples in any order,
+    duplicates allowed, and returns a new list: the corners of their
+    convex hull counterclockwise, starting from the smallest point
+    (by `x`, then `y`). No point is repeated and no three are
+    collinear: points in the middle of a hull edge are left out.
+    Fewer than three corners: `[]` for no points, one point if all
+    are equal, the two ends if all are collinear. With an extra
+    field, `(x, y, i)`, the corners keep it; but if all points
+    share one `(x, y)`, two tuples with different `i` come back.
+  `in_hull(h, p)` takes `h` as returned by `convex_hull` (any size)
+    and returns 1 if `p` is strictly inside, 0 if on an edge or a
+    corner, -1 if outside. A 1- or 2-point `h` has no inside: 0 on
+    the point or segment, else -1. Always -1 for an empty `h`.
+  `hull_diameter(h)` returns `(a, b)`, two corners of `h` at the
+    largest distance between any two of the points; `a == b` if `h`
+    is a single point. `h` as returned by `convex_hull`, not empty.
 Usage:
   h = convex_hull(pts)  # 1 or 2 points if degenerate
   where = in_hull(h, p)  # 1 in, 0 edge, -1 out
@@ -41,8 +58,7 @@ Notes: The answer only ever involves hull vertices when the
   then `y`, without duplicates, can skip the sort (each chain is
   $O(n)$); sorted by `x` alone is not enough.
 Uses: geometry/lines
-Source: kactl ConvexHull, PointInsideHull, HullDiameter (CC0);
-  UCup S4-S5 Training Packet 20.
+Source: kactl ConvexHull, PointInsideHull, HullDiameter (CC0).
 Status: stress-tested against brute force
 """
 

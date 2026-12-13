@@ -1,14 +1,41 @@
 /**
  * Title: Segment tree
- * Description: Bottom-up point assign, range query over a monoid.
- *   The largest `r` with `pred(query(l, r))` true is
- *   `max_right(l, pred)`, and the smallest such `l` is
- *   `min_left(r, pred)`.
- * Precondition: 0-indexed, half-open ranges. `op` need not be
- *   commutative (left operand is the left part). `pred(e)` is true
- *   and `pred` is monotone: once false for a range, false for
- *   every range containing it.
+ * Description: Update one element or combine a range from left
+ *   to right. `max_right(l, pred)` extends a range to the right
+ *   from `l` while `pred` holds. `min_left(r, pred)` extends it
+ *   to the left from `r`.
+ * Precondition: Use zero-based indices and half-open ranges.
+ *   `op` is associative with identity `e`. Order matters for
+ *   noncommutative operations. `pred(e)` must be true. Once
+ *   `pred` fails, extending in the search direction must keep
+ *   it false.
  * Time: $O(n)$ build, $O(log n)$ per operation.
+ * Interface:
+ *   `SegTree st(a)` builds from `vector<T> a` with leaf `i` = `a[i]`,
+ *     $n >= 0$. `SegTree st(n)` makes `n` leaves equal to `e`.
+ *   `T op(T a, T b)` is a member you edit, like `T` and `e`. `a` is
+ *     the summary of a range and `b` of the range just right of it;
+ *     return the summary of both together. It must be associative,
+ *     with `op(a, e) = op(e, a) = a`. As printed: `ll`, sum, `e = 0`.
+ *   `st.set(i, v)` assigns `a[i] = v` for `0 <= i < n`. `st.get(i)`
+ *     returns `a[i]`.
+ *   `st.query(l, r)` returns `op(a[l], ..., a[r-1])`, combined from
+ *     left to right, for `0 <= l <= r <= n`; `e` when `l == r`.
+ *     `st.query_all()` is `query(0, n)`.
+ *   `st.max_right(l, pred)` returns the largest `r` in `[l, n]` with
+ *     `pred(query(l, r))` true, for `0 <= l <= n`. So `a[r]` is the
+ *     first element that makes `pred` fail, and `r = n` if none does.
+ *   `st.min_left(r, pred)` returns the smallest `l` in `[0, r]` with
+ *     `pred(query(l, r))` true, for `0 <= r <= n`. So `a[l-1]` is the
+ *     first element, going left, that makes `pred` fail, and `l = 0`
+ *     if none does.
+ *   `bool pred(T s)` is called $O(log n)$ times with `query` of a
+ *     candidate range; return true while the range may grow. It must
+ *     be true for `e`, and once false it must stay false as the range
+ *     grows.
+ *   `st.t` is the tree: root `t[1]`, children of `v` are `2v` and
+ *     `2v + 1`, leaf `i` is `t[st.size + i]`. `st.size` is the smallest
+ *     power of two `>= max(n, 1)`; leaves `n..size-1` hold `e`.
  * Usage:
  *   SegTree st(a); // or SegTree st(n): all leaves e
  *   st.set(i, 5); st.get(i); st.query(l, r); st.query_all();
@@ -18,6 +45,12 @@
  *   first index `>= l` with `a[i] >= x`. A struct node needs `e` as
  *   a `constexpr` aggregate.
  * Example:
+ *   SegTree st(vector<ll>{3, 1, 4, 1, 5, 9}); // sums
+ *   st.query(1, 6); // 20 = 1 + 4 + 1 + 5 + 9
+ *   // The longest range from l = 1 with sum <= 6 is [1, 4):
+ *   st.max_right(1, [](ll s) { return s <= 6; }); // 4
+ *   // The longest range ending at r = 5 with sum <= 6 is [3, 5):
+ *   st.min_left(5, [](ll s) { return s <= 6; }); // 3
  *   // Point set range composite: f(x) = (b x + c) % MOD,
  *   // op(f, g) = "f, then g" (non-commutative).
  *   struct T { ll b, c; };
@@ -27,6 +60,8 @@
  *   }
  *   // f = st.query(l, r) applies maps l..r-1 in order:
  *   // T f = st.query(l, r); ll y = (f.b * x + f.c) % MOD;
+ *   // Leaves {2, 1}, {3, 0}, {1, 5}: query(0, 3) maps x = 10
+ *   // to (2 * 10 + 1) * 3 + 5 = 68.
  * Notes: Think of it when a problem has point updates and range
  *   questions about any associative summary, or asks for "the first
  *   position after `l` where ...": `max_right` walks down the tree

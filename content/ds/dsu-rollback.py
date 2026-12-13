@@ -7,6 +7,22 @@ Precondition: Elements are `0..n-1`. Rollbacks are nested: `t`
   comes from an earlier `time()` not yet rolled past.
 Time: $O(log n)$ per `find`/`join`, $O(1)$ amortized per undone
   join.
+Interface:
+  `d = RollbackDSU(n)` starts with the `n` sets `{0}`, ...,
+    `{n-1}`.
+  `d.find(x)`, `d.size(x)` and `d.join(a, b)` are those of the
+    plain DSU: `join` returns `True` if it merged two sets and
+    `False`, changing nothing, otherwise. There is no `same`; compare
+    `find(a) == find(b)`.
+  `d.time()` returns a checkpoint for the current state: 0 at the
+    start, and 1 larger after each join that merged.
+  `d.rollback(t)` restores the state in which `time()` returned
+    `t`, undoing every join made since. Needs `t <= time()`;
+    checkpoints larger than `t` can no longer be used.
+  `d.parent[x]` is the parent of `x`, and `x` itself for a
+    representative. `d.sizes[r]` is the size of the set only when
+    `r` is a representative. `d.history` lists, for each join, the
+    representative that got a parent.
 Usage:
   d = RollbackDSU(n)
   t = d.time()
@@ -17,14 +33,16 @@ Tweak: Components: `n - time()`. Other state (a parity bit,
   `rollback`, in reverse order.
 Example:
   >>> d = RollbackDSU(4)
-  >>> d.join(0, 1); t = d.time(); d.join(2, 3); d.join(1, 3)
-  True
-  True
-  True
-  >>> d.size(0), t, d.time()
-  (4, 1, 3)
-  >>> d.rollback(t); d.find(2) == d.find(0), d.size(0), d.size(3)
-  (False, 2, 1)
+  >>> d.join(0, 1), d.time()
+  (True, 1)
+  >>> t = d.time()
+  >>> d.join(2, 3), d.join(1, 3), d.join(0, 2), d.time()
+  (True, True, False, 3)
+  >>> d.size(0), 4 - d.time()  # one set of 4
+  (4, 1)
+  >>> d.rollback(t)  # back to {0, 1}, {2}, {3}
+  >>> d.find(2) == d.find(0), d.size(0), d.size(3), d.time()
+  (False, 2, 1, 1)
 Notes: Use it whenever a search or divide and conquer must undo
   unions: offline dynamic connectivity (segment tree over time),
   Mo's algorithm with rollback, or trying an edge set and then

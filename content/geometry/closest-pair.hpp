@@ -5,6 +5,12 @@
  *   (distance 0). Exact for `P<ll>` with $|x|, |y| <= 10^9$:
  *   squared distances stay below $8 dot 10^18$.
  * Time: $O(n log n)$.
+ * Interface:
+ *   `closest_pair(v)` returns `{a, b}`: the coordinates of two points
+ *     taken from different positions of `v` whose Euclidean distance
+ *     is the smallest. Ties between pairs, and the order of `a` and
+ *     `b`, are resolved arbitrarily. `T` may be `ll` or floating. `v`
+ *     is not changed.
  * Usage:
  *   auto [a, b] = closest_pair(pts); ll d2 = (a - b).dist2();
  * Tweak: For indices, find `a` in the input, then `b` at another
@@ -17,7 +23,7 @@
  *   auto [a, b] = closest_pair(pts);
  *   printf("%lld\n", (a - b).dist2());
  * Notes: "Minimum distance between any two" of $10^5$ or more
- *   points, or "minimise $(i - j)^2 + g(i, j)^2$" (a distance in
+ *   points, or "minimize $(i - j)^2 + g(i, j)^2$" (a distance in
  *   disguise), call for this. Manhattan distance becomes the
  *   $L_oo$ distance $max(|Delta x|, |Delta y|)$ of the points
  *   $(x + y, x - y)$: measure that instead of `dist2`, use `best`

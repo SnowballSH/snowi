@@ -11,6 +11,23 @@ Time: $O(n log V)$ build and $O(log V)$ per query, where $V$ is
   the largest value plus one. At $n = 2 dot 10^5$, $V = 10^9$:
   build 0.3 s, $2 dot 10^5$ `kth` about 1 s (random memory access
   dominates). Memory: $n log V$ list slots of 8 bytes.
+Interface:
+  `WaveletMatrix(a)` reads a list `a` of ints `>= 0` (of any size)
+    and any length `n >= 0`; `a` itself is not changed. The
+    structure is fixed from then on. Every range below is
+    positions `[l, r)` with `0 <= l <= r <= n`.
+  `wm.kth(l, r, k)` returns `sorted(a[l:r])[k]`: the minimum for
+    `k = 0`, the maximum for `k = r - l - 1`. Needs
+    `0 <= k < r - l`. The result is a value of the array, not a
+    position.
+  `wm.count_less(l, r, x)` returns the number of `i` in `[l, r)` with
+    `a[i] < x`. Any int is allowed as `x`: the result is 0 for
+    `x <= 0` and `r - l` for `x` above the maximum.
+  `wm.count(l, r, lo, hi)` returns the number of `i` in `[l, r)` with
+    `lo <= a[i] < hi`, and 0 when `lo >= hi`.
+  `wm.rank(x, r)` returns the number of `i` in `[0, r)` with
+    `a[i] == x`, and 0 for an `x` that never occurs. The copies of
+    `x` in `[l, r)` are `rank(x, r) - rank(x, l)`.
 Usage:
   wm = WaveletMatrix(a)
   v = wm.kth(l, r, k)  # k-th smallest of a[l:r]

@@ -8,6 +8,13 @@ Precondition: 0-indexed adjacency lists, each edge in both `g[u]`
 Time: $O(n^3)$, at most one search per vertex; far faster in
   practice: about a second for a random graph with $n = 10^5$,
   $m = 2 dot 10^5$, about 0.2 s for paths and random trees.
+Interface:
+  `general_matching(g)` takes a list `g` of `n` lists, `g[v]` listing
+    the neighbors of `v`, and does not change it. Returns `(k, mate)`:
+    `k` is the largest number of edges no two of which share a vertex,
+    and `mate` (length `n`) is one such choice: `mate[v]` is the vertex
+    paired with `v`, so `mate[mate[v]] == v`, or -1. Exactly `2 * k`
+    entries are not -1. `n = 0` gives `(0, [])`.
 Usage:
   g = [[] for _ in range(n)]
   g[u].append(v); g[v].append(u)
@@ -17,7 +24,7 @@ Example:
   >>> general_matching(tri)  # triangle 0 1 2, path 2 3 4 5
   (3, [1, 0, 3, 2, 5, 4])
   >>> # Players alternately move a token to an unvisited
-  >>> # neighbour; whoever cannot move loses. The first player
+  >>> # neighbor; whoever cannot move loses. The first player
   >>> # wins from s iff every maximum matching covers s.
   >>> g = [[1], [0, 2], [1]]  # path 0 - 1 - 2
   >>> k = general_matching(g)[0]

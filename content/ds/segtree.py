@@ -1,14 +1,41 @@
 """
 Title: Segment tree
-Description: Bottom-up point assign, range query over a monoid.
-  The largest `r` with `pred(query(l, r))` true is
-  `max_right(l, pred)`, and the smallest such `l` is
-  `min_left(r, pred)`.
-Precondition: 0-indexed, half-open ranges. `op` need not be
-  commutative (left operand is the left part). `pred(e)` is true
-  and `pred` is monotone: once false for a range, false for
-  every range containing it.
+Description: Update one element or combine a range from left
+  to right. `max_right(l, pred)` extends a range to the right
+  from `l` while `pred` holds. `min_left(r, pred)` extends it
+  to the left from `r`.
+Precondition: Use zero-based indices and half-open ranges.
+  `op` is associative with identity `e`. Order matters for
+  noncommutative operations. `pred(e)` must be true. Once
+  `pred` fails, extending in the search direction must keep
+  it false.
 Time: $O(n)$ build, $O(log n)$ per operation.
+Interface:
+  `st = SegTree(values, op, e)` builds from the list `values` with
+    leaf `i` = `values[i]`, $n >= 0$. Below, `a` is the current
+    array.
+  `op(a, b)` takes the summary `a` of a range and `b` of the range
+    just right of it, and returns the summary of both together.
+    It must be associative, with `op(a, e) == op(e, a) == a`.
+  `st.set(i, v)` assigns `a[i] = v` for `0 <= i < n`. `st.get(i)`
+    returns `a[i]`.
+  `st.query(l, r)` returns `op(a[l], ..., a[r-1])`, combined from
+    left to right, for `0 <= l <= r <= n`; `e` when `l == r`.
+    `st.query_all()` is `query(0, n)`.
+  `st.max_right(l, pred)` returns the largest `r` in `[l, n]` with
+    `pred(query(l, r))` true, for `0 <= l <= n`. So `a[r]` is the
+    first element that makes `pred` fail, and `r = n` if none does.
+  `st.min_left(r, pred)` returns the smallest `l` in `[0, r]` with
+    `pred(query(l, r))` true, for `0 <= r <= n`. So `a[l-1]` is the
+    first element, going left, that makes `pred` fail, and `l = 0`
+    if none does.
+  `pred(s)` is called $O(log n)$ times with `query` of a
+    candidate range; return true while the range may grow. It must
+    be true for `e`, and once false it must stay false as the range
+    grows.
+  `st.t` is the tree: root `t[1]`, children of `v` are `2v` and
+    `2v + 1`, leaf `i` is `t[st.size + i]`. `st.size` is the smallest
+    power of two `>= max(n, 1)`; leaves `n..size-1` hold `e`.
 Usage:
   st = SegTree(a, add, 0)  # from operator import add
   st.set(i, 5); st.get(i); st.query(l, r); st.query_all()
@@ -20,6 +47,14 @@ Tweak: Max: `SegTree(a, max, -INF)`; then
   `set`/`query` (30%); pack pairs as `(x << 20) + y` below $2^63$
   (tuple nodes are 3 times slower).
 Example:
+  >>> from operator import add
+  >>> st = SegTree([3, 1, 4, 1, 5, 9], add, 0)
+  >>> st.query(1, 6), st.query(2, 2)  # 1 + 4 + 1 + 5 + 9; e
+  (20, 0)
+  >>> st.max_right(1, lambda s: s <= 6)  # [1, 4) has sum 6
+  4
+  >>> st.min_left(5, lambda s: s <= 6)  # [3, 5) has sum 6
+  3
   >>> st = SegTree([3, 1, 4, 1, 5], max, -1)
   >>> st.query(1, 4), st.query_all()
   (4, 5)

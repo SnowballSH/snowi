@@ -1,18 +1,26 @@
 /**
  * Title: Minkowski sum
  * Description: Returns the Minkowski sum $A + B = {a + b}$ of two
- *   convex polygons, counter-clockwise from its smallest point (by
+ *   convex polygons, counterclockwise from its smallest point (by
  *   `x`, then `y`).
- * Precondition: `a`, `b` non-empty, convex, counter-clockwise and
+ * Precondition: `a`, `b` non-empty, convex, counterclockwise and
  *   without collinear vertices, as from `convex_hull` (one or two
  *   points are fine). The sum is then the same kind of polygon,
  *   with at most $n + m$ vertices. Exact for `P<ll>` with
  *   $|x|, |y| <= 10^9$; the sum's coordinates reach $2 dot 10^9$.
  * Time: $O(n + m)$.
+ * Interface:
+ *   `minkowski(a, b)` returns the polygon of all sums `p + q` with `p`
+ *     in polygon `a` and `q` in polygon `b` (insides included). Each of
+ *     `a`, `b` lists the corners of a convex polygon counterclockwise,
+ *     starting anywhere, first not repeated; a single point or the two
+ *     ends of a segment also work. The result has the same form and
+ *     starts at its smallest corner (by `x`, then `y`): no repeated
+ *     point, no three collinear. `a` and `b` are not changed.
  * Usage:
- *   vector<P<ll>> s = minkowski(a, b);
+ *   vector<P<ll>> s = minkowski(a, b); // counterclockwise
  * Tweak: $A - B$: negate the points of `b` first (`p * -1`, a half
- *   turn keeps the order counter-clockwise). Sum of $k$ polygons:
+ *   turn keeps the order counterclockwise). Sum of $k$ polygons:
  *   sum them in pairs, or merge all edges by angle at once.
  * Example:
  *   // Do convex polygons A and B + t meet? Iff t is in A - B.
@@ -26,7 +34,7 @@
  *   rep(i, 0, sz(f)) dist = min(dist,
  *       seg_dist(f[i], f[(i + 1) % sz(f)], P<double>{}));
  * Notes: The extreme point of $A + B$ in a direction is the sum
- *   of the extreme points of $A$ and $B$, so "maximise a linear
+ *   of the extreme points of $A$ and $B$, so "maximize a linear
  *   function of $a + b$" is one query on the sum. The translations
  *   $t$ for which $A$ and $B + t$ overlap form $A - B$ (collision
  *   checks, free space of a moving robot); the distance between
@@ -38,8 +46,7 @@
  *   `in_hull` on a sum use `P<__int128>`, or input coordinates up
  *   to $5 dot 10^8$. Reverse clockwise input first; the merge
  *   itself starts both polygons at their smallest point.
- * Source: UCup S4-S5 Training Packet 20; cp-algorithms Minkowski
- *   sum (idea).
+ * Source: cp-algorithms Minkowski sum (idea).
  * Status: stress-tested against brute force
  */
 #pragma once

@@ -2,7 +2,7 @@
 
 #full[
 A matroid is a "can these coexist?" rule for which greedy by weight
-is always optimal. Recognise one, and Kruskal's proof covers your
+is always optimal. Recognize one, and Kruskal's proof covers your
 greedy; with two such rules at once, use matroid intersection.
 
 === Definitions
@@ -54,7 +54,7 @@ greedy; with two such rules at once, use matroid intersection.
   table.header[*Matroid*][*Independent sets*][*Test*],
   ..if variant.get() == "full" {(
     [uniform], [at most $k$ elements], [count],
-    [partition], [at most $c_j$ of colour $j$], [counts],
+    [partition], [at most $c_j$ of color $j$], [counts],
     [graphic], [forests], [DSU],
     [linear], [independent vectors], [Gaussian elimination],
   )} else {()},
@@ -64,16 +64,9 @@ greedy; with two such rules at once, use matroid intersection.
 )
 #full[
 - Scheduling is transversal (job $i$ fits slots $1, dots, d_i$), and
-  for prefix neighbourhoods Hall's condition is the prefix test.
+  for prefix neighborhoods Hall's condition is the prefix test.
   Most profit: by deadline, push profits into a min-heap and pop
   the cheapest whenever it holds more jobs than the deadline.
-- Lower bounds "at least $c_j$ chosen among the first $p_j$" with
-  $N$ chosen in all (caps on the unchosen prefixes: a matroid).
-  Heaviest choice: sweep, push each weight into a max-heap, at
-  $p_j$ pop maxima until $c_j$ are chosen, and at the end until $N$
-  are. The openings of a
-  bracket sequence of length $2n$ are exactly the $n$-sets with at
-  least $i$ among the first $2i - 1$ positions.
 ]
 - Not matroids: matchings as edge sets (even bipartite),
   knapsack, paths, independent sets of a graph ("no two adjacent").
@@ -88,6 +81,28 @@ $M_1$ and $M_2$ on the same ground set. $S$ grows by one per round:
   sinks: $y$ with $S + y$ independent in $M_2$.
 - Take a *shortest* path from a source to a sink (BFS) and flip
   membership along it. No path means $S$ is maximum.
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  220pt,
+  66pt,
+  arrow((20pt, 26pt), (65pt, 26pt), gap: 6pt),
+  arrow((65pt, 26pt), (110pt, 26pt), gap: 6pt),
+  arrow((110pt, 26pt), (155pt, 26pt), gap: 6pt),
+  arrow((155pt, 26pt), (200pt, 26pt), gap: 6pt),
+  node(20pt, 26pt, [$y_1$]),
+  square-node(65pt, 26pt, [$x_1$], fill: tint),
+  node(110pt, 26pt, [$y_2$]),
+  square-node(155pt, 26pt, [$x_2$], fill: tint),
+  node(200pt, 26pt, [$y_3$]),
+  tag(42pt, 19pt, [$M_2$]), tag(87pt, 19pt, [$M_1$]), tag(132pt, 19pt, [$M_2$]), tag(177pt, 19pt, [$M_1$]),
+  tag(30pt, 8pt, [source: $S + y_1$ in $M_1$], fill: soft, width: 80pt),
+  tag(190pt, 8pt, [sink: $S + y_3$ in $M_2$], fill: soft, width: 80pt),
+  tag(110pt, 41pt, [For $x in S$ (square), $y in.not S$ (circle), test $S - x + y$.],  fill: soft, width: 220pt),
+  tag(110pt, 50pt, [If independent in $M_1$, draw $x -> y$. In $M_2$, draw $y -> x$.], fill: soft, width: 220pt),
+  tag(110pt, 60pt, [Flip this shortest path: remove $x_1,x_2$ and add $y_1,y_2,y_3$.], fill: soft, width: 220pt),
+)
+]
 - At most $r + 1$ rounds of $O(r n)$ oracle calls: $O(r^2 n)$ calls
   for $n = |E|$ and answer size $r$.
 - Edmonds: $max |S| = min_(A subset.eq E) (r_1 (A) + r_2 (E without A))$.
@@ -98,17 +113,17 @@ $M_1$ and $M_2$ on the same ground set. $S$ grows by one per round:
   weight is concave in $k$.
 - Fast exchange tests. Graphic: $S - x + y$ is a forest iff $S + y$
   is, or $x$ lies on the path in $S$ between the ends of $y$.
-  Partition: $y$'s colour has room, or $x$ has $y$'s colour.
+  Partition: $y$'s color has room, or $x$ has $y$'s color.
   Linear: $S + y$ is independent, or $x$ has a nonzero coefficient
   when $y$ is written in terms of $S$.#full[ Transversal (the right
   vertices matched by a matching $M$ of $S$): search from $y$ to
-  its left neighbours, from each matched one to its partner in
+  its left neighbors, from each matched one to its partner in
   $M$, and on; $S + y$ is independent iff the search reaches a
   free left vertex, and otherwise $S - x + y$ is iff it reaches
   $x$. Scheduling: the slack tree in _Designing a segment tree
   node_.]
 - Pairs: bipartite matching (one partition per side); rainbow or
-  colour-capped spanning forest (graphic, colours); spanning
+  color-capped spanning forest (graphic, colors); spanning
   arborescence (graphic, in-degree $<= 1$ and 0 at the root); a
   common forest of two graphs on the same edges; edges whose
   removal keeps two graphs connected (two cographic). Three
@@ -204,7 +219,7 @@ of the $M_j$ against "each $e$ used at most once".
 === Recognition
 - "Choose a subset of largest weight with no cycle / independent
   vectors / all matchable / all on time / at most $c_j$ per
-  colour": sort and run the greedy.
+  color": sort and run the greedy.
 - A heap greedy you cannot prove ("keep the best, throw out the
   cheapest when overfull"): check the exchange property (3).
 - Many queries "rank, largest XOR or forest size of the elements

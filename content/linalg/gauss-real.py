@@ -1,12 +1,31 @@
 """
 Title: Gaussian elimination (real)
-Description: Row-reduce a real matrix, solve `a * x = b`, or
-  compute a determinant. Uses partial pivoting.
-Precondition: `a` is `n x m`. For `solve_real`, give `b` length
-  `n` and pass `m` explicitly. For `det_real`, use a square matrix.
-  A pivot of magnitude at most `eps` counts as zero.
+Description: Gaussian elimination with partial pivoting for
+  real matrices. `solve_real` classifies the system and returns
+  the status and a solution, or `(0, None)` if inconsistent.
+Precondition: `a` is `n x m` and `b` has length `n`. `det_real`
+  needs a square matrix. A pivot of magnitude at most `eps` counts
+  as zero.
 Time: $O(n m min(n, m))$; in PyPy $n = m = 300$ takes about 0.25 s,
   $n = m = 500$ about 1 s.
+Interface:
+  `gauss_real(a, m, eps=1e-9)` reduces `a`, a list of `n` rows
+    (lists of floats) with at least `m` entries each, to reduced row
+    echelon form in place, with pivots only in the first `m` columns;
+    later columns are carried along. Returns `(piv, d)`: `piv` lists
+    the pivot columns in increasing order, `len(piv)` is the rank,
+    and row `i` has its leading 1 in column `piv[i]`. A column gets no
+    pivot when all its candidates are at most `eps` in absolute value;
+    such entries stay in `a` as tiny nonzero values. `d` is 0 if the
+    rank is below `n`; for a square `a` with `m = n` it is $det a$.
+  `det_real(a, eps=1e-9)` returns $det a$ for a square `a`: 0 when
+    some pivot is at most `eps`, and 1 for `[]`. `a` is not changed.
+  `solve_real(a, b, m, eps=1e-9)` solves the `n = len(a)` equations
+    `a * x = b` in `m` unknowns and returns `(k, x)`. `k` is 0 if
+    there is no solution (then `x` is `None`), 1 if there is exactly
+    one, and 2 if there are infinitely many. For 1 and 2, `x` is a
+    solution as a list of `m` values, with every free (non-pivot)
+    unknown set to 0. `a` and `b` are not changed.
 Usage:
   k, x = solve_real(a, b, m)  # k: 0 none, 1 unique, 2 many
   d = det_real(a)
@@ -21,13 +40,16 @@ Example:
   (1, [1.0, 2.0])
   >>> solve_real([[1.0, 1.0], [2.0, 2.0]], [1.0, 2.0], 2)
   (2, [1.0, 0.0])
-  >>> solve_real([[1.0, 1.0], [2.0, 2.0]], [1.0, 3.0], 2)[0]
-  0
+  >>> solve_real([[1.0, 1.0], [2.0, 2.0]], [1.0, 3.0], 2)
+  (0, None)
   >>> det_real([[1.0, 2.0], [3.0, 4.0]])
   -2.0
+  >>> a = [[0.0, 2.0, 4.0], [1.0, 1.0, 1.0]]
+  >>> gauss_real(a, 2)[0], a  # column 2 is carried along
+  ([0, 1], [[1.0, 0.0, -1.0], [0.0, 1.0, 2.0]])
   >>> # Random walk on 0..3, reflecting at 0: expected steps to
   >>> # reach 3. E_3 = 0, else E_v = 1 + average of E_w over the
-  >>> # neighbours w. The system has cycles, so no plain DP.
+  >>> # neighbors w. The system has cycles, so no plain DP.
   >>> n = 4
   >>> a = [[float(i == j) for j in range(n)] for i in range(n)]
   >>> b = [1.0] * (n - 1) + [0.0]

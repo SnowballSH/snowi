@@ -8,6 +8,17 @@ Precondition: Undirected edges `(u, v, c)`, 0-indexed, `c >= 0`;
   parallel edges and self-loops are fine.
 Time: $n - 1$ max flows; PyPy takes about 0.5 s for $n = 500$,
   $m = 5000$.
+Interface:
+  `gomory_hu(n, edges)` takes the vertex count and a list `edges` with
+    one `(u, v, c)` per undirected edge of capacity `c`. Returns a
+    list `tree` of `n - 1` tuples (empty for `n <= 1`):
+    `tree[v - 1] = (v, p, w)` for `v = 1..n-1` is the tree edge from
+    `v` to its parent `p` in the tree rooted at 0, and `w` is the
+    minimum cut between `v` and `p` in the graph. For any `u != v` the
+    minimum cut between them is the smallest `w` on the tree path from
+    `u` to `v`, 0 if the graph does not connect them. Deleting the tree
+    edge `(v, p, w)` leaves two components; the graph edges between
+    them weigh `w` in total.
 Usage:
   tree = gomory_hu(n, edges)  # edges: (u, v, capacity)
   for u, v, w in tree: ...  # w = min cut between u and v
@@ -15,13 +26,13 @@ Tweak: The tree is rooted at 0: `tree[v - 1]` holds `v`, its
   parent and the cut, ready for binary lifting of path minima.
 Uses: flow/dinic
 Example:
-  >>> # A square 0-1-2-3 with a light diagonal 1-3
+  >>> # The figure: a square 0-1-2-3 with the diagonal 1-3.
   >>> e = [(0, 1, 3), (1, 2, 2), (2, 3, 4), (3, 0, 1), (1, 3, 1)]
   >>> tree = gomory_hu(4, e)
   >>> tree  # the path 0 -4- 1 -4- 2 -6- 3
   [(1, 0, 4), (2, 1, 4), (3, 2, 6)]
-  >>> # 1 and 3: lightest edge on 1-2-3 is 4; the edge (2, 1)
-  >>> # splits {0, 1} from {2, 3}: 1 + 2 + 1 = 4.
+  >>> # Min cut between 1 and 3: min(4, 6) = 4. Deleting (2, 1, 4)
+  >>> # gives the sides {0, 1} and {2, 3}: 2 + 1 + 1 = 4.
   >>> # Sum of the minimum cut over all pairs: join tree edges
   >>> # heaviest first; sets of sizes a and b give a * b pairs.
   >>> comp, total = list(range(4)), 0

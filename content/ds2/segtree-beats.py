@@ -13,6 +13,20 @@ Time: $O((n + q) log^2 n)$ amortized with range add, and
   $2 dot 10^5$ (C++: 0.06 s to 0.6 s). The JIT setting in Tweak
   cuts the mixes to 1.1 s, 1.8 s and 7.8 s; beyond $5 dot 10^4$
   mixed operations use C++.
+Interface:
+  `Beats(a)` builds from a list of ints `a` of any length `n >= 0`.
+    Every range below is `[l, r)` with `0 <= l <= r <= n`; an
+    update with `l == r` does nothing.
+  `st.chmin(l, r, x)` sets `a[i] = min(a[i], x)` for `l <= i < r`:
+    values above `x` become `x`.
+  `st.chmax(l, r, x)` sets `a[i] = max(a[i], x)` for `l <= i < r`:
+    values below `x` become `x`.
+  `st.add(l, r, x)` adds `x`, of either sign, to `a[i]` for
+    `l <= i < r`.
+  `st.query(l, r)` returns the tuple `(sum, max, min)` of `a[l:r]`.
+    `Beats.INF` is $2^63 - 1$, and an empty range (`l == r`) gives
+    `(0, -Beats.INF, Beats.INF)`.
+  `st.query(i, i + 1)[0]` is the current `a[i]`.
 Usage:
   st = Beats(a)
   st.chmin(l, r, x); st.chmax(l, r, x); st.add(l, r, x)

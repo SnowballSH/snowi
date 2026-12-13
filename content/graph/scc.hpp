@@ -11,8 +11,17 @@
  * Precondition: `adj[u]` lists the heads of the edges leaving `u`;
  *   vertices 0-indexed. Self-loops and parallel edges are fine.
  * Time: $O(n + m)$; no recursion, fine for $n = 10^6$.
+ * Interface:
+ *   `auto [comp, k] = scc(adj)` returns a `pair<vi, int>`. `adj[u]` lists the
+ *     `v` of the edges `u -> v`, vertices `0..n-1`; it is not changed.
+ *   `k` is the number of strongly connected components.
+ *   `comp[v]` in `[0, k)` is the component of `v`: `comp[u] == comp[v]` iff
+ *     `u` reaches `v` and `v` reaches `u`. Every edge `u -> v` has `comp[u]
+ *     >= comp[v]`. So no edge leaves component 0, a component is numbered
+ *     after everything it can reach, and `k-1, ..., 0` is a topological order
+ *     of the components.
  * Usage:
- *   auto [comp, k] = scc(adj);
+ *   auto [comp, k] = scc(adj); // comp[v] in [0, k)
  * Example:
  *   // Condensation DAG, edges deduplicated.
  *   auto [comp, k] = scc(adj);
@@ -28,9 +37,10 @@
  *   "can return to", "cycles can be traversed many times" (collapse
  *   each component, then DP on the DAG: e.g. maximum total value
  *   collected on a walk), or for 2-SAT. A vertex reachable from
- *   all others exists iff the condensation has exactly one sink. In the DP, process components in
- *   increasing id for "what can be reached from here" and in
- *   decreasing id for "what reaches here".
+ *   all others exists iff the condensation has exactly one sink.
+ *   In the DP, process components in increasing id for "what can
+ *   be reached from here" and in decreasing id for "what reaches
+ *   here".
  * Source: kactl SCC (CC0), made iterative.
  * Status: stress-tested against brute-force reachability
  */

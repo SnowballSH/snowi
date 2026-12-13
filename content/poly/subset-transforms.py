@@ -1,35 +1,68 @@
 """
 Title: Subset transforms
-Description: On arrays indexed by masks, `bit_transform` with `"|"`
-  gives subset sums $sum_(T subset.eq S) a_T$ (zeta; `inv`:
-  Möbius), `"&"` superset sums, `"^"` Walsh-Hadamard
+Description: On lists indexed by masks, `bit_transform(a, op, inv)`
+  replaces `a[S]`: `"|"` by the subset sum
+  $sum_(T subset.eq S) a_T$ (zeta; `inv`: Möbius), `"&"` by the
+  superset sum, `"^"` by Walsh-Hadamard
   $sum_T (-1)^(|S inter T|) a_T$. `bit_conv`: $c_S = sum a_i b_j$
   over `i op j == S`; `subset_conv` only over disjoint `i`, `j`.
 Precondition: `a` and `b` have the same length $2^n$ (pad with
-  zeros), entries in `[0, MOD)`; results are modulo `MOD`.
+  zeros), entries in `[0, MOD)`; results mod `MOD`.
 Time: $O(n 2^n)$ for the transforms and `bit_conv`, 0.1 to 0.2 s
   per transform at $n = 20$. $O(n^2 2^n)$ for `subset_conv`: 1.7 s
   at $n = 18$, but 7 s and 450 MB at $n = 20$ (C++: 1 s).
+Interface:
+  `bit_transform(a, op, inv=False)` overwrites the list `a` and
+    returns nothing. An index is a bitmask: bit `i` of `S` is set
+    when element `i` is in the set, and `len(a)` $= 2^n$. With
+    `inv` false the new `a[S]` is, for `op = "|"`,
+    $sum_(T subset.eq S) a_T$ (zeta: the sum over submasks); for
+    `"&"`, $sum_(T supset.eq S) a_T$ (the sum over supermasks); for
+    `"^"`, $sum_T (-1)^(|S inter T|) a_T$ (Walsh-Hadamard, not
+    normalized).
+  `bit_transform(a, op, True)` is the exact inverse of the same
+    `op`. `"|"` gives $sum_(T subset.eq S) (-1)^(|S| - |T|) a_T$
+    (Möbius), `"&"` gives $sum_(T supset.eq S) (-1)^(|T| - |S|) a_T$,
+    and `"^"` gives the forward sum divided by $2^n$. Every result
+    is reduced into `[0, MOD)`.
+  `bit_conv(a, b, op)` returns a new list `c` of the same length with
+    $c_S = sum a_i b_j$ mod `MOD` over all pairs with `i op j == S`.
+    As sets: `"|"` is $c_S = sum_(A union B = S) a_A b_B$, `"&"` is
+    $sum_(A inter B = S)$, and `"^"` is the sum over pairs whose
+    symmetric difference is `S`.
+  `subset_conv(a, b)` returns a new list `c` with
+    $c_S = sum_(T subset.eq S) a_T b_(S without T)$ mod `MOD`: the
+    pairs with $A union B = S$ and $A inter B = emptyset$.
+  `bit_conv` and `subset_conv` do not change `a` or `b`.
 Usage:
   bit_transform(a, "|")  # a[S] = sum of a[T], T in S
   c = bit_conv(a, b, "^")  # c[i ^ j] += a[i] b[j]
   d = subset_conv(a, b)  # i | j = S with i & j = 0
-Tweak: Exact integers without a modulus: replace the last three
-  lines of `bit_transform` by
+Tweak: Without a modulus: replace the last three lines of
+  `bit_transform` by
   `if inv and op == "^": a[:] = [x // n for x in a]` and drop
-  `% MOD` in `bit_conv`. Max, min or OR over subsets instead of a
-  sum: `a[j + s] = max(a[j + s], a[j])` in the `"|"` loop
+  `% MOD` in `bit_conv`. Max, min or OR over subsets:
+  `a[j + s] = max(a[j + s], a[j])` in the `"|"` loop
   (`a[j] = max(a[j], a[j + s])` for `"&"`), delete the last three
   lines, no inverse.
 Uses: numtheory/modpow
 Example:
-  >>> bit_conv([1, 2, 0, 3], [2, 0, 1, 1], "^")
+  >>> a, b = [1, 2, 0, 3], [2, 0, 1, 1]  # masks 00, 01, 10, 11
+  >>> bit_conv(a, b, "^")
   [5, 7, 3, 9]
-  >>> bit_conv([1, 2, 0, 3], [2, 0, 1, 1], "|")
+  >>> bit_conv(a, b, "|")
   [2, 4, 1, 17]
-  >>> subset_conv([1, 2, 0, 3], [2, 0, 1, 1])  # disjoint only
+  >>> subset_conv(a, b)  # disjoint pairs only
   [2, 4, 1, 9]
-  >>> cnt = [1, 1, 1, 1]  # pairs of 2-bit masks by their OR
+  >>> z = a[:]
+  >>> bit_transform(z, "|"); z  # z[3] = 1 + 2 + 0 + 3
+  [1, 3, 1, 6]
+  >>> bit_transform(z, "|", True); z
+  [1, 2, 0, 3]
+  >>> # Pairs of masks whose OR is exactly S; cnt[S] counts the
+  >>> # given masks equal to S. Zeta: masks inside S; square:
+  >>> # pairs inside S; Mobius: pairs with OR exactly S.
+  >>> cnt = [1, 1, 1, 1]
   >>> bit_transform(cnt, "|")
   >>> cnt = [x * x for x in cnt]
   >>> bit_transform(cnt, "|", True); cnt

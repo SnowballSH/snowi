@@ -7,6 +7,15 @@ Description: A Lyndon word is strictly smaller than all its
   `i` for which the rotation `s[i, n) + s[0, i)` is
   lexicographically smallest.
 Time: $O(n)$. PyPy: about 0.1 s for $n = 10^6$.
+Interface:
+  `duval(s)` takes a `str`, `bytes` or list whose values compare with
+    `<`, and returns the increasing list of the start indices of the
+    factors, beginning with 0: factor `j` is `s[st[j]:st[j + 1]]` and
+    the last one ends at `n`. Equal factors are listed one by one. An
+    empty `s` gives `[]`.
+  `min_rotation(s)` takes the same types and returns `r` in $[0, n)$
+    such that `s[r:] + s[:r]` is the smallest rotation; when several
+    starts give it, the smallest `r`. 0 for an empty `s`.
 Usage:
   st = duval(s)  # start of each factor
   suf = st[-1]  # smallest suffix: s[suf:], n >= 1
@@ -42,7 +51,7 @@ Notes: Duval keeps `s[i, j)` as $w^m w'$ with $w$ Lyndon of
   `abac < ac`. Cues: "smallest rotation", "canonical form of a
   necklace", "lexicographically smallest result of a cut",
   "count substrings smaller than all their suffixes".
-Source: Duval (1983); UCup Packet 19.
+Source: Duval (1983).
 Status: stress-tested against brute force
 """
 

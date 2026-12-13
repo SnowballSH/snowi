@@ -5,6 +5,12 @@ Precondition: At least two points, tuples `(x, y, ...)`; extra
   fields ride along, so `(x, y, i)` gives the indices. Equal points
   are allowed (distance 0). Exact for integers.
 Time: $O(n log n)$; under a second for $2 dot 10^5$ points.
+Interface:
+  `closest_pair(pts)` returns `(a, b)`: two tuples taken from
+    different positions of the list `pts` whose Euclidean distance
+    is the smallest. Ties between pairs, and the order of `a` and
+    `b`, are resolved arbitrarily. Coordinates may be ints or
+    floats; only fields 0 and 1 are compared. `pts` is not changed.
 Usage:
   a, b = closest_pair(pts); d2 = dist2(a, b)
 Example:
@@ -18,7 +24,7 @@ Example:
   >>> dist2(p, q)
   2
 Notes: "Minimum distance between any two" of $10^5$ or more
-  points, or "minimise $(i - j)^2 + g(i, j)^2$" (a distance in
+  points, or "minimize $(i - j)^2 + g(i, j)^2$" (a distance in
   disguise), call for this. Manhattan distance becomes the $L_oo$
   distance $max(|Delta x|, |Delta y|)$ of the points
   $(x + y, x - y)$: measure that instead, and compare `best` with

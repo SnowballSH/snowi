@@ -9,6 +9,17 @@ Precondition: `d` is $n times n$; keep the lightest of parallel
   edges. `INF` $> n dot max|w|$, at most $2^62$ to keep PyPy on
   machine ints.
 Time: $O(n^3)$; PyPy needs about 0.3 s for $n = 400$.
+Interface:
+  `floyd_warshall(d, INF)` rewrites the $n times n$ matrix `d` in place and
+    returns `None`; `INF` is the value you use for "no edge". Vertices are
+    `0..n-1`.
+  `d[i][j]` before the call is the weight of the edge `i -> j`, any sign, and
+    `INF` if there is none. The diagonal may hold `INF` or 0; a self-loop
+    there matters only if negative. For an undirected edge set both `d[u][v]`
+    and `d[v][u]`.
+  `d[i][j]` after the call is the smallest total weight of a walk from `i` to
+    `j`. It is `INF` if `i` does not reach `j`, and `-INF` if some walk from
+    `i` to `j` passes a negative cycle. Otherwise `d[i][i]` is 0.
 Usage:
   d = [[INF] * n for _ in range(n)]
   d[u][v] = min(d[u][v], w)
@@ -39,8 +50,8 @@ Example:
 Notes: Use it for $n <= 500$ when many pairs are queried, for
   transitive closure, or when edges are added one at a time
   ($O(n^2)$ per edge while no negative cycle appears, Example). The
-  loop over `k` must be the outermost. Processing vertices `k` in a chosen order
-  (sorted by some value) answers "shortest path using only
+  loop over `k` must be the outermost. Processing vertices `k` in a
+  chosen order (sorted by some value) answers "shortest path using only
   intermediate vertices with value $<= x$" offline. Shortest cycle
   in a directed graph: skip the diagonal reset, then take the
   minimum of `d[i][i]`. Negative cycles make unclamped values grow

@@ -1,16 +1,40 @@
 /**
  * Title: Rerooting
- * Description: `dp[v]` is the value of the whole tree rooted at
- *   `v`. In a rooted subtree, start with `acc = e` and merge
- *   `lift(x, c, v)` for each child `c` with subtree value `x`.
- *   Apply `fin(acc, v)` to get `v`'s subtree value. The arrays
- *   `dn` and `up` store lifted values across an edge. With
- *   `p = par[v]` from root 0, `dn[v]` comes from `v`'s side and
- *   `up[v]` from `p`'s side. Both are `e` at vertex 0.
+ * Description: A tree DP for every root at once. For any root,
+ *   `v`'s subtree has value `fin(acc, v)`, where `acc` merges
+ *   `lift(x, c, v)` over the children `c` of `v` (`x`: the value
+ *   of `c`'s subtree) from `e`. `dp[v]` is the value of the tree
+ *   rooted at `v`. With `p = par[v]` from root 0,
+ *   `dn[v]` is `v`'s side of edge `v`-`p` lifted to `p` and
+ *   `up[v]` is `p`'s side lifted to `v`; both `e` at vertex 0.
  * Precondition: `adj` holds both directions of the $n - 1$ edges of
  *   a tree on vertices `0..n-1`, $n >= 1$. `merge` is associative
  *   and commutative with identity `e`; it needs no inverse.
  * Time: $O(n)$ calls of `merge`, `lift` and `fin`; iterative.
+ * Interface:
+ *   `Reroot<T> rr(adj, e, merge, lift, fin)` runs the whole DP; read
+ *     the results from the four arrays below. `e` is the value of "no
+ *     children yet".
+ *   `T merge(T a, T b)` combines what two neighbors contribute to the
+ *     same vertex. Associative and commutative, `merge(e, a) = a`.
+ *   `T lift(T x, int u, int v)` crosses the edge from `u` to `v`: `x`
+ *     is the finished value of the part of the tree on `u`'s side, and
+ *     the result is what that part contributes to `v` (a depth grows by
+ *     1, an edge weight is added). Called once per directed edge.
+ *   `T fin(T acc, int v)` adds the vertex itself: `acc` is the merge of
+ *     everything lifted into `v`, and the result is the finished value of
+ *     `v` with those parts hanging below it (count `v`, add its weight).
+ *   `rr.dp[v]` is the value of the whole tree rooted at `v`:
+ *     `fin(acc, v)` with `acc` merged over every neighbor's side. To
+ *     send a value from `v` to `u` instead, skip the contribution
+ *     from `u`, call `fin` at `v`, then `lift` the result across the
+ *     edge to `u`.
+ *   `rr.par[v]` is the parent of `v` in the tree rooted at 0, and -1
+ *     for vertex 0.
+ *   `rr.dn[v]` is `lift(x, v, p)` with `p = par[v]` and `x` the value
+ *     of `v`'s subtree in the tree rooted at 0.
+ *   `rr.up[v]` is `lift(y, p, v)`, where `y` is the value of the rest
+ *     of the tree (everything outside `v`'s subtree) rooted at `p`.
  * Usage:
  *   // eccentricity: the largest distance from each vertex
  *   Reroot<int> rr(adj, 0, [](int a, int b) { return max(a, b); },
@@ -24,6 +48,7 @@
  *   `pw[c]` to the two `lift` calls.
  * Example:
  *   // Sum of distances from every vertex; T = {size, sum}.
+ *   // Figure: adj = {{1}, {0, 2, 3}, {1, 4}, {1}, {2}}.
  *   typedef pair<ll, ll> P;
  *   auto merge = [](P a, P b) {
  *     return P{a.first + b.first, a.second + b.second};
@@ -35,7 +60,7 @@
  *   Reroot<P> rr(adj, P{0, 0}, merge, lift, fin);
  *   // rr.dp[v].second; rr.dn[v].first = size of v's subtree
  *   // Connected vertex sets containing v, mod a prime: product
- *   // over neighbours of (1 + count on their side); zeros are
+ *   // over neighbors of (1 + count on their side); zeros are
  *   // fine as nothing is divided.
  *   Reroot<ll> cs(adj, 1LL,
  *       [](ll a, ll b) { return a * b % MOD; },

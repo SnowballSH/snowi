@@ -1,29 +1,67 @@
 /**
  * Title: Subset transforms
- * Description: On arrays indexed by masks, `bit_transform` with
- *   `'|'` gives subset sums $sum_(T subset.eq S) a_T$ (zeta; `inv`:
- *   Möbius), `'&'` superset sums, `'^'` Walsh-Hadamard
+ * Description: On arrays indexed by masks, `bit_transform(a, op,
+ *   inv)` replaces `a[S]`: `'|'` by the subset sum
+ *   $sum_(T subset.eq S) a_T$ (zeta; `inv`: Möbius), `'&'` by the
+ *   superset sum, `'^'` by Walsh-Hadamard
  *   $sum_T (-1)^(|S inter T|) a_T$. `bit_conv`: $c_S = sum a_i b_j$
  *   over `i op j == S`; `subset_conv` only over disjoint `i`, `j`.
  * Precondition: `a` and `b` have the same length $2^n$ (pad with
- *   zeros), entries in `[0, MOD)`; results are modulo `MOD`.
+ *   zeros), entries in `[0, MOD)`; results mod `MOD`.
  * Time: $O(n 2^n)$ for the transforms and `bit_conv`; $O(n^2 2^n)$
  *   for `subset_conv`, 1 s and 200 MB for $n = 20$.
+ * Interface:
+ *   `void bit_transform(vl& a, char op, bool inv)` overwrites `a`.
+ *     An index is a bitmask: bit `i` of `S` is set when element `i`
+ *     is in the set, and `sz(a)` $= 2^n$. With `inv = 0` the new
+ *     `a[S]` is, for `op = '|'`, $sum_(T subset.eq S) a_T$ (zeta: the
+ *     sum over submasks); for `'&'`, $sum_(T supset.eq S) a_T$ (the
+ *     sum over supermasks); for `'^'`,
+ *     $sum_T (-1)^(|S inter T|) a_T$ (Walsh-Hadamard, not
+ *     normalized).
+ *   `bit_transform(a, op, 1)` is the exact inverse of the same `op`.
+ *     `'|'` gives $sum_(T subset.eq S) (-1)^(|S| - |T|) a_T$
+ *     (Möbius), `'&'` gives $sum_(T supset.eq S) (-1)^(|T| - |S|) a_T$,
+ *     and `'^'` gives the forward sum divided by $2^n$. Every result
+ *     is reduced into `[0, MOD)`.
+ *   `vl bit_conv(vl a, vl b, char op)` returns `c` of the same length
+ *     with $c_S = sum a_i b_j$ mod `MOD` over all pairs with
+ *     `i op j == S`. As sets: `'|'` is
+ *     $c_S = sum_(A union B = S) a_A b_B$, `'&'` is
+ *     $sum_(A inter B = S)$, and `'^'` is the sum over pairs whose
+ *     symmetric difference is `S`.
+ *   `vl subset_conv(const vl& a, const vl& b)` returns `c` with
+ *     $c_S = sum_(T subset.eq S) a_T b_(S without T)$ mod `MOD`: the
+ *     pairs with $A union B = S$ and $A inter B = emptyset$.
+ *   `bit_conv` and `subset_conv` leave the caller's vectors
+ *     unchanged. `vl` is `vector<ll>`.
  * Usage:
  *   bit_transform(a, '|', 0); // a[S] = sum of a[T], T in S
  *   vl c = bit_conv(a, b, '^'); // c[i ^ j] += a[i] b[j]
  *   vl d = subset_conv(a, b); // i | j = S with i & j = 0
- * Tweak: Exact integers without a modulus: replace the last two
- *   lines of `bit_transform` by
+ * Tweak: Without a modulus: replace the last two lines of
+ *   `bit_transform` by
  *   `if (inv && op == '^') for (ll& x : a) x /= n;` and drop
- *   `% MOD` in `bit_conv`. Max, min or OR over subsets instead of a
- *   sum: `v = max(v, u)` in the `'|'` line (`u = max(u, v)` for
- *   `'&'`), delete the last two lines, no inverse.
+ *   `% MOD` in `bit_conv`. Max, min or OR over subsets: `v = max(v,
+ *   u)` in the `'|'` line (`u = max(u, v)` for `'&'`), delete the
+ *   last two lines, no inverse.
  * Example:
- *   // Number of k-tuples of masks whose OR is exactly S:
- *   bit_transform(cnt, '|', 0);
- *   for (ll& x : cnt) x = modpow(x, k);
- *   bit_transform(cnt, '|', 1);
+ *   vl a{1, 2, 0, 3}, b{2, 0, 1, 1}; // masks 00, 01, 10, 11
+ *   vl x = bit_conv(a, b, '^'); // {5, 7, 3, 9}
+ *   vl o = bit_conv(a, b, '|'); // {2, 4, 1, 17}
+ *   vl d = subset_conv(a, b);   // {2, 4, 1, 9}: disjoint only,
+ *   // d[3] = a[0] b[3] + a[1] b[2] + a[2] b[1] + a[3] b[0]
+ *   vl z = a;
+ *   bit_transform(z, '|', 0); // {1, 3, 1, 6}: z[3] = 1 + 2 + 0 + 3
+ *   bit_transform(z, '|', 1); // {1, 2, 0, 3} again
+ *   // Number of k-tuples of masks whose OR is exactly S; cnt[S]
+ *   // counts the given masks equal to S. Zeta: masks inside S;
+ *   // power: tuples inside S; Mobius: tuples with OR exactly S.
+ *   int k = 2;
+ *   vl cnt{1, 1, 1, 1};
+ *   bit_transform(cnt, '|', 0); // {1, 2, 2, 4}
+ *   for (ll& v : cnt) v = modpow(v, k);
+ *   bit_transform(cnt, '|', 1); // {1, 3, 3, 9}
  * Notes: `bit_transform` leaves values unreduced (at most $2^n$
  *   times larger) and reduces once at the end. `subset_conv` keeps
  *   for each mask a polynomial in the rank $k$ (the size of the

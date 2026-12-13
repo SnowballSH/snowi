@@ -14,12 +14,7 @@ passes through a point.
 #fact[Quadrilateral][A simple quadrilateral $A B C D$, convex or
   not, has signed area $(C - A) times (D - B)\/2$. The largest one
   on four given points is the best of the three ways to pair them
-  into diagonals.#full[ With $A, B, C, D$ from four sets, maximise
-  $u times w$ over $u in C - A$, $w in D - B$ (Minkowski sums): for
-  a vertex $u$ the best $w$ is extreme in direction $u^perp$, and
-  it turns monotonically as $u$ turns about the origin: visit the
-  vertices of $C - A$ by angle, starting after the widest angular
-  gap (polygon order works only if $C - A$ contains the origin).]]
+  into diagonals.]
 #fact[Convex][A closed polygon is strictly convex iff every turn
   is a strict left turn and its edge directions go around once
   (a pentagram goes around twice). Three or more lengths are the
@@ -32,7 +27,7 @@ passes through a point.
   increasing $x$) and take the better one. Tangents from an
   outside point are the ends of the run of edges it sees.]
 #fact[Hull edges][Points in general position: $p_i -> p_j$ is a
-  counter-clockwise edge of the hull of a subset $S$ with
+  counterclockwise edge of the hull of a subset $S$ with
   $|S| >= 3$ iff $p_i, p_j in S$ and no point of $S$ lies right of
   it. So twice the hull area summed over subsets is
   $sum_(i != j) (p_i times p_j) N_(i j)$, with $N_(i j) =
@@ -69,7 +64,7 @@ and area $S = |u times v|\/2$:
   $alpha_1 = arccos((d^2 + r_1^2 - r_2^2)\/(2 d r_1))$, half the
   angle the lens spans at center 1 ($alpha_2$ likewise).
 #fact[Area by arcs][Twice the area is $integral.cont (x dif y -
-  y dif x)$ counter-clockwise along the boundary: a segment
+  y dif x)$ counterclockwise along the boundary: a segment
   $p -> q$ adds $p times q$, an arc of circle $(c, r)$ from angle
   $alpha$ to $beta > alpha$ adds $r^2 (beta - alpha) +
   r (c_x (sin beta - sin alpha) - c_y (cos beta - cos alpha))$.
@@ -77,14 +72,14 @@ and area $S = |u times v|\/2$:
   (remove duplicate circles first).]
 #fact[Around a point][Of $n$ points with no two on a line through
   $O$, $binom(n, 3) - sum_i binom(c_i, 2)$ triangles contain $O$, where
-  $c_i$ counts the points less than a half-turn counter-clockwise
+  $c_i$ counts the points less than a half-turn counterclockwise
   of $p_i$ (angular sort, two pointers).]
 
 === 3D
 - Line $a + t d$: distance of $p$ is $|d times (p - a)|\/|d|$;
   between two lines
   $|(a_2 - a_1) dot (d_1 times d_2)|\/|d_1 times d_2|$ (not parallel).
-- Polyhedron with triangle faces $a b c$ counter-clockwise seen
+- Polyhedron with triangle faces $a b c$ counterclockwise seen
   from outside: $V = 1/6 sum a dot (b times c)$.
 - Rotation about the unit axis $k$ by $theta$ (Rodrigues):
   $v cos theta + (k times v) sin theta + k (k dot v)(1 - cos theta)$.
@@ -123,7 +118,7 @@ $1 + n + binom(n, 2)$, $n$ pairwise crossing circles $n^2 - n + 2$.
 
 #full[
 === Rotating calipers
-On a convex polygon in counter-clockwise order, when the answer
+On a convex polygon in counterclockwise order, when the answer
 for edge $i$ is a vertex $j(i)$ that only moves forward as $i$
 does, walk $j$ with a pointer: $O(n)$ in total, no binary search.
 Uses: the diameter (`hull_diameter`), the width (for each edge
@@ -141,6 +136,28 @@ a line through it whose direction turns with the vertex.
   where $sigma_i$ reflects in $ell_i$. Check that the segment
   crosses the unfolded mirrors $sigma_1 ... sigma_(i - 1)(ell_i)$
   in this order, each within the mirror's extent.]
+#full[
+  #import "/typst/fig.typ": *
+  #let dot(p, r: 1.4pt) = place(dx: p.at(0) - r, dy: p.at(1) - r, circle(radius: r, fill: ink))
+  #let dash = (paint: soft, thickness: 0.5pt, dash: "dashed")
+  #canvas(
+    225pt,
+    62pt,
+    edge((10pt, 34pt), (215pt, 34pt), stroke: 1pt + soft),
+    edge((40pt, 8pt), (160pt, 56pt), stroke: dash),
+    edge((160pt, 12pt), (160pt, 56pt), stroke: dash),
+    arrow((40pt, 8pt), (105pt, 34pt)),
+    arrow((105pt, 34pt), (160pt, 12pt)),
+    dot((40pt, 8pt)),
+    dot((160pt, 12pt)),
+    dot((160pt, 56pt)),
+    tag(33pt, 8pt, [$p$]),
+    tag(167pt, 10pt, [$q$]),
+    tag(175pt, 56pt, [$sigma_1 (q)$]),
+    tag(205pt, 28pt, [$ell_1$], fill: soft),
+    tag(100pt, 52pt, [the path, unfolded], fill: soft),
+  )
+]
 
 #full[
 === Cues
@@ -148,8 +165,7 @@ a line through it whose direction turns with the vertex.
 - "Most regions": Euler's formula with every pair crossing the
   most times at distinct points.
 - Area seen from a point: angular sweep over all corners.
-- Largest quadrilateral, area from four groups: the cross product
-  of the diagonals, Minkowski sums.
+- Largest quadrilateral: the cross product of the diagonals.
 - Sum or expectation of hull areas over subsets: per directed
   edge, count the subsets for which it is a hull edge.
 - Groups with pairwise disjoint hulls: enumerate separating lines
@@ -170,32 +186,52 @@ a line through it whose direction turns with the vertex.
   open disk is straight if $Delta <= alpha_1 + alpha_2$, else
   tangent, arc, tangent:
   $sqrt(R_1^2 - r^2) + sqrt(R_2^2 - r^2) + r(Delta - alpha_1 -
-  alpha_2)$. With $R_2 = r$ it is convex in $Delta$.]
-#fact[Primitive vectors][Sort by angle the primitive vectors
-  ($gcd(x, y) = 1$) in a convex region symmetric about 0 that holds
-  $(1, 0)$ and $(0, 1)$. Consecutive ones $e, e'$ have
-  $e times e' = 1$ (Pick on the triangle $0, e, e'$), and $e + e'$
-  lies outside. Taken in turn as edges they close into a convex
-  lattice polygon. The disk $|v| <= R$ gives about
-  $(6\/pi) R^2 approx 1.91 R^2$ vertices, turns of at most about
-  $1\/R$, and $x$ and $y$ spans $(4\/pi^2) R^3 approx 0.405 R^3$
-  ($R = 361$: 248848 vertices, span 19063007); the square
-  $[-N, N]^2$ about $(24\/pi^2) N^2 approx 2.43 N^2$ vertices and
-  spans $(6\/pi^2) N^3 approx 0.608 N^3$. So the most vertices of a
-  convex lattice polygon in an $N times N$ box is
-  $Theta(N^(2\/3))$: its edges have distinct directions and
-  $sum (|x| + |y|) <= 4N$ (it bounds the hull oracle calls in Two
-  objectives, _Flow and cut modelling_).]
+  alpha_2)$.]
+#{
+  import "/typst/fig.typ": *
+  let dot(p, r: 1.4pt) = place(dx: p.at(0) - r, dy: p.at(1) - r, circle(radius: r, fill: ink))
+  let dash = (paint: soft, thickness: 0.5pt, dash: "dashed")
+  let on(deg, r) = (112pt + r * calc.cos(deg * 1deg), 52pt - r * calc.sin(deg * 1deg))
+  let arc(from, to, r, stroke) = range(0, 8).map(i => edge(
+    on(from + (to - from) * i / 8, r),
+    on(from + (to - from) * (i + 1) / 8, r),
+    stroke: stroke,
+  ))
+  let (o, a, b) = (on(0, 0pt), on(180, 96pt), on(0, 84pt))
+  // tangent points: alpha_1 = acos(24 / 96), alpha_2 = acos(24 / 84)
+  let (t1, t2) = (on(104.48, 24pt), on(73.4, 24pt))
+  canvas(
+    225pt,
+    80pt,
+    place(dx: 88pt, dy: 28pt, circle(radius: 24pt, fill: tint, stroke: 0.5pt + ink)),
+    edge(a, b, stroke: dash),
+    edge(o, t1, stroke: 0.5pt + soft),
+    edge(o, t2, stroke: 0.5pt + soft),
+    edge(a, t1, stroke: 1pt + ink),
+    ..arc(73.4, 104.48, 24pt, 1pt + ink),
+    edge(t2, b, stroke: 1pt + ink),
+    ..arc(104.48, 180, 8pt, 0.5pt + ink),
+    ..arc(0, 73.4, 8pt, 0.5pt + ink),
+    dot(o),
+    dot(a),
+    dot(b),
+    tag(..on(140, 14pt), [$alpha_1$]),
+    tag(..on(36, 14pt), [$alpha_2$]),
+    tag(60pt, 57pt, [$R_1$], fill: soft),
+    tag(160pt, 57pt, [$R_2$], fill: soft),
+    tag(..on(90, 13pt), [$r$], fill: soft),
+    tag(112pt, 20pt, [arc $r (Delta - alpha_1 - alpha_2)$], fill: soft),
+    tag(170pt, 12pt, [here $Delta = pi$], fill: soft),
+  )
+}
+#fact[Primitive vectors][A convex lattice polygon in an
+  $N times N$ box has $O(N^(2\/3))$ vertices: its edges have
+  distinct directions and $sum (|x| + |y|) <= 4N$. The most come
+  from taking as edges, sorted by angle, the primitive vectors
+  ($gcd(x, y) = 1$) of a disk about 0.]
 #fact[Triangle around a point][If $q$ is strictly inside the hull
   of $P$, some triangle on points of $P$ has $q$ strictly inside,
-  unless all of $P$ lies on two lines through $q$ (then the hull is
-  a quadrilateral whose diagonals cross at $q$). To find one, locate
-  $q$ in the fan $V_0 V_i V_(i + 1)$ of the hull as `in_hull` does.
-  If $q$ is on the diagonal $V_0 V_i$, try the triangles on $V_0$,
-  $V_(i - 1)$, $V_i$, $V_(i + 1)$ and one point of $P$ off the lines
-  $V_0 V_i$ and $V_(i - 1) V_(i + 1)$, if any (every other hull
-  vertex is). Another fan is not enough: the center of a regular
-  hexagon lies on a diagonal of every fan.]
+  unless all of $P$ lies on two lines through $q$.]
 
 === More formulas
 - Excenter opposite $A$: $(-a A + b B + c C)\/(-a + b + c)$, radius
@@ -227,72 +263,36 @@ a line through it whose direction turns with the vertex.
   is the upper hull of their points (convex hull trick). The line
   $x\/p + y\/q = 1$ is the point $(1\/p, 1\/q)$: $(b, c)$ lies beyond
   it iff $(b, c) dot (1\/p, 1\/q) > 1$, an extreme dot product.
-- Lattice points inside a counter-clockwise polygon, column by
-  column: on $x = X$ each interior interval runs up from a
-  crossing of a right-going edge to one of a left-going edge. If
-  no vertex has an integer $x$ and no edge passes a lattice point,
-  the count is $sum floor(y)$ over all crossings of left-going
-  edges with integer $x = X$ minus the same over right-going
-  ones.
 - Region seen from $G$ (star-shaped): area
   $1/2 integral rho(theta)^2 dif theta$. Between consecutive event
   angles (corners, switches between boundary curves) each piece
   is a triangle at $G$, or one plus a circular segment.
 - Steiner: the points within $r$ of a convex set $X$ have area
   $"area"(X) + r "per"(X) + pi r^2$ and perimeter
-  $"per"(X) + 2 pi r$. The least perimeter of a region of area $A$
-  inside a convex polygon $K$, all its boundary counted: a disk,
-  $2 sqrt(pi A)$, if $A <= pi r_"in"^2$ ($r_"in"$ the inradius of
-  $K$). Otherwise $K$ with its corners rounded to radius $r$, that
-  is $K_(-r)$ (each edge moved in by $r$) widened by $r$, with
-  $"area"(K_(-r)) + r "per"(K_(-r)) + pi r^2 = A$ (decreasing in
-  $r$: bisect) and perimeter $"per"(K_(-r)) + 2 pi r$. This needs
-  $K_(-r_"in")$ to be a point, as when no two edges are parallel.
+  $"per"(X) + 2 pi r$.
 - Green: $integral.double_D (Q_x - P_y) dif A =
-  integral.cont P dif x + Q dif y$, counter-clockwise. A radial
-  density $g(|p|)$ over a region:
-  $integral.cont F(|p|^2) (x dif y - y dif x)$ with
-  $F(s) = 1\/(2s) integral_0^s g(sqrt(sigma)) dif sigma$; over a disk this
-  is a smooth periodic integral in the angle (trapezoid rule).
+  integral.cont P dif x + Q dif y$, counterclockwise.
 - Midpoint polygon $Q_i = (P_i + P_(i + 1))\/2$:
   $P_(i + 1) = 2 Q_i - P_i$. For odd $n$, $P_0 = sum_i (-1)^i Q_i$
   is unique; for even $n$ a preimage exists iff
   $sum_i (-1)^i Q_i = 0$, and then $P_0$ is free.
 - Any points can be ordered with only left or straight turns:
   start at the lowest point heading in $+x$, and repeatedly move
-  to the remaining point with the smallest counter-clockwise turn
+  to the remaining point with the smallest counterclockwise turn
   from the current direction, the nearer one on ties.
 - Disjoint curves in a disk joining given pairs of distinct points
   exist iff no two pairs with both ends on the boundary alternate
   along it; pairs with an end inside never block.
 - Shortest paths among polygonal obstacles bend only at obstacle
-  corners: Dijkstra on the visibility graph. With a drift $u$ (a
-  current, or the frame of an obstacle moving at $-u$) and own
-  speed $v > |u|$, a move $Delta$ takes the least $t >= 0$ with
-  $|Delta - u t| <= v t$; this time is convex and positively
-  homogeneous in $Delta$, so the same holds.
-- Rectilinear Steiner tree of terminals on the boundary of a
-  rectangle: some optimal tree is the boundary minus its longest
-  gap between terminals, or boundary pieces plus one of: a full
-  line across with stubs (perpendicular segments from terminals to
-  it), several parallel full lines, or an L with stubs that runs
-  between adjacent sides and cuts off a corner (Cohoon, Richards,
-  Salowe); each is a linear DP along the boundary.
+  corners: Dijkstra on the visibility graph.
 - Pairs closer than $d$ in $k$ dimensions: hash points into
   half-open cells of side $s$. Points closer than $d$ lie in cells
   whose indices differ by at most $ceil(d\/s)$ per axis, and two
   points of one cell are closer than $s sqrt(k)$. With $s = d$ scan
   $3^k$ cells; with $s = d\/sqrt(k)$ points pairwise $>= d$ apart
-  sit in distinct cells, so when close pairs are forbidden (or a
-  conflict graph has no triangle) each cell holds $O(1)$ points;
+  sit in distinct cells, so when close pairs are forbidden each
+  cell holds $O(1)$ points;
   scan $(2 ceil(sqrt(k)) + 1)^k$ cells.
-- Surface words: a word of $2 n$ letters using each label twice,
-  as $x$ or $x^(-1)$, glues a $2 n$-gon into a closed surface. It
-  is orientable iff every label appears once with each sign, and
-  $chi = V - n + 1$, with $V$ the corners left after identifying
-  the tails and the heads of the two sides of each label (DSU).
-  Closed surfaces are equal iff orientability and $chi$ agree
-  (sphere 2, torus 0, projective plane 1, Klein bottle 0).
 - Pitfalls: input given clockwise (check the sign of the area),
   repeated points, all points collinear, polygons of 1 or 2
   points, open versus closed boundaries.

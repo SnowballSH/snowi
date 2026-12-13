@@ -3,16 +3,48 @@
  * Description: `P<T>` stores a 2D point or vector and compares
  *   by `x`, then `y`. `o.cross(a, b)` is positive for a left turn
  *   from `o` through `a` to `b`. `angle_less` orders directions
- *   counter-clockwise from the positive x-axis.
+ *   counterclockwise from the positive x-axis.
  * Precondition: For `P<ll>`, coordinates up to $10^9$ in absolute
  *   value keep cross products and squared distances in `ll`.
  *   Use floating `T` for `unit` and `rotate`. `unit` and
  *   `angle_less` need nonzero vectors. Equal directions tie.
  * Time: $O(1)$.
+ * Interface:
+ *   `P<T> p(x, y)` is a point or a vector with public `p.x`, `p.y`;
+ *     `P<T>{}` is `(0, 0)`. `T` is `ll`, `double` or `long double`.
+ *   `p + q`, `p - q`, `p * k`, `p / k` work per coordinate; the number
+ *     `k` (type `T`) goes on the right. `/` truncates for integer `T`.
+ *   `p == q`, `p < q` compare `x` first, then `y`, so points work in
+ *     `sort`, `set` and `map`.
+ *   `p.dot(q)` returns $p_x q_x + p_y q_y = |p| |q| cos theta$: positive
+ *     iff the vectors are less than 90 degrees apart.
+ *   `p.cross(q)` returns $p_x q_y - p_y q_x = |p| |q| sin theta$:
+ *     positive iff `q` points to the left of `p` (counterclockwise of
+ *     it by less than a half turn), 0 iff they are parallel.
+ *   `o.cross(a, b)` returns `(a - o).cross(b - o)`, twice the signed area
+ *     of triangle `o a b`: positive iff the path `o -> a -> b` turns
+ *     left (counterclockwise), negative iff it turns right, 0 iff the
+ *     three points are collinear.
+ *   `p.dist2()` returns $x^2 + y^2$ as a `T`, and `p.dist()` its square
+ *     root as a floating value. Points `a`, `b` are `(a - b).dist()`
+ *     apart.
+ *   `p.perp()` returns `(-y, x)`: `p` turned 90 degrees
+ *     counterclockwise.
+ *   `p.unit()` returns `p` scaled to length 1. `p.rotate(a)` returns `p`
+ *     turned counterclockwise by `a` radians about the origin.
+ *     Both need floating `T`.
+ *   `p.angle()` returns `atan2(y, x)`, in radians in $(-pi, pi]$.
+ *   `p.half()` is false for directions with angle in $[0, pi)$ and true
+ *     for $[pi, 2 pi)$.
+ *   `angle_less(a, b)` is true iff the angle of `a`, measured
+ *     counterclockwise from the positive x-axis in $[0, 2 pi)$, is
+ *     strictly smaller than that of `b`. Vectors of the same direction
+ *     compare equal, whatever their lengths. Exact for integer `T`.
+ *   `sgn(x)` returns -1, 0 or 1, the sign of `x`.
  * Usage:
- *   P<ll> o{}, a{3, 1}, b(x, y);
- *   ll c = a.cross(b), turn = o.cross(a, b), d2 = (a - b).dist2();
- *   sort(all(vecs), angle_less<ll>);
+ *   P<ll> o{}, a{3, 1}, b{1, 2};
+ *   ll turn = o.cross(a, b), d2 = (a - b).dist2(); // 5 (left), 5
+ *   sort(all(vecs), angle_less<ll>); // by angle in [0, 2 pi)
  * Tweak: To compare sums or products of cross products with
  *   coordinates near $10^9$, use `P<__int128>`.
  * Example:
@@ -31,9 +63,9 @@
  *   directions with coordinates in the tens of millions to the
  *   same angle. Two cross products can each fit in `ll` while
  *   their sum overflows. See Tweak for a wider type.
- *   `perp` rotates 90 degrees counter-clockwise. `angle` uses `atan2`
- *   and returns a value in $[-pi, pi]$. `half` treats the negative
- *   x-axis as angle $pi$ even if `atan2` returns $-pi$ for `-0.0`.
+ *   `perp` rotates 90 degrees counterclockwise. `angle` returns
+ *   $-pi$ only for a negative `x` with `y = -0.0`; `half` treats
+ *   the negative x-axis as angle $pi$ in that case too.
  * Source: kactl Point (CC0); half-plane angle order is folklore.
  * Status: stress-tested against brute force
  */

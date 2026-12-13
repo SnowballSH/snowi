@@ -9,6 +9,32 @@
  * Precondition: Letters `'a'` to `'z'`.
  * Time: $O(n)$ amortized, at most $2n$ states and $3n$ edges;
  *   memory $2n dot 26$ ints.
+ * Interface:
+ *   `SuffixAutomaton sam(s)` builds the automaton of a lowercase
+ *     `string`; `SuffixAutomaton sam;` starts from the empty string.
+ *     States are numbered from 0 to `sz(sam.len) - 1` and state 0 is
+ *     the empty string. Reading a substring from state 0 along
+ *     `next` ends in the one state that contains it.
+ *   `sam.extend(c)` appends the letter `c` in $[0, 26)$ to `s`.
+ *   `sam.next[v][c]` is the state reached from `v` by appending the
+ *     letter `c`, and 0 when the result is not a substring of `s`.
+ *   `sam.len[v]` is the length of the longest string of state `v`.
+ *   `sam.link[v]` is the state of the longest suffix of `v`'s strings
+ *     that is not in `v` itself; that suffix has length
+ *     `len[link[v]]`. `link[0] = -1`. State `v >= 1` holds
+ *     `len[v] - len[link[v]]` strings.
+ *   `sam.last` is the state of the whole string `s`; `last` and the
+ *     states on its link path are exactly those holding suffixes of
+ *     `s`.
+ *   `sam.find(t)` returns the state of the lowercase string `t`, 0
+ *     for an empty `t`, and -1 when `t` is not a substring of `s`.
+ *   `sam.count()` fills `cnt`; call it once, after the last `extend`
+ *     (a second call gives wrong counts).
+ *   `sam.cnt[v]`, after `count()`, is the number of occurrences in `s`
+ *     (overlapping ones included) of each string of state `v >= 1`,
+ *     and `cnt[0] = n`.
+ *   `sam.distinct()` returns the number of distinct non-empty
+ *     substrings of `s` as `ll`; it needs no `count()`.
  * Usage:
  *   SuffixAutomaton sam(s); // or sam.extend(c), c in [0, 26)
  *   int v = sam.find(t); // -1: t is not a substring of s
@@ -22,14 +48,26 @@
  * Example:
  *   // Longest common substring of s and t: walk t, keeping the
  *   // longest suffix of the prefix read so far that occurs in s.
+ *   string s = "abcbc", t = "xbcbz";
  *   SuffixAutomaton sam(s);
  *   int v = 0, l = 0, best = 0;
  *   for (char ch : t) {
  *     int c = ch - 'a';
  *     while (v && !sam.next[v][c]) v = sam.link[v], l = sam.len[v];
  *     if (sam.next[v][c]) v = sam.next[v][c], l++;
- *     best = max(best, l);
- *   }
+ *     best = max(best, l); // l: longest match ending here
+ *   } // best = 3: "bcb"
+ *   sam.distinct(); // 12
+ *   sam.find("ca"); // -1
+ *   sam.count();
+ *   sam.cnt[sam.find("bc")]; // 2
+ *   // Distinct substrings of every prefix, online:
+ *   SuffixAutomaton on;
+ *   ll d = 0;
+ *   for (char ch : s) {
+ *     on.extend(ch - 'a');
+ *     d += on.len[on.last] - on.len[on.link[on.last]];
+ *   } // d = 1, 3, 6, 9, 12
  * Notes: The links form a tree, the suffix tree of the reversed
  *   string: moving to `link[v]` drops letters from the front.
  *   Sorting the states by `len` orders both the links and the edges

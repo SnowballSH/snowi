@@ -10,6 +10,29 @@
  *   `solve` once, after all operations.
  * Time: $O(m log q log n)$ for $m$ added edges and $q$ queries,
  *   plus $O(m log m)$ for the map.
+ * Interface:
+ *   `DynConn dc(n)` starts with the vertices `0..n-1` and no edges.
+ *   `void dc.add(int u, int v)` adds the undirected edge `u`-`v` now.
+ *     `(u, v)` and `(v, u)` are the same edge; adding it again adds a
+ *     parallel copy.
+ *   `void dc.remove(int u, int v)` removes one copy of that edge now.
+ *     A copy must be present, or the behavior is undefined.
+ *   `int dc.query()` records a query about the graph as it is now,
+ *     with the edges added and not yet removed, and returns its index:
+ *     0 for the first call, then 1, 2, ... Keep what you want to ask
+ *     (a pair of vertices) in your own arrays under that index.
+ *   `dc.solve(answer)` runs everything; call it once, after the last
+ *     operation. It calls `answer(i)` once for every query, for
+ *     `i = 0, 1, ...` in increasing order, and not at all if there
+ *     was no query.
+ *   `void answer(int i)` is yours. While it runs, `dc.d` is a
+ *     `RollbackDSU` that has joined exactly the edges present at query
+ *     `i`: read `dc.d.find(x)`, `dc.d.size(x)`, and
+ *     `n - dc.d.time() / 2` for the number of components.
+ *   Time is counted in queries: an edge added after `l` queries and
+ *     removed after `r` queries (never: `r` is the total) is present
+ *     for the queries `l, ..., r - 1` and is stored as `{l, r, u, v}`
+ *     in `dc.ev`.
  * Usage:
  *   DynConn dc(n);
  *   dc.add(u, v); dc.remove(u, v); // in time order
@@ -27,19 +50,30 @@
  *   queries below it (an odd cycle), answer them there and do not
  *   descend.
  * Example:
+ *   DynConn dc(4); // the figure
+ *   vector<pii> out;
+ *   dc.add(0, 1); dc.add(1, 2); dc.query();    // query 0
+ *   dc.remove(0, 1); dc.add(2, 3); dc.query(); // query 1
+ *   dc.query();                  // query 2: the same graph
+ *   dc.remove(1, 2); dc.query(); // query 3
+ *   dc.solve([&](int) { // {components, is 0 connected to 2?}
+ *     auto& d = dc.d;
+ *     out.push_back({4 - d.time() / 2, d.find(0) == d.find(2)});
+ *   });
+ *   // out = {{2, 1}, {2, 0}, {2, 0}, {3, 0}}
  *   // Ops "+ u v", "- u v" (1-indexed) and "?": print the number
  *   // of components at each "?".
- *   DynConn dc(n);
+ *   DynConn io(n);
  *   rep(t, 0, k) {
  *     char op;
  *     int u = 0, v = 0;
  *     cin >> op;
  *     if (op != '?') cin >> u >> v, u--, v--;
- *     if (op == '+') dc.add(u, v);
- *     if (op == '-') dc.remove(u, v);
- *     if (op == '?') dc.query();
+ *     if (op == '+') io.add(u, v);
+ *     if (op == '-') io.remove(u, v);
+ *     if (op == '?') io.query();
  *   }
- *   dc.solve([&](int) { cout << n - dc.d.time() / 2 << '\n'; });
+ *   io.solve([&](int) { cout << n - io.d.time() / 2 << '\n'; });
  * Notes: Think of it when edges (or items) appear and disappear,
  *   everything is known in advance, and the structure can insert
  *   and undo but not delete: connectivity, bipartiteness (DSU with
@@ -50,8 +84,7 @@
  *   become insertions into a plain DSU. Forced online (queries
  *   decoded with the last answer): this does not apply. Memory is
  *   $O(m log q)$ stored edges.
- * Source: Segment tree over time; kactl RollbackUF (CC0); UCup
- *   S4-S5 Training Packet 14.
+ * Source: Segment tree over time; kactl RollbackUF (CC0).
  * Status: stress-tested against brute force
  */
 #pragma once

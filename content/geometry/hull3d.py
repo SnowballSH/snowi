@@ -1,7 +1,7 @@
 """
 Title: 3D convex hull
 Description: Triangles `(a, b, c)` (indices) covering the surface of
-  the convex hull, counter-clockwise seen from outside: the normal
+  the convex hull, counterclockwise seen from outside: the normal
   $(p_b - p_a) times (p_c - p_a)$ points out. A face with more than
   three points comes as several triangles.
 Precondition: Integer tuples `(x, y, z, ...)`, not all coplanar;
@@ -9,13 +9,23 @@ Precondition: Integer tuples `(x, y, z, ...)`, not all coplanar;
   fast, for $|x|, |y|, |z| <= 5 dot 10^5$.
 Time: $O(n^2)$ time and $n^2$ bytes; 1 s for 2000 points on a
   sphere.
+Interface:
+  `hull3d(p)` takes a list of at least four integer points `(x, y, z)`,
+    not all in one plane, and returns the triangles that tile the
+    surface of their convex hull. Each is `(a, b, c)`, three 0-based
+    indices into `p`, listed counterclockwise as seen from outside the
+    hull. Every edge is shared by exactly two triangles, once in each
+    direction, so if $V$ different points appear there are $2V - 4$
+    triangles. Of several equal points at most one appears. Points
+    inside the hull or in the middle of a face or an edge may be left
+    out. `p` is not changed.
 Usage:
   faces = hull3d(pts)
 Tweak: Delaunay triangulation of points in the plane, not all on
   one line or circle: `hull3d` of $(x, y, x^2 + y^2)$, keeping the
   faces whose normal has $z < 0$ (clockwise in the plane); fast for
   $|x|, |y| <= 2 dot 10^4$. Its edges contain the Euclidean MST and
-  every nearest neighbour; Voronoi vertices are the circumcenters.
+  every nearest neighbor; Voronoi vertices are the circumcenters.
 Example:
   >>> b = (0, 1)
   >>> cube = [(x, y, z) for x in b for y in b for z in b]
@@ -24,7 +34,7 @@ Example:
 Notes: Incremental: a new point removes the faces it sees strictly
   and joins the horizon edges to itself. A new face keeps the
   direction of the horizon edge from the removed face, so it is
-  oriented correctly even when it is coplanar with its neighbour;
+  oriented correctly even when it is coplanar with its neighbor;
   hence exact arithmetic handles coplanar points. Cocircular points
   in the Delaunay lift give an arbitrary triangulation of their
   polygon. Surface area: half the sum of the normals' lengths.

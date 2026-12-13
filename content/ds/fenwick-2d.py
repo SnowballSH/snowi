@@ -1,16 +1,29 @@
 """
 Title: 2D Fenwick tree
-Description: Point add and rectangle sums on a dense `n` x `m`
-  grid. `query(x, y)` is the sum over `[0, x) x [0, y)`;
-  `rect(x1, y1, x2, y2)` the sum over `[x1, x2) x [y1, y2)`.
+Description: Add to one cell or sum a rectangle on a dense
+  `n` by `m` grid. `query(x, y)` sums `[0, x) x [0, y)`.
+  `rect(x1, y1, x2, y2)` sums `[x1, x2) x [y1, y2)`.
 Precondition: 0-indexed, `0 <= x <= n`, `0 <= y <= m`; `add` at
   `x = n` or `y = m` does nothing. Memory is $n m$ values in one
   flat list, so $n m <= 10^7$ or so.
 Time: $O(log n log m)$ per operation.
+Interface:
+  `fw = Fenwick2D(n, m)` holds `a[x][y]` for `0 <= x < n`,
+    `0 <= y < m`, all zero. `x` is always the first index.
+  `fw.add(x, y, delta)` does `a[x][y] += delta`; nothing happens if
+    `x = n` or `y = m`.
+  `fw.query(x, y)` returns the sum of `a[i][j]` over `0 <= i < x`,
+    `0 <= j < y`, for `0 <= x <= n`, `0 <= y <= m`; 0 if `x = 0` or
+    `y = 0`.
+  `fw.rect(x1, y1, x2, y2)` returns the sum of `a[i][j]` over
+    `x1 <= i < x2`, `y1 <= j < y2`, for `x1 <= x2`, `y1 <= y2`;
+    0 if either range is empty.
+  `fw.t[i * m + j]` is the sum of `a[x][y]` over
+    `i & (i + 1) <= x <= i`, `j & (j + 1) <= y <= j`.
 Usage:
   fw = Fenwick2D(n, m)
   fw.add(x, y, 5)
-  s = fw.rect(x1, y1, x2, y2)
+  s = fw.rect(x1, y1, x2, y2)  # [x1, x2) x [y1, y2)
 Tweak: Rectangle add with point query: add `v` at `(x1, y1)` and
   `(x2, y2)`, `-v` at `(x1, y2)` and `(x2, y1)`; the value at
   `(x, y)` is `query(x + 1, y + 1)`.

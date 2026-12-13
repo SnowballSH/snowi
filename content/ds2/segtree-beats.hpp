@@ -8,6 +8,25 @@
  * Time: $O((n + q) log^2 n)$ amortized with range add, and
  *   $O((n + q) log n)$ with only chmin, chmax and queries. Memory:
  *   $4 n$ nodes of 64 bytes.
+ * Interface:
+ *   `Beats st(a)` builds from `vector<ll> a` of any length `n >= 0`.
+ *     Every range below is `[l, r)` with `0 <= l <= r <= n`; an
+ *     update with `l == r` does nothing.
+ *   `st.chmin(l, r, x)` sets `a[i] = min(a[i], x)` for `l <= i < r`:
+ *     values above `x` become `x`.
+ *   `st.chmax(l, r, x)` sets `a[i] = max(a[i], x)` for `l <= i < r`:
+ *     values below `x` become `x`.
+ *   `st.add(l, r, x)` adds `x`, of either sign, to `a[i]` for
+ *     `l <= i < r`.
+ *   `st.query(l, r)` returns a `Node` describing `a[l..r)`: `.sum`,
+ *     `.mx` (the maximum), `.mn` (the minimum), `.len = r - l`,
+ *     `.cmx` and `.cmn` (how many elements equal the maximum, the
+ *     minimum), `.mx2` (the largest value below `mx`) and `.mn2`
+ *     (the smallest value above `mn`). When all elements are equal,
+ *     `mx2 = -Beats::INF` and `mn2 = Beats::INF`. When `l == r`,
+ *     `sum = len = 0`, `mx = -Beats::INF` and `mn = Beats::INF`.
+ *     Do not use `.lz` of the result.
+ *   `st.query(i, i + 1).sum` is the current `a[i]`.
  * Usage:
  *   Beats st(a); // vector<ll> a
  *   st.chmin(l, r, x); st.chmax(l, r, x); st.add(l, r, x);
@@ -22,8 +41,10 @@
  *   st.chmin(0, 5, 3); // 3 1 3 1 3
  *   st.add(1, 4, 2);   // 3 3 5 3 3
  *   st.chmax(0, 2, 4); // 4 4 5 3 3
- *   auto nd = st.query(0, 5); // sum 19, mx 5, mn 3
+ *   auto nd = st.query(0, 5); // sum 19, mx 5, mn 3, len 5
  *   // nd.cmx = 1 copy of the max, nd.mx2 = 4 (strict 2nd max)
+ *   // nd.cmn = 2 copies of the min, nd.mn2 = 4
+ *   st.query(0, 2).mx2; // -Beats::INF: 4 4 has one value
  *   st.chmin(2, 4, 0), st.chmax(2, 4, 0); // 4 4 0 0 3
  * Notes: Think of it when a range update clamps values ("set all
  *   above `x` to `x`", "everybody gets at least `x`") and sums or

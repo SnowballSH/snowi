@@ -1,11 +1,34 @@
 /**
  * Title: Gaussian elimination (real)
- * Description: Row-reduce a real matrix, solve `a * x = b`, or
- *   compute a determinant. Uses partial pivoting in `double`.
- * Precondition: `a` is `n x m`. For `solve_real`, give `b`
- *   length `n` and `x` length `m`. For `det_real`, use a square
- *   matrix. A pivot of magnitude at most `eps` counts as zero.
+ * Description: Gaussian elimination with partial pivoting for
+ *   real matrices. `solve_real` classifies the system and returns
+ *   a status code. It writes one solution to `x` if one exists.
+ * Precondition: `a` is `n x m` and `b` has length `n`; `solve_real`
+ *   has `sz(x)` unknowns. `det_real` needs a square matrix. A pivot
+ *   of size at most `eps` (last argument) counts as zero.
  * Time: $O(n m min(n, m))$; $n = m = 500$ takes about 0.07 s.
+ * Interface:
+ *   `pair<vi, double> gauss_real(vector<vector<double>>& a, int m,
+ *     double eps = 1e-9)` reduces `a`, whose rows have at least `m`
+ *     entries, to reduced row echelon form in place, with pivots
+ *     only in the first `m` columns; later columns are carried
+ *     along. Returns `{piv, d}`: `piv` lists the pivot columns in
+ *     increasing order, `sz(piv)` is the rank, and row `i` has its
+ *     leading 1 in column `piv[i]`. A column gets no pivot when all
+ *     its candidates are at most `eps` in absolute value; such entries
+ *     stay in `a` as tiny nonzero values. `d` is 0 if the rank is
+ *     below `n`; for a square `a` with `m = n` it is $det a$.
+ *   `double det_real(vector<vector<double>> a, double eps = 1e-9)`
+ *     returns $det a$ for a square `a`: exactly 0 when some pivot is
+ *     at most `eps`, and 1 for the empty matrix. `a` is copied.
+ *   `int solve_real(vector<vector<double>> a,
+ *     const vector<double>& b, vector<double>& x, double eps = 1e-9)`
+ *     solves the `n = sz(a)` equations `a * x = b` in `m = sz(x)`
+ *     unknowns, so size `x` first. Returns 0 if there is no solution
+ *     (`x` is left as it was), 1 if there is exactly one, and 2 if
+ *     there are infinitely many. For 1 and 2 it writes a solution
+ *     into `x`, with every free (non-pivot) unknown set to 0. `a` and
+ *     `b` are not changed.
  * Usage:
  *   vector<double> x(m);
  *   int k = solve_real(a, b, x); // 0 none, 1 unique, 2 many
@@ -14,18 +37,27 @@
  *   vi piv = gauss_real(a, m).first; // rank sz(piv)
  * Tweak: For badly scaled equations, divide each nonzero row
  *   and its right-hand side by the largest absolute coefficient
- *   in that row. All three functions accept a custom `eps`.
+ *   in that row.
  * Example:
- *   // Expected steps to absorption: E_v = 1 + sum_w P_vw E_w,
- *   // E_t = 0, i.e. (I - P) E = 1 on the transient states.
+ *   vector<double> x(2);
+ *   int k = solve_real({{2, 1}, {1, 3}}, {4, 7}, x);
+ *   // k = 1, x = {1, 2}
+ *   k = solve_real({{1, 1}, {2, 2}}, {1, 2}, x); // 2, x = {1, 0}
+ *   k = solve_real({{1, 1}, {2, 2}}, {1, 3}, x); // 0
+ *   double d = det_real({{1, 2}, {3, 4}}); // -2
+ *   // Random walk on 0..3, reflecting at 0: expected steps to
+ *   // reach 3. E_3 = 0, else E_v = 1 + average of E_w over the
+ *   // neighbors w. The system has cycles, so no plain DP.
+ *   int n = 4;
  *   vector<vector<double>> a(n, vector<double>(n));
  *   vector<double> b(n, 1), e(n);
  *   rep(v, 0, n) {
  *     a[v][v] = 1;
- *     if (v == t) { b[v] = 0; continue; }
- *     for (auto [w, pr] : out[v]) a[v][w] -= pr;
+ *     if (v == n - 1) { b[v] = 0; continue; }
+ *     vi nb = v ? vi{v - 1, v + 1} : vi{1};
+ *     for (int w : nb) a[v][w] -= 1.0 / sz(nb);
  *   }
- *   solve_real(a, b, e);
+ *   solve_real(a, b, e); // e = {9, 8, 5, 0}
  * Notes: The answer type decides the method: a probability or
  *   expectation as a real number needs this, "mod p" answers need
  *   the mod p version (exact). `eps` near $10^(-9)$ suits entries

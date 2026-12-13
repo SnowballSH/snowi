@@ -1,30 +1,40 @@
 """
-Title: Edge colouring
-Description: `edge_colouring`: a bipartite multigraph with $Delta$
-  colours, the maximum degree (Kőnig). `vizing`: a simple graph with
-  at most $Delta + 1$ colours (Misra-Gries).
+Title: Edge coloring
+Description: Color edges so that no two incident edges share
+  a color. For maximum degree $Delta$, `edge_colouring` uses
+  $Delta$ colors on a bipartite multigraph (Kőnig). On a simple
+  graph, `vizing` uses at most $Delta + 1$ colors (Misra-Gries).
 Precondition: `edge_colouring`: edges `(u, v)` with `u` in `[0, L)`
   on the left and `v` in `[0, R)` on the right; parallel edges are
   fine. `vizing`: vertices `0..n-1`, no loops or parallel edges.
 Time: $O(m (n + Delta))$ time and $8 n Delta$ bytes, $n$ the number
   of vertices.
+Interface:
+  `edge_colouring(L, R, edges)` returns `col`, a list with `col[e]` the color
+    of edge `edges[e] = (u, v)`. Here `u` is a left vertex in `[0, L)` and `v`
+    a right vertex in `[0, R)`: the two sides are numbered separately, each
+    from 0. Colors are in `[0, D)`, where `D` is the largest degree, and
+    edges that share a vertex get different colors.
+  `vizing(n, edges)` returns the same kind of list for an undirected simple
+    graph on vertices `0..n-1`, with colors in `[0, D]`. It may use all `D +
+    1` colors even when `D` are enough.
 Usage:
   col = edge_colouring(L, R, edges)  # in [0, Delta)
   col2 = vizing(n, edges)  # in [0, Delta]
 Example:
   >>> edge_colouring(2, 2, [(0, 0), (0, 1), (1, 0), (1, 1)])
   [1, 0, 0, 1]
-  >>> vizing(3, [(0, 1), (1, 2), (2, 0)])  # odd cycle: 3 colours
+  >>> vizing(3, [(0, 1), (1, 2), (2, 0)])  # odd cycle: 3 colors
   [0, 1, 2]
   >>> # A matrix with all row and column sums k as k permutation
   >>> # matrices: one edge (i, j) per unit of a[i][j].
-Notes: For each edge, take a colour `a` free at `u` and `b` free at
+Notes: For each edge, take a color `a` free at `u` and `b` free at
   `v`. If they differ, flip `a` and `b` along the alternating path
-  from `v` that starts with colour `a`; in a bipartite graph it
-  cannot reach `u`, and afterwards `a` is free at both ends. `vizing`
-  recolours a fan of neighbours of `u` and one alternating path per
+  from `v` that starts with color `a`; in a bipartite graph it
+  cannot reach `u`, and afterward `a` is free at both ends. `vizing`
+  recolors a fan of neighbors of `u` and one alternating path per
   edge. Deciding whether a general graph needs $Delta$ or
-  $Delta + 1$ colours is NP-hard.
+  $Delta + 1$ colors is NP-hard.
 Source: Kőnig's proof by alternating paths; kactl EdgeColoring
   (CC0).
 Status: stress-tested against brute force
@@ -38,7 +48,7 @@ def edge_colouring(L, R, edges):
     deg[L + v] += 1
     ends.append(u ^ (L + v))
   D = max(deg, default=0)
-  at = [-1] * ((L + R) * D)  # at[x * D + c]: edge coloured c
+  at = [-1] * ((L + R) * D)  # at[x * D + c]: edge colored c
   for e, (u, v) in enumerate(edges):
     u, v, a, b = u * D, (L + v) * D, 0, 0
     while at[u + a] >= 0:
@@ -64,11 +74,11 @@ def vizing(n, edges):
     cc[a] += 1
     cc[b] += 1
   K = max(cc) + 1
-  adj = [-1] * (n * K)  # adj[x * K + c]: neighbour via colour c
+  adj = [-1] * (n * K)  # adj[x * K + c]: neighbor via color c
   fr, fan = [0] * n, [0] * n
   for u, v in edges:
     fan[0], loc, ind = v, [0] * K, 0
-    # fan: next is u's neighbour via the free colour
+    # fan: next is u's neighbor via the free color
     while True:
       d = fr[v]
       if loc[d] or adj[u * K + d] < 0:

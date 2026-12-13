@@ -1,17 +1,26 @@
 /**
  * Title: Longest increasing subsequence
- * Description: Indices of one longest strictly increasing
- *   subsequence of `a`, in increasing order. While it runs,
- *   `k + 1` is the length of the longest one ending at `i`.
+ * Description: Returns the indices of one longest strictly
+ *   increasing subsequence of `a`, in increasing order.
  * Precondition: Values only need `<`. `a` may be empty.
  * Time: $O(n log n)$.
+ * Interface:
+ *   `vi lis(const vector<T>& a)` returns 0-indexed positions
+ *     `idx[0] < idx[1] < ...` with `a[idx[0]] < a[idx[1]] < ...`, as
+ *     many as possible, so `sz(idx)` is the LIS length. It is empty
+ *     for an empty `a`. Equal values never chain. Of all longest
+ *     subsequences it returns one whose last value is smallest. `a`
+ *     is not changed.
  * Usage:
  *   vi idx = lis(a); // a[idx[0]] < a[idx[1]] < ...
  *   int len = sz(idx);
  * Tweak: Longest non-decreasing: `upper_bound` instead of
  *   `lower_bound`. Decreasing: negate the values, or search with
- *   `greater<T>()` as a fourth argument.
+ *   `greater<T>()` as a fourth argument. Length of the longest one
+ *   ending at each `i`: it is `k + 1` inside the loop.
  * Example:
+ *   lis(vi{3, 1, 4, 1, 5, 9, 2, 6}); // {1, 2, 4, 7}: 1 4 5 6
+ *   lis(vi{2, 2, 2}); // {2}: strict, so length 1
  *   // Most envelopes nested strictly in both width and height:
  *   // sort by width up, height down for equal widths, so two
  *   // equal widths never chain; then LIS on the heights.
@@ -24,17 +33,19 @@
  *   int best = sz(lis(h));
  * Notes: `tail[k]` is the smallest last value of an increasing
  *   subsequence of length `k + 1` seen so far; it stays sorted.
- *   Cues: fewest deletions to make an array strictly increasing
- *   is `n - LIS` (non-decreasing: the Tweak); fewest changes to
- *   make it strictly increasing with any integers is `n` minus
- *   the longest non-decreasing subsequence of `a[i] - i` (if
- *   values must stay `>= 1`, first drop every `i` with
- *   `a[i] <= i`). Dilworth: the fewest non-increasing
- *   subsequences covering `a` equals the LIS
+ *   Cues: the fewest deletions that make an array strictly
+ *   increasing is `n - LIS` (non-decreasing: the Tweak). The
+ *   fewest changes that make it strictly increasing, with any
+ *   integers allowed, is `n` minus the longest non-decreasing
+ *   subsequence of `a[i] - i` (if values must stay `>= 1`, first
+ *   drop every `i` with `a[i] <= i`). Dilworth: the fewest
+ *   non-increasing subsequences that cover `a` equals the LIS
  *   length. Pairs ordered in two coordinates: sort by one, LIS on
- *   the other, with the tie order chosen as in the Example. `i`
- *   lies in some LIS iff $"end"[i] + "start"[i] - 1 = L$ (`start`
- *   from the reversed, negated array); in every LIS iff also no
+ *   the other, with the tie order chosen as in the Example. With
+ *   `end[i]` the length of the longest one ending at `i` and
+ *   `start[i]` the longest one starting at `i` (run on the
+ *   reversed, negated array), `i` lies in some LIS iff
+ *   $"end"[i] + "start"[i] - 1 = L$, and in every LIS iff also no
  *   other such `j` has the same `end[j]`. Counting LIS: a Fenwick
  *   tree over values storing (length, count) pairs.
  * Source: kactl LIS (CC0).

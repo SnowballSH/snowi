@@ -1,28 +1,51 @@
 """
 Title: Binomial coefficients
-Description: Factorials modulo `MOD` up to `n` give $binom(n, k)$
-  (0 outside $0 <= k <= n$), $n!\/(n - k)!$, multinomials, Catalan
-  numbers and $1\/i$ in $O(1)$. `Lucas` gives $binom(n, k)$ modulo
-  a small prime `p` for huge `n` and `k`.
-Precondition: `MOD` prime and $> n$. Arguments at most `n` (in
-  `multinom` their sum): `catalan(k)` needs $2k <= n$, `inv(i)`
-  needs $i >= 1$. `Lucas`: `p` prime up to about $10^6$;
-  $n, k >= 0$.
-Time: $O(n)$ to build, $O(1)$ per query; $n = 2 dot 10^6$ builds
+Description: Factorials mod `MOD` up to `N` inclusive give
+  $binom(n, k)$ (0 outside $0 <= k <= n$), $n!\/(n - k)!$,
+  multinomials, Catalan numbers and $1\/i$ in $O(1)$. `Lucas`:
+  $binom(n, k)$ mod a small prime `p` for huge `n`, `k`.
+Precondition: `MOD` prime and $> N$. Arguments at most `N` (in
+  `multinom` their sum): `catalan(k)` needs $2k <= N$, `inv(i)`
+  needs $i >= 1$. `Lucas`: `p` prime up to about $10^6$.
+Time: $O(N)$ to build, $O(1)$ per query; $N = 2 dot 10^6$ builds
   in about 0.15 s, $10^7$ in 0.6 s. `Lucas`: $O(p)$ to build,
   $O(log_p n)$ per query.
+Interface:
+  `bc = Binom(N)` builds the lists `bc.fact[i]` $= i!$ and
+    `bc.ifact[i]` $= 1\/i!$ mod `MOD` for every `0 <= i <= N`, `N`
+    included. Every result below is in `[0, MOD)`.
+  `bc.C(n, k)` returns $binom(n, k)$ for `n <= N`. It returns 0 when
+    `k < 0` or `k > n`, which includes every negative `n`. `n > N`
+    raises `IndexError`.
+  `bc.perm(n, k)` returns $n!\/(n - k)!$, the number of ordered
+    choices of `k` out of `n`, for `n <= N`; 0 when `k < 0` or
+    `k > n`.
+  `bc.multinom(ks)` takes a list of counts $k_i >= 0$ with sum at
+    most `N` and returns $(sum k_i)!\/product k_i !$, the number of
+    arrangements of a multiset; 1 for an empty list.
+  `bc.catalan(k)` returns $C_k = binom(2k, k)\/(k + 1)$ for `k >= 0`
+    and `2 * k <= N`; $C_0 = 1$.
+  `bc.inv(i)` returns $1\/i$ mod `MOD` for `1 <= i <= N`.
+  `lu = Lucas(p)` builds tables of size `p` for a prime `p`. It does
+    not use `MOD`.
+  `lu.C(n, k)` returns $binom(n, k)$ mod `p`, in `[0, p)`, for
+    integers of any size; 0 when `k < 0` or `k > n`.
 Usage:
   bc = Binom(2 * n)
   bc.C(5, 2), bc.perm(5, 2), bc.catalan(3)  # 10 20 5
   bc.multinom([2, 1, 1]), bc.inv(4)  # 12, 1/4
-  Lucas(10007).C(10**18, 12345)
+  Lucas(10007).C(10**18, 12345)  # 9411
 Tweak: In hot loops alias the lists, `f, fi = bc.fact, bc.ifact`,
   and inline `f[n] * fi[k] % MOD * fi[n - k] % MOD`.
 Uses: numtheory/modpow
 Example:
   >>> bc = Binom(10)
-  >>> bc.C(5, 2), bc.C(5, 6), bc.C(-1, 0), bc.perm(5, 2)
-  (10, 0, 0, 20)
+  >>> bc.fact[10], bc.ifact[0]  # the tables include index N
+  (3628800, 1)
+  >>> bc.C(5, 2), bc.C(5, 6), bc.C(5, -1), bc.C(-1, 0)
+  (10, 0, 0, 0)
+  >>> bc.perm(5, 2), bc.perm(3, 3), bc.multinom([])
+  (20, 6, 1)
   >>> [bc.catalan(k) for k in range(6)]
   [1, 1, 2, 5, 14, 42]
   >>> bc.multinom([2, 1, 1])  # arrangements of "aabc"

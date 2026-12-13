@@ -5,9 +5,8 @@ Offline means every operation is read before any answer is due, so
 the answers may be computed in any order. Choose the order that
 makes the structure static, insert-only or monotone. It does not
 apply when queries are decoded with the previous answer (forced
-online) or the problem is interactive, unless the answers are
-predictable (Fake online below). Keep each query's index and
-print in input order.
+online) or the problem is interactive. Keep each query's index
+and print in input order.
 ]
 
 === Reordering
@@ -41,7 +40,7 @@ print in input order.
 #fact[Rectangles in the $(l, r)$ plane][To count pairs or triples
   over all subarrays of `[L, R]`, describe the valid $(l, r)$ of
   each element as $O(1)$ rectangles $[a, b] times [c, d]$, $O(n)$ in
-  total. Sweep $L$ downwards: a rectangle adds $(b + 1 - L) g(R)$
+  total. Sweep $L$ downward: a rectangle adds $(b + 1 - L) g(R)$
   while $a <= L <= b$ and $(b - a + 1) g(R)$ once $L < a$, with
   $g(R) = |[c, d] inter [1, R]|$. Range adds on $[c, d]$ into
   Fenwick trees for the count, $sum (b + 1)$ and $sum (b - a + 1)$
@@ -77,24 +76,30 @@ for r in range(n + 1):
     last[a[r]] = r
     fw.add(r, 1)",
 )
+#import "/typst/fig.typ": *
+#canvas(
+  220pt,
+  52pt,
+  tag(68pt, 13pt, [`a`]),
+  cells(78pt, 8pt, ([3], [1], [3], [2], [1]), marks: ("2": tint, "3": tint, "4": tint)),
+  span(91pt, 143pt, 23pt, [`[1, 5)`: 3 marks]),
+  place(dx: 0pt, dy: 34pt, box(width: 220pt, align(center)[
+    After `r = 5` the marks (shaded) are the last 3, 2 and 1: `a[1, 5)` has 3
+    distinct values.
+  ])),
+)
 #fact[Reverse time][Only deletions (cut edges, remove vertices,
-  block cells): apply all of them, then walk backwards so that
+  block cells): apply all of them, then walk backward so that
   each deletion becomes an insertion into a DSU or a growing set,
   and reverse the answers. "Components after each removal" is the
   standard case; an element that is never deleted is inserted at
   the start.]
 ]
-#fact[Fake online][Queries decoded with the previous answer, but
-  the answers are monotone in time (connected until some deletion,
-  then never again): decode as if every answer were the first
-  kind, find the switch offline (reverse time), and print the
-  other kind from there on. Queries decoded wrongly after the
-  switch cannot change any answer.]
 #fact[Final positions]["Insert after the `k`-th element", mixed
-  with queries: walk the insertions backwards over $q$ free slots
+  with queries: walk the insertions backward over $q$ free slots
   (a Fenwick tree of ones); each takes the $(k + 1)$-th free slot
   (`lower_bound`) and removes it. That slot is its final index, so
-  the sequence becomes static: replay forwards, switching slots
+  the sequence becomes static: replay forward, switching slots
   on, and find the `k`-th active slot with the same descent.]
 #fact[Thresholds][$max - min$ of a set is the number of integers
   $t$ with some value $<= t$ and some value $> t$, and
@@ -105,7 +110,7 @@ for r in range(n + 1):
   followed by a 0 exactly for $t$ in $[a_(i + 1), a_i)$: one range
   add per pair on a segment tree over thresholds, two pairs per
   point update. MST weight by thresholds: _Graph theory facts_.]
-#fact[Nested thresholds][To minimise such a cost over free cells,
+#fact[Nested thresholds][To minimize such a cost over free cells,
   solve each 0/1 problem; the optima add up to the true optimum if
   they can be chosen nested (decreasing in $t$). That holds when
   every threshold has the same cost $f$, submodular:
@@ -141,11 +146,7 @@ for r in range(n + 1):
   the range, so drop it. At most twice as many edges as pending
   ones survive, so below the top call each level of the recursion
   holds $O(q)$ edges. Before the right half, apply the changes of
-  states $L + 1, dots, "mid"$.
-  The leaves come in time order (in a segment tree over time too),
-  so a value decoded with the previous answer, such as a new weight
-  but not which edge changes, can be read just before the right
-  half that first holds its state.]
+  states $L + 1, dots, "mid"$.]
 #fact[Parallel binary search][Each query wants the first time (or
   the smallest value) at which its monotone condition holds, and a
   check needs the state after $t$ updates: run all binary searches
@@ -160,6 +161,26 @@ for r in range(n + 1):
   prefix of `[m, hi)`. Each level extends $O(n)$ tables by one
   element: $O(n log n)$ extensions plus one combination per
   query.]
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  220pt,
+  56pt,
+  cells(
+    45pt,
+    8pt,
+    range(10).map(i => []),
+    marks: ("2": tint, "3": tint, "4": tint, "5": tint, "6": tint, "7": tint),
+  ),
+  edge((110pt, 5pt), (110pt, 21pt), stroke: 1.2pt + ink),
+  span(71pt, 109pt, 24pt, [suffix `[l, m)`]),
+  span(111pt, 149pt, 24pt, [prefix `[m, r)`]),
+  place(dx: 0pt, dy: 36pt, box(width: 220pt, align(center)[
+    `[lo, hi) = [0, 10)`, `m = 5`: the query `[2, 8)` joins the table of
+    `[2, 5)`, grown leftward from `m`, with that of `[5, 8)`, grown rightward.
+  ])),
+)
+]
 #fact[Requests per segment-tree node][A range query splits into
   $O(log n)$ canonical nodes; when a node's part of the answer
   depends on values from the query (the maximum left of the node),

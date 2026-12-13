@@ -7,6 +7,18 @@ Precondition: Points are tuples (or lists) of three comparable
   values; `c` is compressed inside.
 Time: $O(n log^2 n)$, recursion depth $log_2 n$. In PyPy,
   $n = 10^5$ takes about 1.3 s and $2 dot 10^5$ about 2.8 s.
+Interface:
+  `dominance(p)` takes the points `p[i] = (a, b, c)` and returns a
+    list `cnt` with `len(p)` entries: `cnt[i]` is the number of
+    `j != i` with `p[j][0] <= p[i][0]`, `p[j][1] <= p[i][1]` and
+    `p[j][2] <= p[i][2]`. All three comparisons are non-strict, so
+    two equal points count each other. `p` is not changed; an empty
+    `p` gives `[]`.
+  Inside, the points are sorted by `(a, b, c)`, which settles the
+    first condition: only an earlier point can count for a later one.
+    `rec(l, r)` solves both halves of `idx[l:r]`, then counts the
+    left half into the right half with a sweep over `b` and a Fenwick
+    tree over `c` (the figure).
 Usage:
   cnt = dominance(pts)  # pts: list of (a, b, c)
 Tweak: Strict `<` in `b`: use `<` in the sweep; in `c`:
@@ -18,16 +30,20 @@ Tweak: Strict `<` in `b`: use `<` in the sweep; in `c`:
   recurse right, sorting copies of both halves by `b` instead of
   merging.
 Example:
+  >>> # (4, 4, 2) covers (1, 3, 2) and (2, 1, 1)
   >>> dominance([(1, 3, 2), (2, 1, 1), (3, 2, 3), (4, 4, 2)])
   [0, 0, 1, 2]
+  >>> # the two copies of (1, 1, 1) count each other
   >>> dominance([(1, 1, 1), (2, 2, 2), (1, 1, 1), (0, 5, 0)])
   [1, 2, 1, 0]
+  >>> dominance([])
+  []
 
   # Replace the merge step in rec(l, r) for CDQ on time.
   # Start idx in operation order. Its two halves are now
   # sorted by Y. Operation t adds (X[t], Y[t]) or, if ask[t],
   # counts prior points with both coordinates <= its own.
-  # Compress X for the Fenwick tree and initialise res to 0.
+  # Compress X for the Fenwick tree and initialize res to 0.
   k, merged = l, []
   for i in range(m, r):
     t = idx[i]
@@ -57,7 +73,7 @@ Notes: Think of it for "count pairs `j < i` with two more
   two-pointer count, a convolution. A static rectangle count needs
   no CDQ: sweep $x$ with a Fenwick tree over $y$.
 Uses: ds/fenwick
-Source: Chen Danqi (CDQ); UCup S4-S5 Training Packet 14.
+Source: Chen Danqi (CDQ).
 Status: stress-tested against brute force
 """
 

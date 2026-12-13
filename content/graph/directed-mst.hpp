@@ -10,10 +10,21 @@
  *   possible, so test `par.empty()`. Self-loops and parallel edges
  *   are fine.
  * Time: $O(m log m)$.
+ * Interface:
+ *   `DirectedMST g(n)` starts with vertices `0..n-1` and no edges.
+ *   `g.add_edge(a, b, w)` adds the one-way edge `a -> b` of weight `w` (`ll`,
+ *     any sign).
+ *   `g.solve(root)` picks $n - 1$ edges of least total weight such that every
+ *     vertex except `root` has exactly one picked edge entering it and is
+ *     reachable from `root` along picked edges. It returns `{cost, par}`, a
+ *     `pair<ll, vi>`: `cost` is that total and `par[v]` is the tail of the
+ *     edge picked into `v`, so the edge is `par[v] -> v`; `par[root]` is -1.
+ *     If `root` does not reach every vertex it returns `{-1, {}}`. It can be
+ *     called again, for another root or after adding edges.
  * Usage:
  *   DirectedMST g(n);
  *   g.add_edge(a, b, w); // a -> b
- *   auto [cost, par] = g.solve(root);
+ *   auto [cost, par] = g.solve(root); // par empty: impossible
  * Tweak: Free root: add a vertex `n` with edges `n -> v` of
  *   weight $B = 1 + sum |w|$ and solve `DirectedMST(n + 1)` from
  *   `n`. One root suffices iff exactly one `v` has `par[v] == n`;
@@ -30,7 +41,7 @@
  * Notes: Think of it when every vertex needs exactly one supplier
  *   along directed edges and all must be reachable from a source:
  *   "broadcast from 1", "each node copies from one other node",
- *   "a one-way pipe from a neighbour". An undirected MST is wrong
+ *   "a one-way pipe from a neighbor". An undirected MST is wrong
  *   for one-way edges. "Build your own well for `c[v]` or take a
  *   pipe": a super root with edges of weight `c[v]` (several roots
  *   allowed, no `B` needed). Idea: each vertex picks its cheapest

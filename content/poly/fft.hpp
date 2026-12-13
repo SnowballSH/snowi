@@ -1,34 +1,57 @@
 /**
  * Title: Fast Fourier transform
- * Description: `fft_conv(a, b)` multiplies polynomials with real
- *   coefficients in doubles. `fft(a)` replaces `a` in place by its
- *   values at the powers of $omega = e^((2 pi i) / n)$: `a[k]`
- *   becomes $sum_j a_j omega^(j k)$.
- * Precondition: For `fft`, `sz(a)` is a positive power of two.
- *   For integer coefficients, rounding worked in tests with
- *   Euclidean norms $norm(a) norm(b) < 4 dot 10^14$. A simpler
- *   bound is $n dot max abs(a_i) dot max abs(b_j) < 4 dot 10^14$,
- *   where $n$ is the longer input length. For example, $2^18$
- *   coefficients up to $3 dot 10^4$ in magnitude meet this bound.
+ * Description: `fft_conv(a, b)` returns
+ *   $c_k = sum_(i + j = k) a_i b_j$ for real coefficients, in
+ *   doubles. `fft(a)` replaces `a[k]` by $sum_j a_j omega^(j k)$,
+ *   $omega = e^((2 pi i) / n)$, `n = sz(a)`.
+ * Precondition: `fft`: `n` is a power of two; `fft_conv` pads
+ *   itself. Integer coefficients: rounding the result was exact in
+ *   tests while the Euclidean norms satisfy
+ *   $norm(a) norm(b) < 4 dot 10^14$. A simpler sufficient bound is
+ *   $n dot max abs(a_i) dot max abs(b_j) < 4 dot 10^14$ with $n$ the
+ *   longer input length, e.g. $2^18$ coefficients up to
+ *   $3 dot 10^4$ in magnitude.
  * Time: $O(n log n)$. A $2^19 times 2^19$ product takes about 0.15 s.
+ * Interface:
+ *   `vd fft_conv(const vd& a, const vd& b)` returns `c` with
+ *     $c_k = sum_(i + j = k) a_i b_j$ as doubles: `sz(a) + sz(b) - 1`
+ *     entries, or `{}` if `a` or `b` is empty. Entry `i` is the
+ *     coefficient of $x^i$. The inputs can have any lengths and
+ *     signs and are not changed. For integer inputs take
+ *     `llround(c[k])`; it is exact under the bound in Precondition.
+ *   `void fft(vector<cd>& a)` overwrites `a`. With `n = sz(a)` and
+ *     $omega = e^((2 pi i) / n)$, the new `a[k]` is
+ *     $sum_j a_j omega^(j k)$, the polynomial's value at $omega^k$,
+ *     for `k = 0..n-1` in this order. `n` must be a power of two
+ *     (1 is allowed); pad with zeros yourself. Nothing is divided by
+ *     `n`.
+ *   `fft(a); reverse(a.begin() + 1, a.end());` and then dividing
+ *     every entry by `n` is the inverse transform: values back to
+ *     coefficients.
+ *   `cd` is `complex<double>` and `vd` is `vector<double>`.
  * Usage:
  *   vd c = fft_conv({1, 2, 3}, {4, 5}); // about {4, 13, 22, 15}
  *   ll x = llround(c[2]); // 22
  * Tweak: Inverse transform: `fft(a)`, then
  *   `reverse(a.begin() + 1, a.end())` and divide by `n`.
+ * Example:
+ *   vector<cd> a{1, 2, 0, 0}; // 1 + 2x
+ *   fft(a); // values at 1, i, -1, -i: {3, 1+2i, -1, 1-2i}
+ *   fft(a), reverse(a.begin() + 1, a.end());
+ *   for (cd& x : a) x /= 4; // back to about {1, 2, 0, 0}
  * Notes: `fft_conv` packs `a` and $2^e b$ into one complex vector
  *   and squares it, so a product costs two transforms. The packed
  *   error grows with $norm(a)^2 + norm(b)^2$, so $2^e$ (exact in
  *   floating point) evens out the norms; without it weights times a
  *   0/1 mask round wrongly. Roots come from `polar` directly rather
  *   than repeated multiplication, which keeps them accurate. The
- *   error depends on the input norms even when coefficients cancel.
- *   In the worst case found (unbalanced
- *   magnitudes, a result just past a power of two) rounds within
- *   0.41 at $4 dot 10^14$ and fails near $4.7 dot 10^14$. Use
- *   `conv_mod` if you need residues for larger inputs. Cues:
- *   integer convolutions whose exact values exceed the NTT modulus
- *   (counts of pair sums, wildcard string matching via
+ *   error depends on the input norms even when coefficients cancel
+ *   in the result. The worst case found (unbalanced magnitudes, a
+ *   result length just past a power of two) is off by 0.41 at
+ *   $norm(a) norm(b) = 4 dot 10^14$ and rounds wrongly near
+ *   $4.7 dot 10^14$. Use `conv_mod` if you need residues for larger
+ *   inputs. Cues: integer convolutions whose exact values exceed the
+ *   NTT modulus (counts of pair sums, wildcard string matching via
  *   $sum (x - y)^2 x y$), real-valued signals.
  * Source: kactl FastFourierTransform (CC0).
  * Status: stress-tested against the schoolbook product

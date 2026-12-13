@@ -30,5 +30,5 @@ icpc = true
 
 [[entry]]
 note = "modelling"
-title = "Flow and cut modelling"
+title = "Flow and cut modeling"
 icpc = true

@@ -8,17 +8,30 @@
  * Time: $O(n^3)$, at most one search per vertex; far faster in
  *   practice: about 0.3 s for a random graph with $n = 10^5$,
  *   $m = 2 dot 10^5$, under 0.05 s for paths and random trees.
+ * Interface:
+ *   `pair<int, vi> general_matching(g)` takes `g` as `vector<vi>`,
+ *     `g[v]` listing the neighbors of `v`, and does not change it.
+ *     Returns `{k, mate}`: `k` is the largest number of edges no two of
+ *     which share a vertex, and `mate` (length `n`) is one such choice:
+ *     `mate[v]` is the vertex paired with `v`, so `mate[mate[v]] == v`,
+ *     or -1. Exactly `2 * k` entries are not -1. `n = 0` gives
+ *     `{0, {}}`.
  * Usage:
  *   vector<vi> g(n);
  *   g[u].push_back(v), g[v].push_back(u);
  *   auto [k, mate] = general_matching(g);
  * Example:
+ *   // The figure: triangle 0 1 2 and the path 2 - 3 - 4 - 5.
+ *   vector<vi> g{{1, 2}, {0, 2}, {0, 1, 3}, {2, 4}, {3, 5}, {4}};
+ *   auto [k, mate] = general_matching(g);
+ *   // k = 3, mate = {1, 0, 3, 2, 5, 4}
  *   // Players alternately move a token to an unvisited
- *   // neighbour; whoever cannot move loses. The first player
+ *   // neighbor; whoever cannot move loses. The first player
  *   // wins from s iff every maximum matching covers s.
  *   auto h = g;
  *   h[s].clear();
- *   for (auto& adj : h) erase(adj, s);
+ *   for (auto& adj : h)
+ *     adj.erase(remove(all(adj), s), adj.end());
  *   bool first_wins = general_matching(h).first < k;
  * Notes: Do not make a general graph bipartite by doubling the
  *   vertices: a triangle then gets 3 edges instead of 1 pair.

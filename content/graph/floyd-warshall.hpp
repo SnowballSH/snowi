@@ -8,6 +8,17 @@
  * Precondition: `d` is $n times n$; keep the lightest of parallel
  *   edges; $n dot max|w| < 2^62$ (no overflow).
  * Time: $O(n^3)$.
+ * Interface:
+ *   `floyd_warshall(d)` rewrites the $n times n$ matrix `d` in place and
+ *     returns nothing. Vertices are `0..n-1`.
+ *   `d[i][j]` before the call is the weight of the edge `i -> j`, any sign,
+ *     and `LLONG_MAX` if there is none. The diagonal may hold `LLONG_MAX` or
+ *     0; a self-loop there matters only if negative. For an undirected edge
+ *     set both `d[u][v]` and `d[v][u]`.
+ *   `d[i][j]` after the call is the smallest total weight of a walk from `i`
+ *     to `j`. It is `LLONG_MAX` if `i` does not reach `j`, and `LLONG_MIN` if
+ *     some walk from `i` to `j` passes a negative cycle. Otherwise `d[i][i]`
+ *     is 0.
  * Usage:
  *   vector<vector<ll>> d(n, vector<ll>(n, LLONG_MAX));
  *   d[u][v] = min(d[u][v], w);

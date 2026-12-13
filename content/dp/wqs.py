@@ -5,11 +5,25 @@ Description: Minimum cost $F(k)$ using exactly `k` items when
   with no count limit where each item costs an extra `lam`.
   Finds the smallest `lam` whose solver count is at most `k`;
   then $F(k) = v - "lam" dot k$.
-Precondition: `solve(lam)` returns `(v, c)`. Minimise cost plus
-  `lam * count`, breaking ties toward the smallest count `c`.
+Precondition: `solve(lam)` returns `(v, c)`: the least cost
+  plus `lam * count`, and the smallest count `c` reaching it.
   The feasible counts form an interval containing `k`, and
   every slope $F(j + 1) - F(j)$ lies in $[-"hi", -"lo"]$.
 Time: $O(log("hi" - "lo"))$ calls to `solve`.
+Interface:
+  `wqs(k, lo, hi, solve)` returns $F(k)$, the least cost of a solution
+    with exactly `k` items. It calls `solve` about
+    $log_2 ("hi" - "lo") + 1$ times, with `lo <= lam <= hi`.
+  `solve(lam)` solves the problem with the count free and `lam` added
+    to the cost of every item used (`lam < 0` is a reward). It returns
+    a pair `(v, c)` with $v = min_j (F(j) + "lam" dot j)$ and `c` the
+    smallest `j` that reaches this minimum.
+  `lo`, `hi` are ints with `lo <= F(j) - F(j + 1) <= hi` for all
+    feasible `j` and `j + 1`: `-C` and `C` when one more item changes
+    the best cost by at most `C`. A range that is too narrow gives a
+    wrong answer without any warning.
+  `-wqs(k, lo, hi, solve)` is the largest value with exactly `k` items
+    when `solve` minimizes negated values, as in the Example.
 Usage:
   best = wqs(k, -C, C, solve)  # |slopes| <= C
 Tweak: Ties toward more items: search the largest `lam` with
@@ -25,6 +39,10 @@ Example:
   ...   return min(skip, take)
   >>> [-wqs(k, -14, 14, solve) for k in range(4)]
   [0, 5, 10, 8]
+  >>> solve(5), solve(4)  # 0, 1 or 2 items tie at lam = 5
+  ((0, 0), (-2, 2))
+  >>> [-wqs(k, 0, 14, solve) for k in range(4)]  # at most k
+  [0, 5, 10, 10]
 Notes: Why the tie rule: with ties toward fewer items, the
   reported count is the smallest optimal count, which never
   increases with `lam`, and it first drops to `k` or below at
@@ -49,7 +67,7 @@ Notes: Why the tie rule: with ties toward fewer items, the
   of bisection on a float `lam`. All $F(k)$ at once: query `lam`
   at chord slopes of known points; each call finds a new vertex
   or proves a segment straight.
-Source: IOI 2016 "Aliens"; Packet 07 (UCup).
+Source: IOI 2016 "Aliens".
 Status: stress-tested against exhaustive search
 """
 

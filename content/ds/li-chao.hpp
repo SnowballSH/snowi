@@ -5,18 +5,39 @@
  *   for `x` in `[l, r)`. `query(x)` returns `INF` if no line covers
  *   `x`.
  * Precondition: `xs` is sorted and non-empty; `query(x)` needs `x`
- *   in `xs`; `l` and `r` may be any values. Every `k * x` and
- *   `k * x + m` with `x` in `xs` fits in `ll` and is below `INF`
- *   (e.g. $|k|, |x| <= 10^9$ and $|m| <= 10^18$).
+ *   in `xs`; `l`, `r` may be any values. For `x` in `xs`, `k * x`
+ *   and `k * x + m` fit in `ll`, below `INF`
+ *   (e.g. $|k|, |x| <= 10^9$, $|m| <= 10^18$).
  * Time: $O(log n)$ per line or query, $O(log^2 n)$ per segment.
+ * Interface:
+ *   `LiChao lc(xs)` takes every `x` that will be queried, as a
+ *     sorted, non-empty `vector<ll>`; duplicates are fine. There are no
+ *     lines yet.
+ *   `lc.add_line(k, m)` adds the line $y = k x + m$ for every `x`.
+ *   `lc.add_segment(k, m, l, r)` adds $y = k x + m$ for `l <= x < r`
+ *     only. `l` and `r` are `x` values, not indices, and need not be
+ *     in `xs`. Nothing is added if no point of `xs` is in `[l, r)`.
+ *   `lc.query(x)` returns the minimum of $k x + m$ over the added
+ *     lines that exist at `x`, and `LiChao::INF` ($2^63 - 1$) if there
+ *     is none. `x` must be an element of `xs`.
+ *   `-lc.query(x)` is the maximum of the lines at `x` if each was
+ *     added negated, as `add_line(-k, -m)`.
+ *   `lc.K[v]`, `lc.M[v]` are the slope and intercept kept at node `v`:
+ *     root 1, children `2v` and `2v + 1`, the leaf of `xs[i]` at
+ *     `lc.size + i`.
  * Usage:
  *   LiChao lc(xs); // vector<ll>, the query points
  *   lc.add_line(k, m); lc.add_segment(k, m, l, r);
  *   ll y = lc.query(x);
- * Tweak: Online `x` in a large range: create children on demand
- *   over the integers `[lo, hi)` and use `mid` itself instead of
- *   `xs[mid]`.
+ * Tweak: Max: add `(-k, -m)`, negate the answer.
+ *   Online `x`: create children on demand over the integers
+ *   `[lo, hi)` and use `mid` instead of `xs[mid]`.
  * Example:
+ *   LiChao t({0, 1, 2, 3, 4, 5, 6, 7});
+ *   t.add_line(1, 0); t.add_line(-1, 5);
+ *   t.query(1); t.query(4); // 1 and 1: min(x, 5 - x)
+ *   t.add_segment(0, -5, 2, 4); // y = -5 at x = 2, 3
+ *   t.query(3); t.query(4); // -5 and 1
  *   // dp[j] = min over i < j of dp[i] + (h[j] - h[i])^2 + C
  *   LiChao lc(sorted_unique_h);
  *   lc.add_line(-2 * h[0], h[0] * h[0]); // dp[0] = 0
@@ -41,7 +62,7 @@
  *   node per level, so in a DFS log `(v, K[v], M[v])` before each
  *   change and undo the log on leaving the vertex. Subtree
  *   queries merge Li Chao trees.
- * Source: Li Chao tree as in cp-algorithms; Packet 06 (UCup).
+ * Source: Li Chao tree as in cp-algorithms.
  * Status: stress-tested against brute force
  */
 #pragma once

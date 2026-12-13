@@ -1,18 +1,51 @@
 /**
  * Title: Heavy-light decomposition
- * Description: `pos[v]`: DFS order, heavy child (largest subtree)
- *   first; chains (top `head[v]`) and subtrees
- *   `[pos[v], pos[v] + size[v])` are contiguous. `path(u, v)`:
- *   $O(log n)$ half-open ranges listed from `u` to `v`; those from
- *   `u` up to the LCA run against position order (walk each right
- *   to left). `edges = true` leaves out the LCA (edge values at
- *   their lower endpoint). `climb(x, w, keep)`: the upward ranges
- *   from `x` to its ancestor `w` (`w` itself if `keep`). Also `par`
- *   (-1 at the root), `depth`, `heavy` (-1 at leaves).
+ * Description: `pos[v]` is the index of `v` in a DFS order, heavy
+ *   child (largest subtree) first, so chains (top `head[v]`) and
+ *   subtrees, `[pos[v], pos[v] + size[v])`, are ranges of
+ *   positions. `path(u, v)` returns half-open ranges covering the
+ *   path, listed from `u` to `v`; within each range from `u` up to
+ *   the LCA the path runs right to left. `edges = true` leaves
+ *   out the LCA (edge values). `climb(x, w, keep)` returns the
+ *   upward ranges from `x` to its ancestor `w`, with `w` only if
+ *   `keep`. Also `par` (-1 at the root), `depth`, `heavy` (-1 at
+ *   leaves).
  * Precondition: `adj` holds both directions of the $n - 1$ edges of
  *   a tree on vertices `0..n-1`, $n >= 1$.
- * Time: $O(n)$ build (iterative); `path` returns $O(log n)$ ranges
- *   and `lca` takes $O(log n)$.
+ * Time: $O(n)$ build (iterative); `path` and `lca` take
+ *   $O(log n)$.
+ * Interface:
+ *   `HLD h(adj, root)` roots the tree at `root` (0 if left out).
+ *     `adj[v]` lists the neighbors of `v`; vertices are `0..n-1`.
+ *   `h.pos[v]` is the position of `v`, from 0 (the root) to `n - 1`.
+ *     Keep the value of `v` at index `pos[v]` of your segment tree.
+ *     A chain takes consecutive positions, its top first.
+ *   `h.path(u, v, edges)` returns a `vector<pii>` of ranges `{l, r}`,
+ *     each meaning the positions `[l, r)`. Together they hold every
+ *     vertex of the path exactly once, `u` and `v` included; for
+ *     `u == v` that is the one range `[pos[u], pos[u] + 1)`. First
+ *     come the ranges that go up from `u` to the LCA: inside each,
+ *     the path runs from position `r - 1` down to `l`. Then come
+ *     the ranges that go down to `v`: inside each, the path runs
+ *     from `l` up to `r - 1`. A sum, a maximum or a range update
+ *     can ignore the order. With `edges = true` (default `false`)
+ *     the LCA is left out, which leaves the lower endpoints of the
+ *     path's edges, and nothing for `u == v`.
+ *   `h.climb(x, w, keep)` returns the ranges of the path from `x` up
+ *     to `w`, which must be `x` or an ancestor of `x`. They are
+ *     listed from `x` upward and each runs from `r - 1` down to
+ *     `l`. `w` is included only if `keep`.
+ *   `h.subtree(v)` returns `{l, r}`: the positions `[l, r)` with
+ *     `l = pos[v]` and `r = pos[v] + size[v]` hold exactly `v` and
+ *     its descendants.
+ *   `h.lca(u, v)` returns the lowest common ancestor; `u` if
+ *     `u == v`.
+ *   `h.head[v]` is the top vertex (nearest the root) of `v`'s chain.
+ *   `h.heavy[v]` is the child of `v` with the largest subtree, at
+ *     position `pos[v] + 1`, and -1 if `v` is a leaf.
+ *   `h.par[v]` is the parent of `v` (-1 for the root), `h.depth[v]`
+ *     the number of edges from the root, and `h.size[v]` the number
+ *     of vertices in the subtree of `v`, itself included.
  * Usage:
  *   HLD h(adj); // rooted at 0; HLD h(adj, root)
  *   vector<ll> b(n); // ds/segtree (sum) over positions
@@ -62,7 +95,7 @@
  *   at most $2 log_2 n$, and with a segment tree a path query costs
  *   $O(log^2 n)$. Subtree of `v` when the root moves to `r`: if `r`
  *   is a proper descendant of `v`, it is everything outside the
- *   subtree of `v`'s child `c` towards `r` (climb from `r`: `c` is
+ *   subtree of `v`'s child `c` toward `r` (climb from `r`: `c` is
  *   the last head below `v`, or `heavy[v]` once on `v`'s chain).
  * Source: kactl HLD (CC0); maspy's library (CC0).
  * Status: stress-tested against explicit path enumeration

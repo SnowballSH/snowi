@@ -9,6 +9,20 @@
  * Precondition: Values in $[0, M)$; cast chars above 127 to
  *   `unsigned char`. Compare hashes of equal lengths only.
  * Time: $O(n)$ to build, $O(1)$ per `get`.
+ * Interface:
+ *   `StrHash hs(s)` takes a `string` or a vector of integers, `n =
+ *     sz(s)`. Each value is converted to `uint64_t` and must then be
+ *     below $M$; a negative `char` or `int` is not.
+ *   `hs.get(l, r)` returns the hash of `s[l, r)` for
+ *     `0 <= l <= r <= n`, 0-indexed: a `uint64_t` in $[0, M)$, and 0
+ *     when `l == r`. Equal strings always have equal hashes, also
+ *     across different `StrHash` objects.
+ *   `hs.h[i]` is the hash of the prefix `s[0, i)` and `hs.pw[i]` is
+ *     $B^i mod M$; both have `n + 1` entries.
+ *   `StrHash::mul(a, b)` returns $a b mod M$ for `a, b < M`, and
+ *     `StrHash::norm(x)` reduces `x < 2M` into $[0, M)$.
+ *   `StrHash::B` is the base: drawn once when the program starts, so
+ *     hashes differ from run to run.
  * Usage:
  *   StrHash hs(s); // string or vector<int>
  *   bool eq = hs.get(a, a + len) == hs.get(b, b + len);
@@ -16,15 +30,26 @@
  *   `k <= n`: `hs.norm(hs.mul(x, hs.pw[k]) + y)`. Keys of mixed
  *   lengths: `pair(hash, len)`.
  * Example:
+ *   string s = "abracadabra";
+ *   int n = sz(s);
+ *   StrHash hs(s);
+ *   hs.get(0, 4) == hs.get(7, 11); // true: both are "abra"
  *   // Longest common prefix of s[a, n) and s[b, n):
- *   int lo = 0, hi = n - max(a, b);
- *   while (lo < hi) {
- *     int mid = (lo + hi + 1) / 2;
- *     if (hs.get(a, a + mid) == hs.get(b, b + mid)) lo = mid;
- *     else hi = mid - 1;
- *   }
- *   // s[a, n) < s[b, n) iff lo < n - b && (lo == n - a
- *   //   || s[a + lo] < s[b + lo]).
+ *   auto lcp = [&](int a, int b) {
+ *     int lo = 0, hi = n - max(a, b);
+ *     while (lo < hi) {
+ *       int mid = (lo + hi + 1) / 2;
+ *       if (hs.get(a, a + mid) == hs.get(b, b + mid)) lo = mid;
+ *       else hi = mid - 1;
+ *     }
+ *     return lo;
+ *   };
+ *   lcp(0, 7); // 4
+ *   // With k = lcp(a, b): s[a, n) < s[b, n) iff k < n - b &&
+ *   //   (k == n - a || s[a + k] < s[b + k]).
+ *   StrHash rev(string(s.rbegin(), s.rend()));
+ *   // s[l, r) is a palindrome iff it equals its mirror image:
+ *   hs.get(3, 6) == rev.get(n - 6, n - 3); // true: "aca"
  * Notes: Why the bound holds: for two different strings the
  *   difference of the polynomials has at most $n - 1$ roots among
  *   the $M$ bases, so $q$ comparisons fail with probability at most
