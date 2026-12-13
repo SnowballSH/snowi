@@ -1,11 +1,11 @@
 from testlib import Timer, check, check_eq, iters, load, rnd, rng
 
-lib = load("graph/edge-colouring")
+lib = load("graph/edge-coloring")
 
 
-def check_colouring(L, R, edges):
-  """Proper, with exactly the colours [0, Delta): Konig is tight."""
-  col = lib.edge_colouring(L, R, edges)
+def check_coloring(L, R, edges):
+  """Proper, with exactly the colors [0, Delta): Konig is tight."""
+  col = lib.edge_coloring(L, R, edges)
   check_eq(len(col), len(edges))
   deg = [0] * (L + R)
   for u, v in edges:
@@ -20,23 +20,23 @@ def check_colouring(L, R, edges):
     seen.add((L + v, c))
 
 
-check_colouring(0, 0, [])
-check_colouring(3, 2, [])
-check_colouring(1, 1, [(0, 0)] * 3)
+check_coloring(0, 0, [])
+check_coloring(3, 2, [])
+check_coloring(1, 1, [(0, 0)] * 3)
 for _ in range(iters(2000)):
   L, R, m = rnd(1, 8), rnd(1, 8), rnd(0, 30)
-  check_colouring(L, R, [(rnd(0, L - 1), rnd(0, R - 1)) for _ in range(m)])
+  check_coloring(L, R, [(rnd(0, L - 1), rnd(0, R - 1)) for _ in range(m)])
 for _ in range(iters(200)):  # k-regular: k perfect matchings
   n, k, edges = rnd(1, 30), rnd(1, 8), []
   for _ in range(k):
     p = list(range(n))
     rng.shuffle(p)
     edges += list(enumerate(p))
-  check_colouring(n, n, edges)
+  check_coloring(n, n, edges)
 
 
 def check_vizing(n, edges):
-  """Proper, with colours in [0, Delta]."""
+  """Proper, with colors in [0, Delta]."""
   col = lib.vizing(n, edges)
   check_eq(len(col), len(edges))
   deg = [0] * n
@@ -65,11 +65,11 @@ for _ in range(iters(2000)):
 L = R = 2000
 edges = [(rnd(0, L - 1), rnd(0, R - 1)) for _ in range(200_000)]
 with Timer("2e5 edges on 2000 + 2000 vertices"):
-  lib.edge_colouring(L, R, edges)
-check_colouring(L, R, edges)
+  lib.edge_coloring(L, R, edges)
+check_coloring(L, R, edges)
 n = 2000
 edges = list({(min(e), max(e)) for e in edges if e[0] != e[1]})
 with Timer(f"vizing, {len(edges)} edges on 2000 vertices"):
   lib.vizing(n, edges)
 check_vizing(n, edges)
-print("OK graph/edge-colouring")
+print("OK graph/edge-coloring")

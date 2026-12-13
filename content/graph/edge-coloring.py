@@ -1,16 +1,16 @@
 """
 Title: Edge coloring
 Description: Color edges so that no two incident edges share
-  a color. For maximum degree $Delta$, `edge_colouring` uses
+  a color. For maximum degree $Delta$, `edge_coloring` uses
   $Delta$ colors on a bipartite multigraph (Kőnig). On a simple
   graph, `vizing` uses at most $Delta + 1$ colors (Misra-Gries).
-Precondition: `edge_colouring`: edges `(u, v)` with `u` in `[0, L)`
+Precondition: `edge_coloring`: edges `(u, v)` with `u` in `[0, L)`
   on the left and `v` in `[0, R)` on the right; parallel edges are
   fine. `vizing`: vertices `0..n-1`, no loops or parallel edges.
 Time: $O(m (n + Delta))$ time and $8 n Delta$ bytes, $n$ the number
   of vertices.
 Interface:
-  `edge_colouring(L, R, edges)` returns `col`, a list with `col[e]` the color
+  `edge_coloring(L, R, edges)` returns `col`, a list with `col[e]` the color
     of edge `edges[e] = (u, v)`. Here `u` is a left vertex in `[0, L)` and `v`
     a right vertex in `[0, R)`: the two sides are numbered separately, each
     from 0. Colors are in `[0, D)`, where `D` is the largest degree, and
@@ -19,10 +19,10 @@ Interface:
     graph on vertices `0..n-1`, with colors in `[0, D]`. It may use all `D +
     1` colors even when `D` are enough.
 Usage:
-  col = edge_colouring(L, R, edges)  # in [0, Delta)
+  col = edge_coloring(L, R, edges)  # in [0, Delta)
   col2 = vizing(n, edges)  # in [0, Delta]
 Example:
-  >>> edge_colouring(2, 2, [(0, 0), (0, 1), (1, 0), (1, 1)])
+  >>> edge_coloring(2, 2, [(0, 0), (0, 1), (1, 0), (1, 1)])
   [1, 0, 0, 1]
   >>> vizing(3, [(0, 1), (1, 2), (2, 0)])  # odd cycle: 3 colors
   [0, 1, 2]
@@ -41,7 +41,7 @@ Status: stress-tested against brute force
 """
 
 
-def edge_colouring(L, R, edges):
+def edge_coloring(L, R, edges):
   deg, ends = [0] * (L + R), []  # ends[e]: XOR of the two ends
   for u, v in edges:
     deg[u] += 1

@@ -29,6 +29,6 @@ item = "gomory-hu"
 icpc = true
 
 [[entry]]
-note = "modelling"
+note = "modeling"
 title = "Flow and cut modeling"
 icpc = true

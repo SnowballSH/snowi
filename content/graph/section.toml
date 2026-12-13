@@ -44,7 +44,7 @@ item = "max-clique"
 icpc = true
 
 [[entry]]
-item = "edge-colouring"
+item = "edge-coloring"
 icpc = ["cpp"]
 
 [[entry]]
