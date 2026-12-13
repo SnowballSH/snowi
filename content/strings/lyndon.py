@@ -51,7 +51,7 @@ Notes: Duval keeps `s[i, j)` as $w^m w'$ with $w$ Lyndon of
   `abac < ac`. Cues: "smallest rotation", "canonical form of a
   necklace", "lexicographically smallest result of a cut",
   "count substrings smaller than all their suffixes".
-Source: Duval (1983); UCup Packet 19.
+Source: Duval (1983).
 Status: stress-tested against brute force
 """
 

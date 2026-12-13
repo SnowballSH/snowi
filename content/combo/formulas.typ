@@ -144,23 +144,9 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
   a given set $S in.rev n$ of prefix-maximum values has
   $product_(x in.not S) (n - x)$ permutations.]
 #full[#fact[Sum thresholds][The pairs $a_u + a_w <= S$ form a
-  threshold graph. Sort the values; if the smallest and the largest
-  left have $a_"lo" + a_"hi" <= S$, the smallest is joined to all
-  others left, else the largest to none; remove it and repeat.
-  Inserted in the reverse order, every value is joined to all
-  earlier ones or to none, so an insertion DP over the gaps counts
-  the orders by their number of adjacent pairs with sum $<= S$.
-  With $G_m (x)$ counting the orders of the first $m$ inserted
-  values by that number and $H_m = G_m \/ (1 - x)^(m + 1)$, so
-  $H_1 = 1 \/ (1 - x)^2$, a value joined to all does
-  $H <- (x^2 H)'$ and one joined to none $H <- H'$: each step moves
-  every coefficient one place and multiplies the new $[x^i]$ by
-  $i + 1$ (for descents, inserting $n + 1$ does $H <- (x H)'$:
-  Euler). So $[x^i] H_m = f_m (i)$ with $f_1 (i) = i + 1$ and
-  $f_m (i) = (i + 1) f_(m - 1) (i - 1)$ if the $m$-th inserted
-  value is joined to all, $(i + 1) f_(m - 1) (i + 1)$ if to none:
-  evaluate this product of linear factors at $i < n$ (multipoint,
-  $O(n log^2 n)$), then $G_n = (1 - x)^(n + 1) H_n mod x^n$.]]
+  threshold graph: with the values sorted, the smallest left is
+  joined to all others left, or the largest to none; remove it and
+  repeat.]]
 #fact[Hook length][Standard Young tableaux of shape $lambda$:
   $f^lambda = n! \/ product "hook"(c)$, the hook of cell $c$ being $c$,
   the cells right of it in its row and below it in its column.
@@ -189,8 +175,7 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
   each before its descendants: $n! \/ product_v "size"(v)$.]
 #fact[Square roots][$q = p^2$ for some permutation $p$ iff for
   every even $L$ the number of $L$-cycles of $q$ is even (squaring
-  keeps an odd cycle and splits an even one in two). So the
-  reversal $i -> n + 1 - i$ is a square iff $n mod 4 in {0, 1}$.]
+  keeps an odd cycle and splits an even one in two).]
 
 === Inclusion-exclusion and inversion
 #fact[Binomial][$g_k = sum_(j >= k) binom(j, k) f_j <=> f_k =
@@ -277,49 +262,19 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
 
 === More formulas
 - Dissections of a convex $n$-gon by $k$ non-crossing diagonals:
-  $1/(k + 1) binom(n - 3, k) binom(n + k - 1, k)$; with restricted
-  face sizes see the cycle lemma in Generating functions.
+  $1/(k + 1) binom(n - 3, k) binom(n + k - 1, k)$.
 - Binary trees and forests: the left child is the first child and
   the right child the next sibling. Binary preorder is forest
   preorder and binary inorder is forest postorder; in the forest's
   bracket string the $k$-th "(" belongs to the $k$-th vertex in
   preorder and the $k$-th ")" to the $k$-th in postorder.
-- Tamari lattice: full binary trees with $ell$ leaves under right
-  rotations $((A B) C) -> (A (B C))$. For the gap $g$ between
-  leaves $g$ and $g + 1$ let $r_g$ be the last leaf below their
-  LCA. A rotation raises exactly one $r_g$, and $T'$ is reachable
-  from $T$ iff $r_g (T) <= r_g (T')$ for every $g$.
 - Monotone paths that must stay on one side of a monotone
   staircase: divide and conquer over columns. A rectangle the
   staircase does not cut passes the counts on its left and bottom
   edges to its right and top edges by convolutions with binomials,
   $O(N log^2 N)$ in all.
-- Monotone paths along a chain of rectangles, each sharing a whole
-  side with the next, the shared sides of a rectangle meeting at a
-  corner: pass first hits along. If $f_s$ paths first meet a side
-  at its point $s$ of $0..h$, numbered along the path, the next
-  side, of length $w$, gets $"out"_0 = sum_(s <= h) f_s$ and
-  $"out"_t = sum_(s < h) f_s binom(h - 1 - s + t, t)$ for $t >= 1$,
-  a binomial kernel (_Polynomial techniques_): near-linear in the
-  side lengths even if the area is quadratic. Paths from start to
-  end of a staircase that touch every run are the paths in the
-  chain spanned by consecutive runs: take $f_0 = 1$ on the first
-  run and sum the last vector. A coin that picks one of two
-  neighbouring positions picks an odd or an even index, so a play
-  that empties an array is a monotone path to $(O, E)$, its sums
-  over odd and even indices.
-- Colourings of the $m$ cells (or edges) of an $n times n$ torus up
-  to translation: $1/n^2 sum_(d | n) J_2 (d) k^(m\/d)$. Exactly
-  $J_2 (d)$ shifts have order $d$ (Jordan's totient: Totients in
-  Number theory facts), and each splits them into cycles of
-  length $d$.
 - $sum_(m >= r) binom(m, r) x^m = x^r \/ (1 - x)^(r + 1)$, so
-  $sum_m binom(m, r) \/ 2^(m + 1) = 1$ for every $r$. With Newton
-  series (Generating functions), a polynomial $g$ has
-  $sum_(r >= 0) (Delta^r g)(0) = sum_(m >= 0) g(m) \/ 2^(m + 1)$,
-  where $(Delta^r g)(0) = sum_m (-1)^(r - m) binom(r, m) g(m)$: if
-  $g(m)$ counts objects on $m$ given slots, it counts those that
-  use all $r$ slots. E.g. $sum_k k! S(n, k) = sum_m m^n \/ 2^(m + 1)$.
+  $sum_m binom(m, r) \/ 2^(m + 1) = 1$ for every $r$.
 - Kummer corollaries: $binom(2n, n)$ is even for $n >= 1$;
   $binom(n, k)$ is odd for all $k$ iff $n = 2^j - 1$.
 - Lucas for prime powers needs Granville's generalization; for a
@@ -335,9 +290,8 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
   "Maximum subarray sum" of a $plus.minus 1$ sequence: sticky walk.
 - "Up to rotation", "distinct colourings": Burnside.
 - "Non-intersecting paths", "disjoint routes in a grid": LGV.
-- "Value at position $i$ at most $b_i$", "$max_i i a_i <= k$":
-  position bounds. LIS or LDS over all permutations or matchings:
-  RSK and hook lengths.
+- "Value at position $i$ at most $b_i$": position bounds. LIS or
+  LDS over all permutations or matchings: RSK and hook lengths.
 - gcd conditions: Möbius over multiples; mod a small prime with
   $n >= p$: Lucas.
 - Answer sequence for small $n$ looks familiar: compare with the

@@ -45,7 +45,7 @@ Notes: When $gcd(a, m) = 1$ the powers of `a` form one cycle and
   skip BSGS. Even `a`: $a^x equiv 0$ once $x >= k$, so try
   $x <= k$. Odd `a`: the order is a power of 2 and the power of 2
   dividing $a^(2^j) - 1$ strictly grows with `j`, so fix the bits
-  of `x` from low to high (UCup S4-9 A "Cipher").
+  of `x` from low to high.
 Source: Shanks (1971); gcd reduction as on cp-algorithms; kactl
   ModLog (CC0).
 Status: stress-tested against iterating the powers

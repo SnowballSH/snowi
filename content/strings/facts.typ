@@ -81,14 +81,7 @@
   suffixes; the lengths of the palindromic suffixes of any string
   form $O(log n)$ progressions (eertree series links).]
 #full[#fact[Prefixes][Palindromic prefixes of lengths $y < x$ make
-  $x - y$ a period of `s[0, x)`. To count strings over $m$ letters
-  whose prefixes of given lengths are all palindromes
-  ($m^"free"$), take the two longest, $y < x$. If $x < 2y$, the
-  prefix of length
-  $2y - x$ is a palindrome too and may replace $x$: positions
-  $y..x - 1$ copy earlier ones. If $x >= 2y$, prefix $y$ lies in
-  the first half and $x$ adds $ceil(x\/2) - y$ free positions.
-  Repeat, batching equal steps like Euclid.]]
+  $x - y$ a period of `s[0, x)`.]]
 
 #full[
 === Lyndon words
@@ -132,10 +125,8 @@
 - Every suffix against a pattern: Z of `t + '#' + s`.
 - Many "equal substrings?" queries: hashing; their order: LCP by
   hashing or a suffix array.
-- Squares, cubes, patterns like `r r r t t`: runs, primitive
-  roots.
-- "Delete one letter", "two different index sets": runs of equal
-  letters, embeddings that differ in one index.
+- Squares, cubes, repeated blocks: runs, primitive roots.
+- "Delete one letter": runs of equal letters.
 
 === More tools
 - Fine-Wilf, weak form ($p < q$, $p + q <= n$): $q - p$ is a period
@@ -146,7 +137,7 @@
 - Borders of `s[0, L)` no longer than $L\/2$: keep a second KMP
   pointer, extend it like matching and pull it back with
   `while (2 * k > L) k = pi[k - 1]`. Their number is the depth of
-  `k` in the failure tree (NOI 2014 "Zoo").
+  `k` in the failure tree.
 - The longest Lyndon word starting at $i$ ends just before the
   first later suffix that is smaller than suffix $i$: next smaller
   value over suffix ranks with a monotone stack.
@@ -161,23 +152,11 @@
   links).
 - Subsequences: greedy matching (each letter of `t` at its first
   possible place in `s`) is the leftmost embedding in every index.
-  If `t` embeds in two ways, two of its embeddings differ in
-  exactly one index.
 - Strings read along pointers (tree root paths, next-greater
   links): Upward sequences in _Tree techniques_.
 - Deleting one letter: every letter of a run of equal letters
-  gives the same string. Deleting from a run followed by a smaller
-  letter beats deleting from any later run; from a run followed
-  by a larger letter it loses to every later run. The
-  smallest result deletes from the first run followed by a
-  smaller letter, else from the last run.
-- Strings over $m$ letters with a given `pi`: build the generic
-  string (a new letter where `pi[i] = 0`, else `s[pi[i] - 1]`);
-  if its `pi` differs, the answer is 0. Otherwise it is
-  $m product_(i >= 1, "pi"[i] = 0) max(0, m - z_i)$, where $z_i$
-  counts the borders $j$ of `s[0, i)`, 0 included, with
-  `pi[j] = 0`: the distinct letters `s[j]` that position $i$ must
-  avoid.
+  gives the same string. The smallest result deletes from the
+  first run followed by a smaller letter, else from the last run.
 - Equal up to renaming letters ($s_i = s_j <=> t_i = t_j$,
   parameterised matching): replace each letter by the distance back
   to its previous occurrence, 0 if none; two strings match iff these
@@ -186,12 +165,6 @@
   codes if every value is reread this way against the current match
   length, when building and when scanning (trie edges in a hash
   map): $O(n + sum |w|)$.
-- Longest balanced substring of a bracket string, with prefix
-  sums $P_0..P_n$ (`(` is $+1$): the largest of $j - 1 - i$ over
-  consecutive strict prefix-minimum records $i < j$ from the
-  left, the same over records from the right, and the distance
-  between the first and the last position of $min P$. For
-  substrings, follow next-smaller chains with binary lifting.
 
 === Pitfalls
 - `pi[i]` belongs to the prefix ending at $i$, a border length $L$

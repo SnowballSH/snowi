@@ -66,18 +66,12 @@ numbers of Counting formulas.
 - Sum of $a_n$ over $n equiv r$ (mod $k$)#full[ (even part:
   $(A(x) + A(-x))\/2$)]: $1/k sum_(j < k) omega^(-j r) A(omega^j)$
   with $omega$ a primitive $k$-th root of unity (mod $p$ it exists
-  iff $k | p - 1$).#full[ Several such constraints (every row sum
-  and column sum $equiv 0$): give each its own root; if a term
-  depends only on how many constraints took each root, sum over
-  those counts with multinomial weights.]
+  iff $k | p - 1$).
 - Taylor shift $A(x + c)$: $n! [x^n] = sum_(m >= n) m! a_m c^(m - n)
   \/ (m - n)!$, one convolution after reversing.
 #full[
-- $sum_m b_m binom(m, k - m) = [x^k] B(x + x^2)$. A quadratic
-  inside a polynomial $A$ costs two Taylor shifts:
-  $A(a x^2 + b x + c) = h(a (x +
-  b\/(2a))^2)$ with $h(z) = A(z + c - b^2\/(4a))$: shift, multiply
-  $h_i$ by $a^i$, spread to even powers, shift by $b\/(2a)$.
+- A quadratic inside a polynomial, $A(a x^2 + b x + c)$: complete
+  the square, two Taylor shifts.
 - Composition $A(B(x))$ with $B(0) = 0$ substitutes a $B$-structure
   for every atom. Naive: Horner on truncated series,
   $O(n^2 log n)$ with NTT.
@@ -87,17 +81,11 @@ numbers of Counting formulas.
   tilings: $r$ blocks give $N\/r [x^N] B^r$, as each of them could
   be the first. If $1 - B = product_i (1 - alpha_i x)$ this is
   $sum_i alpha_i^N$; $B = x + x^2$ gives the Lucas numbers 1, 3, 4,
-  7, 11 for $N = 1..5$. Inclusion-exclusion over nonempty sets $S$ of forced cut
-  points, a gap running from a cut point to the next (length
-  $>= 1$, OGF $D$), sums $(-1)^(|S| + 1)$ times the product of the
-  gap weights to $N [x^N] ln(1 + D)$.
+  7, 11 for $N = 1..5$.
 - Iterates: if $Q = x + O(x^2)$ and $Q_m$ is $Q$ composed with
   itself $m$ times, $[x^k] Q_m$ is a polynomial in $m$ of degree
   $< k$: compute $Q_m mod x^(n + 1)$ for $m < n$ and interpolate
   (`poly/lagrange`), also to huge $m$ or to $m = -1$ (the inverse).
-  $x\/(1 - c x)$ has the iterates $x\/(1 - m c x)$, and
-  $[x^n] f(x\/(1 - c x)) = sum_(k = 1)^n binom(n - 1, k - 1)
-  c^(n - k) f_k$ for $n >= 1$, one convolution.
 ]
 
 === Solving recurrences
@@ -175,19 +163,10 @@ numbers of Counting formulas.
   prefix sums all stay $>= 0$ are exactly those starting right
   after a minimum of its prefix sums. So a bracket string with as
   many `(` as `)` has a regular rotation.
-- Dissections of an $N$-gon are plane trees: a $c$-gon is a node
-  with $c - 1$ children, the $N - 1$ sides other than the root side
-  are leaves. With $k$ diagonals and face sizes in $S$:
-  $1/(N + k) binom(N + k, k + 1) [x^(N - 2)] (sum_(s in S)
-  x^(s - 2))^(k + 1)$.
 - "For every $k$" ($[x^n] F^k$ for all $k$): one power $R^n$ gives
   all of them. Without a usable $R$ ($F'(0) = 0$) this is power
   projection: $O(n log^2 n)$ by Kinoshita-Li, the transpose of
   composition (no snippet here).
-- $G$ without a closed form: if $F$ satisfies a differential
-  equation in $u$, put $u = G(x)$ with $F(G) = x$ and
-  $F'(G) = 1\/G'$; the result determines $G$ coefficient by
-  coefficient (online convolution when it is quadratic in $G$).
 ]
 
 === Without NTT

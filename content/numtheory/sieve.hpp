@@ -46,7 +46,7 @@
  *   664579 primes below $10^7$ and 78498 below $10^6$. For only the
  *   primes, a `vector<bool>` Eratosthenes is about 3 times faster
  *   (0.08 s for $n = 10^7$) and needs 1 bit per number.
- * Source: Linear (Euler) sieve, UCup Packet 12.
+ * Source: Linear (Euler) sieve.
  * Status: stress-tested against trial division
  */
 #pragma once

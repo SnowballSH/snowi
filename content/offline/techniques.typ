@@ -5,9 +5,8 @@ Offline means every operation is read before any answer is due, so
 the answers may be computed in any order. Choose the order that
 makes the structure static, insert-only or monotone. It does not
 apply when queries are decoded with the previous answer (forced
-online) or the problem is interactive, unless the answers are
-predictable (Fake online below). Keep each query's index and
-print in input order.
+online) or the problem is interactive. Keep each query's index
+and print in input order.
 ]
 
 === Reordering
@@ -96,12 +95,6 @@ for r in range(n + 1):
   standard case; an element that is never deleted is inserted at
   the start.]
 ]
-#fact[Fake online][Queries decoded with the previous answer, but
-  the answers are monotone in time (connected until some deletion,
-  then never again): decode as if every answer were the first
-  kind, find the switch offline (reverse time), and print the
-  other kind from there on. Queries decoded wrongly after the
-  switch cannot change any answer.]
 #fact[Final positions]["Insert after the `k`-th element", mixed
   with queries: walk the insertions backwards over $q$ free slots
   (a Fenwick tree of ones); each takes the $(k + 1)$-th free slot
@@ -153,11 +146,7 @@ for r in range(n + 1):
   the range, so drop it. At most twice as many edges as pending
   ones survive, so below the top call each level of the recursion
   holds $O(q)$ edges. Before the right half, apply the changes of
-  states $L + 1, dots, "mid"$.
-  The leaves come in time order (in a segment tree over time too),
-  so a value decoded with the previous answer, such as a new weight
-  but not which edge changes, can be read just before the right
-  half that first holds its state.]
+  states $L + 1, dots, "mid"$.]
 #fact[Parallel binary search][Each query wants the first time (or
   the smallest value) at which its monotone condition holds, and a
   check needs the state after $t$ updates: run all binary searches

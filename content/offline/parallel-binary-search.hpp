@@ -83,7 +83,7 @@
  *   subtracting what the left half gave. Online alternatives: a
  *   Kruskal reconstruction tree (DSU), a persistent segment tree
  *   or wavelet matrix (k-th smallest).
- * Source: UCup S4-S5 Training Packet 14; POI 2011 Meteors.
+ * Source: POI 2011 Meteors.
  * Status: stress-tested against brute force; rounds bounded
  */
 #pragma once

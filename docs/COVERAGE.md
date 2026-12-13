@@ -1,6 +1,25 @@
 # Coverage of the training sets
 
-One section per problem set.
+One section per problem set, then the pass that made the notes general.
+
+## General ideas only (December 2026)
+
+The sections below describe passes that aimed at covering every problem of
+a training set. A later pass reversed part of that: the packet is a guide to
+general ideas, so material that only served one problem was removed.
+
+- Every reference to a particular contest problem or training packet is
+  gone from the printed text, including the worked examples in *Technique
+  finder* and the packet names in `Source` fields.
+- Facts, constructions and cue rows that only match one statement were
+  deleted, or replaced by one shorter general statement when they were the
+  only place an idea was stated. About 900 lines of notes went, 52 cue rows
+  among them.
+- No new fact was added, so nothing needed a new check.
+
+The reachability and coverage numbers in the sections below describe the
+packet as it was after each pass. They no longer hold: a problem whose key
+idea was specific to it is no longer reachable from a cue, by design.
 
 ## UCup Seasons 4-5
 

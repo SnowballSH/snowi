@@ -56,7 +56,7 @@
  *   s.eval(0); // 11
  *   s.slide(-2, 3); // x may move 2 left or 3 right
  *   s.top_l(); s.top_r(); s.eval(0); // 2, 7, 7
- *   // Fewest +-1 steps making a non-decreasing (CF 13C):
+ *   // Fewest +-1 steps making a non-decreasing:
  *   // f_i(x) = |x - a_i| + min over y <= x of f_(i-1)(y).
  *   SlopeTrick st;
  *   for (ll x : a) st.prefix_min(), st.add_abs(x);
@@ -89,7 +89,7 @@
  *   a heap (buy low, sell high: for each price `p`, if the
  *   cheapest kept price `q < p`, gain `p - q`, pop `q`, push `p`;
  *   always push `p`).
- * Source: Packet 13 (UCup); "Slope trick" by maspy.
+ * Source: "Slope trick" by maspy.
  * Status: stress-tested against brute force on a grid
  */
 #pragma once

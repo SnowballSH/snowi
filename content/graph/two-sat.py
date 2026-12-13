@@ -56,7 +56,7 @@ Notes: Think 2-SAT when every object has exactly two options and
   most one per group" with pairwise clauses is quadratic: use
   `at_most_one`.
 Uses: graph/scc
-Source: kactl 2-SAT (CC0); UCup S4-S5 Training Packet 18.
+Source: kactl 2-SAT (CC0).
 Status: stress-tested against exhaustive search
 """
 

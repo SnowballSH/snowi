@@ -112,14 +112,6 @@ hash#cpp[ (`ds2/hash-map`)]#py[: store `x ^ R` for one random
   random positions as candidates and count each exactly (sorted
   position lists per value, binary search). All miss with
   probability below $(1 - 1 \/ k)^t$.
-- Random order with skipping: run each candidate $u$ in random
-  order unless an earlier run covered it; run $u$ covers
-  $s(u) in.rev u$. If $w in s(u)$ implies $s(w) subset.eq s(u)$
-  and any two sets are nested or disjoint, an element lying in $t$
-  sets is visited by $H_t <= 1 + ln t$ runs in expectation.#full[
-  Example, a DAG: $s(u)$ is $u$ plus, repeatedly, each vertex with
-  all its in-neighbours (at least one) in $s(u)$; the largest
-  $s(u)$ in expected $O((n + m) log n)$.]
 - Colour coding: to find $k$ objects that must all differ (a path
   through $k$ distinct vertices), colour everything with $k$
   random colours and search only for solutions with distinct

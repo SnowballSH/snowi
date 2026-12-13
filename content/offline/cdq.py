@@ -73,7 +73,7 @@ Notes: Think of it for "count pairs `j < i` with two more
   two-pointer count, a convolution. A static rectangle count needs
   no CDQ: sweep $x$ with a Fenwick tree over $y$.
 Uses: ds/fenwick
-Source: Chen Danqi (CDQ); UCup S4-S5 Training Packet 14.
+Source: Chen Danqi (CDQ).
 Status: stress-tested against brute force
 """
 

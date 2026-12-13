@@ -91,7 +91,7 @@
  *   arrays per centroid by the piece size, never by `n`. Paths of
  *   length at most `K`: sort each piece's depths and count pairs
  *   with two pointers, minus the same inside each part.
- * Source: Classic; Codeforces 342E pattern.
+ * Source: Classic.
  * Status: stress-tested against brute force
  */
 #pragma once

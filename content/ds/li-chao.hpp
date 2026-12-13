@@ -62,7 +62,7 @@
  *   node per level, so in a DFS log `(v, K[v], M[v])` before each
  *   change and undo the log on leaving the vertex. Subtree
  *   queries merge Li Chao trees.
- * Source: Li Chao tree as in cp-algorithms; Packet 06 (UCup).
+ * Source: Li Chao tree as in cp-algorithms.
  * Status: stress-tested against brute force
  */
 #pragma once

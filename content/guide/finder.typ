@@ -61,8 +61,7 @@ too slow, keep it and use step 4 to reduce the work.
   a DP can carry (count, sum) pairs per state.
 - Think in runs and intervals: maximal equal blocks, gaps, cuts.
   A reachable or feasible set that is an interval is two numbers,
-  and winning states that form a prefix are one threshold (removing
-  a block from a scan: _DP techniques_).
+  and winning states that form a prefix are one threshold.
 - Split: rules that separate by coordinate or by bit are solved
   one coordinate or bit at a time (counts multiply, costs add).
 - A permutation takes $n - "cycles"$ swaps to sort. Count fixed
@@ -129,26 +128,6 @@ too slow, keep it and use step 4 to reduce the work.
 - E: different moves for the two players: plain win/lose DP, no
   Grundy values. Cycles: retrograde analysis with draws.
   Randomness: expectations over the chance moves.
-
-=== Worked examples (UCup S5 Extra Stage 1)
-- "At least one 0 in $[l, r]$", min cut correct but too slow
-  (B): complement to "all ones" and think in runs; DP over the
-  runs with a range-add, range-max segment tree.
-- "Orient $K_n$ with out-degree minus in-degree divisible by $d$"
-  (C): the out-degrees form a score list; Landau's test and the
-  greedy build (_Constructive problems and invariants_).
-- "Count arrays, values up to $m = 10^9$", only comparisons
-  matter (A): the answer is a polynomial in $m$; DP for small $m$,
-  then `poly/lagrange`.
-- Components of "edge between $i < j$ iff $p_i > p_j$" (D): they
-  are intervals, cut after $k$ iff $p_0, dots, p_k$ are the
-  smallest $k + 1$ values; count cut points with a sweep and
-  `ds/fenwick`.
-- "Fewest swaps" across permutations (B): the mismatches are $n$
-  minus the fixed points of one permutation $q$, and a swap splits
-  or merges one cycle of $q$.
-- "$x$ mod $a_i$ along a path" (D): only $O(log x)$ of the mods
-  change $x$, since each one that does at least halves it.
 
 === When stuck
 - Re-read for an unused constraint: distinct values, connected,

@@ -68,9 +68,7 @@ T op(T a, T b) {
   records) and recurse right; else return `f(left, h) + R[v]`.
   So `f` is $O(log n)$, a pull-up calls it once ($O(log^2 n)$ per
   update), and a query carries `h` through its $O(log n)$ nodes
-  from left to right. A running min and max together (sums of
-  $min dot max$) work the same, with a one-sided `f` where only
-  one cap still binds: $O(log^2 n)$ per call.]
+  from left to right.]
 #fact[Another colour][Best value among elements whose colour is
   not `c` (Borůvka: the cheapest edge leaving my component). Store
   `(v1, c1, v2)`: the best value, its colour, and the best value of
@@ -79,16 +77,6 @@ T op(T a, T b) {
   from the new `c1`. Answer `c1 != c ? v1 : v2`. Or sort the
   elements by colour and query prefix and suffix structures
   around `c`'s block.]
-#full[
-#fact[Best in a group][Elements in static groups, with changing
-  keys: the largest value in group $g$ among keys $<= x$. Lay each
-  group contiguously in one array, sorted by value descending, with
-  a min segment tree on the keys. The first position of $g$'s range
-  with key $<= x$, found by descent (`max_right(l, m > x)`; none if
-  it is past the range), holds the answer, and a key change is one
-  point update. Example: the tallest child whose owner is $<= x$,
-  a group being the children of one vertex.]
-]
 
 === Lazy tags
 #fact[Linear tags][If an update applies the same linear map to
@@ -102,9 +90,8 @@ T op(T a, T b) {
   $C$ over time. Store only the entries that can be non-zero.]
 #fact[Sorted arrays][If the array stays non-decreasing and an
   update applies a non-decreasing map made of "unchanged",
-  "constant" and "shift" pieces (chmax with `c` on a suffix,
-  $K -> K$ for $K < a$, $a - 1$ for $a <= K < 2 a$, $K - a$
-  above), each piece is a contiguous range of positions: find the
+  "constant" and "shift" pieces (chmax with `c` on a suffix),
+  each piece is a contiguous range of positions: find the
   boundaries by descent, then range assign or add. The array stays
   sorted.]
 
@@ -157,39 +144,24 @@ T op(T a, T b) {
   slopes. Or use the Aliens trick instead: charge $lambda$ per
   item, keep ordinary nodes (plus the item count) for that fixed
   $lambda$, and binary search $lambda$.
-- Components of the graph on `[l, r)` (cells of a $k times n$
-  grid, edges to the nearest matching element): a node stores its
-  component count and a label for each of the few vertices that
-  can have edges leaving the range (the boundary columns, the
-  first and last occurrence of each bit). Merge with a small DSU
+- Components of the graph on `[l, r)` (columns of a $k times n$
+  grid): a node stores its component count and a label for each
+  of the few vertices that can have edges leaving the range (the
+  boundary columns). Merge with a small DSU
   on the children's labels along the crossing edges; count = sum
   minus successful joins; then relabel the new boundary.
 - Sign of $W = sum_(i = l)^r 2^(i - l) a_i$ with $|a_i| <= M$
   under point updates: evaluate $v <- 2 v + a_i$ from $i = r$ down
   to $l$, clamping $v$ to $[-C, C]$ with $C = M + 1$; once
-  $|v| >= C$ the sign never changes. A node of length $k$ is the
-  map $v -> "clamp"(2^k v + W)$ on $[-C, C]$. Store $W$ exactly
-  while $2^k <= 2 C$; a longer node is a step, $C$ for $v > -A$
-  and $-C$ for $v < -A$ with $A$ the integer nearest to $W \/ 2^k$:
-  store $A$ and the value at $-A$.
+  $|v| >= C$ the sign never changes. A node stores this
+  saturating map.
 - Unit jobs with deadlines (_Matroids_): a set fits iff for every
   $D$ at most $D$ of them are due by $D$. Keep $"slack"(D)$, that
   is $D$ minus the number of chosen jobs due by $D$, in a range
   add, range min tree; choosing a job due at $d$ adds $-1$ on
   `[d, n]`. A new job fits iff no tight $D >= d$ (slack 0);
   otherwise, with $D^*$ the first tight $D >= d$, the chosen jobs
-  due by $D^*$ are the ones it can replace. After removing a
-  chosen job, an outside job fits iff it is due after the last
-  tight $D$.
-- Questions about the tree itself (what a query on `[1, n]` split
-  at $floor((l + r)\/2)$ returns or visits, over all $[L, R]$): the
-  nodes at depth $d$ have lengths $floor(n\/2^d)$ and $ceil(n\/2^d)$
-  only, so there are $O(log n)$ distinct shapes; memoise by length
-  what ignores the offset. Count each $[L, R]$, $L < R$, at the
-  smallest node containing it, the only node containing it whose
-  middle it crosses (it crosses $R - L$ middles; this is the
-  highest). There the condition often splits as $f(L) = g(R)$
-  (sort or hash).
+  due by $D^*$ are the ones it can replace.
 - Cues: "after each update, print the answer", "first position
   where ...", "the sign of a huge sum" (saturating maps),
   "minimum deletions so that ..." on substrings (automaton DP as

@@ -46,8 +46,7 @@
  *   `in_hull` on a sum use `P<__int128>`, or input coordinates up
  *   to $5 dot 10^8$. Reverse clockwise input first; the merge
  *   itself starts both polygons at their smallest point.
- * Source: UCup S4-S5 Training Packet 20; cp-algorithms Minkowski
- *   sum (idea).
+ * Source: cp-algorithms Minkowski sum (idea).
  * Status: stress-tested against brute force
  */
 #pragma once

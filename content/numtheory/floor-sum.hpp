@@ -36,8 +36,8 @@
  *   Typical cues: a sum of `floor` or of `mod` over an arithmetic
  *   progression, counting `i` with $(a i + b) mod m < c$ (indicator
  *   $[x mod m < c] = floor(x / m) - floor((x - c) / m)$), or comparing
- *   residues of two progressions, as in "Planting Trees" (UCup
- *   S4-X2 A). Each step swaps the roles of `a` and `m` like Euclid.
+ *   residues of two progressions. Each step swaps the roles of `a`
+ *   and `m` like Euclid.
  * Source: AtCoder Library floor_sum (CC0).
  * Status: stress-tested against direct summation
  */

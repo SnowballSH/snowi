@@ -56,7 +56,7 @@
  *   // cut edges b, c, e: 2 + 1 + 2 = 5; f is full but not cut
  *   d.max_flow(0, 3); // 0: nothing more fits
  *   // Fewest undirected roads to block so that 0 cannot reach
- *   // n - 1, and which ones (CSES Police Chase).
+ *   // n - 1, and which ones.
  *   Dinic p(n);
  *   for (auto [a, b] : roads) p.add_edge(a, b, 1, 1);
  *   cout << p.max_flow(0, n - 1) << "\n";

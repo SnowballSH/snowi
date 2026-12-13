@@ -168,12 +168,10 @@ for x in a:
     f, t = g, nxt(t, ch)
   return sum(f[q] for q in range(Q) if accept(q)) + accept(t)",
 )
-- Signed digits, $sum_m c_m b^m = 0$ with integers $|c_m| <= D$,
-  $D >= 1$ (two costs that must tie, sums of $plus.minus 2^k$):
+- Signed digits, $sum_m c_m b^m = 0$ with integers $|c_m| <= D$:
   scan from the top digit with $V <- b V + c_m$. Once
   $|V| >= D\/(b - 1)$ it never returns to 0, so a digit DP keeps
-  only $|V| < D\/(b - 1)$: digits in $[-2, 2]$ in base 2 leave
-  $V in {-1, 0, 1}$. From the bottom, the carry stays within
+  only smaller $|V|$. From the bottom, the carry stays within
   $D\/(b - 1)$ in absolute value.
 ]
 
@@ -195,9 +193,7 @@ that depend on whether a neighbour is larger.
   check that the order is transitive.
 - Sorting first fixes the order of a DP: sort by deadline and
   knapsack over time ("take a job only before its deadline"), by
-  $w + s$ for stacking boxes of weight $w$ and strength $s$, by
-  increasing $v$ when only the largest triggered $v$ counts
-  ($f <- p v + (1 - p) f$).
+  $w + s$ for stacking boxes of weight $w$ and strength $s$.
 - Huge `n` with a fixed linear transition: matrix power
   (`linalg/matrix`), over (min, +) or (max, +) too. Linear
   recurrences: `poly/linear-rec`.
@@ -216,76 +212,21 @@ that depend on whether a neighbour is larger.
   parent pointers: run the DP backwards (best completion, or "can
   finish", from each state), then walk forwards taking the
   smallest transition that keeps the optimum.
-- Matrix chain order for dimensions $w_0, dots, w_n$ is the
-  cheapest triangulation of the polygon with vertex weights $w_i$,
-  a triangle costing the product of its weights. Hu-Shing: some
-  optimal triangulation joins the smallest weight to the second
-  and third smallest (by sides or diagonals).
 - Huffman in $O(n)$ after sorting: merged weights come out
   non-decreasing, so keep two FIFO queues (sorted leaves, merged
-  nodes) and take the two smallest fronts. A group of $c$ equal
-  minimum weights $v$ merges at once into $floor(c\/2)$ nodes of
-  weight $2 v$, keeping the odd one.
+  nodes) and take the two smallest fronts.
 - Replacing two neighbours by one: the number of operations is $N$
   minus the final length, so most operations means fewest segments
   in a partition into segments that collapse to one element.
-  Describe a segment by the grammar of its merge tree (which pairs
-  can start, which elements get absorbed). Example: $a, b$ with
-  $a + b >= X$ become $Y$. A segment of length $>= 2$ collapses iff
-  it splits into seed pairs ($a + b >= X$) and single elements with
-  $a + Y >= X$, with at least one seed, exactly one if $2 Y < X$.
-  Collapsing is usually not hereditary ($X = 3$, $Y = 2$: $1, 1, 2$
-  collapses, $1, 1$ does not), and taking the longest collapsing
-  prefix fails too: run an automaton DP over prefixes (closed, open
-  without a seed, open with one). Merges with costs: `dp/knuth`.
-- L1 isotonic regression, $min sum |a_i - b_i|$ over
-  non-decreasing $b$ (`dp/slope-trick`), equals the largest
-  $sum (a_i - a_j)$ over sets of disjoint pairs $i < j$.
-- All $F(k)$ of a concave $F$ by the Aliens trick: non-negative
-  integer slopes with total at most $S$ take $O(sqrt(S))$ distinct
-  values. Bisect $lambda$ ranges, stop when both ends report the
-  same count, and fill $F$ linearly between consecutive vertices:
-  $O(sqrt(S) log S)$ solver calls.
-- Weighted squared distances: for $u_j <= x$,
-  $min_j m_j (x - u_j)^2 = (min_j sqrt(m_j) (x - u_j))^2$, a
-  minimum of lines of slope $sqrt(m_j)$ (`ds/li-chao`, adding line
-  $j$ once $x$ passes $u_j$); mirror for $u_j >= x$. Recompute
-  the winner's value exactly.
-- Two centres among sorted points $v_0 < dots < v_(D - 1)$, each
-  group $G_i$ sent whole to the cheaper one, costing $F_i (x)$ from
-  a centre at $x$: if every $F_i$ is valley-shaped (non-increasing,
-  then non-decreasing; e.g. $sum_(p in G_i) |x - p|$),
-  $C(a, b) = sum_i min(F_i (v_a), F_i (v_b))$ satisfies the
-  quadrangle inequality for
-  $a_1 <= a_2 <= b_1 <= b_2$, so the smallest best $b >= a$ never
-  moves left as $a$ grows (`dp/dc-opt`). If one entry is slow to
-  evaluate, run the recursion level by level: a level asks at most
-  $2 D$ entries, which, node by node and by increasing $b$, never
-  decrease in either coordinate, so one forward sweep can evaluate
-  them all.
+  Collapsing is usually not hereditary, and taking the longest
+  collapsing prefix fails too: run an automaton DP over prefixes.
+  Merges with costs: `dp/knuth`.
 - Huge counts of a few kinds of items: an optimum is mostly copies
   of one or two patterns, adjacent on the upper convex hull of
   value against composition. Fix all but a margin of a few copies
   greedily, solve the rest with an exact DP, and test the margin
   against a brute force.
-- Min-plus power of a cost on weights $0..n$, $c$ items: some
-  $floor(c\/2)$ of $c$ weights with total $W$ sum to within $n$ of
-  $W floor(c\/2) \/ c$ (slide a window over them cyclically), so
-  $F_c$ comes from $F_(floor(c\/2))$ and $F_(ceil(c\/2))$ on
-  windows of width $O(n)$: $O(n^2 log c)$.
-- Meet in the middle on coordinates: to count pairs where an
-  earlier vector dominates a later one in every coordinate, when
-  each half of the coordinates takes few distinct patterns, keep
-  `cnt[h2][h1]`, the items whose second half is `h2` and whose
-  first half dominates `h1`. An item asks the sum of
-  `cnt[h2'][h1]` (its own `h1`) over the `h2'` that dominate its
-  second half, then adds 1 to `cnt[h2][h1']` (its own `h2`) for
-  every `h1'` that its first half dominates.
-- LIS of a concatenation $A B$: the maximum over $x$ of the number
-  of `tail` values of $A$ below $x$ plus the number of `head`
-  values of $B$ that are $>= x$ (`head[k]`: the largest first
-  value of an increasing subsequence of length $k + 1$). With
-  distinct values the pairs (longest increasing, longest
+- With distinct values the pairs (longest increasing, longest
   decreasing subsequence ending at $i$) are pairwise distinct, so
   more than $r s$ values contain an increasing subsequence of
   length $r + 1$ or a decreasing one of length $s + 1$
@@ -298,9 +239,5 @@ that depend on whether a neighbour is larger.
   none), removing $[l, r)$ works iff $"pre"[l] <= "suf"[r]$. Both
   arrays never decrease: two pointers, $O(n)$. $"suf"[n] = T$, and
   $"suf"[r]$ is the largest $j$ with $f_(A_r) (j) <= "suf"[r + 1]$.
-  Examples: embedding the rest in $s$ ($j$: letters of $s$ used);
-  two queues, loser out, where $B$ must win: $j$ is the players of
-  $B$ gone and $T = m - 1$, as both queues empty is a draw. Computing
-  $"suf"$ by running the game backwards can fail once a duel may
-  remove either player or both; use the largest-$j$ rule above.
+  Example: embedding the rest in $s$ ($j$: letters of $s$ used).
 ]

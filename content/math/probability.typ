@@ -13,12 +13,7 @@
 #fact[Second moment][For indicators $X = sum_t I_t$:
   $E[X^2] = E[X] + sum_(s != t) P(s "and" t)$; variance adds over
   pairwise uncorrelated terms. Total variance:
-  $op("Var") X = E[op("Var")(X | Y)] + op("Var")(E[X | Y])$.#full[
-  So a mixture varies at least as much as its least varying part.
-  Mixing averages the parts' points $(E[X], E[X^2])$ and the
-  variance $E[X^2] - E[X]^2$ is concave in them: the largest one
-  mixes two parts adjacent on the upper hull of these points (a
-  parabola in the weight).]]
+  $op("Var") X = E[op("Var")(X | Y)] + op("Var")(E[X | Y])$.]
 
 === Random subsets and orders
 - Removing uniformly random elements one at a time: the $k$
@@ -52,9 +47,8 @@
 - Stationary: $pi P = pi$, $sum pi = 1$ (replace one equation);
   unique for an irreducible chain; expected return time to $s$ is
   $1\/pi_s$. Random walk on an undirected graph: $pi_v = deg v\/(2m)$.
-  If the columns of $P$ also sum to 1 (doubly stochastic: every
-  state entered by $d$ arcs and left along one of its $d$ arcs
-  uniformly), a uniform distribution stays uniform.
+  If the columns of $P$ also sum to 1 (doubly stochastic), a
+  uniform distribution stays uniform.
 - Random walk on a tree from $v$ to its parent:
   $2 |"subtree"(v)| - 1$ steps on average.
 #full[
@@ -94,10 +88,7 @@
   included (HH: 6 flips, HT: 4).
 #full[
 - Random translation: $integral "area"(P inter (Q + t)) dif t =
-  "area"(P) "area"(Q)$ (Fubini). For $t$ uniform over the
-  translations with overlap (the set $P - Q$; for convex $P$, $Q$
-  a polygon from `geometry/minkowski`) the expected overlap is
-  $"area"(P) "area"(Q) \/ "area"(P - Q)$.
+  "area"(P) "area"(Q)$ (Fubini).
 ]
 
 === Stopping times
@@ -106,9 +97,7 @@
 #fact[Potential][Find $Phi$ of the state with $E[Phi_"next" | "now"] =
   Phi_"now" - 1$ while running; then the expected number of steps
   is $Phi_"start" - E[Phi_"end"]$ (optional stopping, with bounded
-  increments and $E[T] < infinity$).#full[ Pattern waiting times
-  and random acquisitions until one company is left (CF 1025G) are
-  solved this way.]]
+  increments and $E[T] < infinity$).]
 #fact[Optimal stopping][$V(s) = max("stop"(s), -c + sum_t P_(s t)
   V(t))$: decide each max in floating point, then compute the
   value mod $p$ if asked. If stopping stays better once it is, the
@@ -120,21 +109,11 @@
 #full[
 #fact[Index policy][Independent Markov chains, each with a target;
   a step advances one chosen chain at cost 1, and play stops when
-  any chain reaches its target (golf with several balls). It is
-  optimal to always advance the chain whose current state $s$ has
-  the smallest index
-  $g(s) = min_C E[T_C] \/ P("target before leaving" C)$
-  over state sets $C in.rev s$, where $T_C$ counts the
-  steps until the target or the first step out of $C$: the least
-  expected time to the target from $s$ if you may restart at $s$
-  at any moment (Gittins; Dumitriu, Tetali, Winkler). For a simple
-  random walk on a tree with the target at the root the index never
-  decreases away from the root, so the best $C$ are the connected
-  sets $g <= G$. Grow them from the root: the next vertex is the
-  frontier vertex $s$ (parent $p$ in $C$) with the least
-  $(deg s + E(p)) \/ a(p)$, which is $g(s)$; $a(p)$ and $E(p)$ are
-  the success probability and the expected steps from $p$ of the
-  walk stopped when it leaves $C$ ($O(n)$ per step).]
+  any chain reaches its target. It is optimal to always advance
+  the chain whose current state $s$ has the smallest index
+  $g(s) = min_C E[T_C] \/ P("target before leaving" C)$ over state
+  sets $C in.rev s$, where $T_C$ counts the steps until the target
+  or the first step out of $C$ (Gittins).]
 ]
 
 #full[
@@ -164,14 +143,6 @@ $2^(-60)$.
   coordinates of variance $n ell^2 \/ 2$ (CLT). A centred 2D
   Gaussian with coordinate variance $sigma^2$ lies within distance
   $R$ of its centre with probability $1 - e^(-R^2 \/ (2 sigma^2))$.
-  With $ell^2 = dif t$ (Brownian motion, coordinate variance
-  $t\/2$ at time $t$) the expected time within $R$ of the start
-  up to $T$ is $integral_0^T (1 - e^(-R^2\/t)) dif t =
-  T (1 - e^(-R^2\/T)) + R^2 E_1 (R^2\/T)$, and the time spent per
-  unit area at distance $r$ is $E_1 (r^2\/T)\/pi$ (a radial density
-  for Green's theorem, Geometry facts), with
-  $E_1 (x) = integral_x^infinity e^(-u)\/u dif u$#cpp[
-  (`-expint(-x)`)].
 
 === Recognition
 - A uniformly random process often hides a uniform permutation:

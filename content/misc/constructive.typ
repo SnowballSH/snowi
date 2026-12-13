@@ -19,17 +19,11 @@ small inputs, $n = 1, 2, 3$ included.
   move sums to 0: alternating signs for "subtract 1 from two
   neighbours".
 - Combine constraints: add (or XOR) several of them so that every
-  unknown but one cancels. If the rows, columns and diagonals of a
-  $3 times 3$ square XOR to 0, then rows 1 and 3, column 2 and both
-  diagonals hold the centre three times and every other cell an
-  even number of times, so the centre is 0.
+  unknown but one cancels.
 - Three values, where equal inputs give that value and different
   ones give the third: on $0, 1, 2$ this is $-(x + y) mod 3$, a
-  linear map (on $1, 2, 3$ the third value is $x xor y$). Chains
-  of it compute signed sums; applied to every adjacent pair of
-  $a_0, dots, a_(n - 1)$, row after row until one value is left,
-  it gives
-  $(-1)^(n - 1) sum_i binom(n - 1, i) a_i mod 3$ (Lucas).
+  linear map (on $1, 2, 3$ the third value is $x xor y$), so
+  chains of it compute signed sums with binomial weights (Lucas).
 ]
 - Permutation parity: a swap flips it, a 3-cycle keeps it,
   reversing a block of length $L$ flips it iff $floor(L\/2)$ is
@@ -45,10 +39,7 @@ small inputs, $n = 1, 2, 3$ included.
   $x -> 2y - x$ the gcd $g$ of all differences and each value mod
   $2g$.
 - The sum of positions when a move shifts one token by $+d$ and
-  another by $-d$. Relay jumps (the token to move jumps from $x$
-  over the token at $y$ to $2 y - x$, and the token at $y$ moves
-  next): the sum of positions minus twice the position of the
-  token to move. The sum itself changes.
+  another by $-d$.
 - The order of tokens that cannot pass each other (colliding ants
   pass through each other with their labels swapped).
 - Degrees mod 2 (there is an even number of odd vertices), the
@@ -77,11 +68,9 @@ small inputs, $n = 1, 2, 3$ included.
 #fact[Discrete continuity][If every move changes an integer $f$ by
   at most 1, every value between $f(P)$ and $f(Q)$ occurs on the
   way from $P$ to $Q$. If such moves connect all candidates, the
-  achievable values form an interval: find its two ends. Examples:
-  replacing one element of a subsequence changes its LIS by at
-  most 1, so the LIS values of the length-$m$ subsequences of a
-  sequence form an interval; monotone lattice paths with the same
-  ends are connected by flips of one corner cell.]
+  achievable values form an interval: find its two ends. Example:
+  monotone lattice paths with the same ends are connected by flips
+  of one corner cell.]
 
 === Parity and colouring
 - Chessboard colouring: a domino covers one black and one white
@@ -97,21 +86,9 @@ small inputs, $n = 1, 2, 3$ included.
   objects some class gets at least $ceil(N\/4)$ and some at most
   $floor(N\/4)$. A budget of $floor(k\/3)$ changes means 3 classes:
   use the smallest.
-- Neighbour-distinct colouring, $1 <= x <= N$, $1 <= y <= M$:
-  $c(x, y) = (floor((x + y)\/2) mod 2, floor((x - y)\/2) mod 2)$
-  gives the four neighbours of every cell four different colours,
-  so a start cell and a colour sequence fix a walk. Even without
-  the start, the colours of a Hamiltonian path fix it, unless
-  $c(x, y) = c(N + 1 - x, M + 1 - y)$ everywhere: then every such
-  path looks like its rotation by 180 degrees. For $N M > 1$ this
-  happens iff $(N mod 4, M mod 4)$ is $(0, 3)$ or $(2, 1)$. On those
-  boards only, use $x + y + 1$ in place of $x + y$; using it on
-  every board just moves the trap to $(1, 0)$ and $(3, 2)$.
 - Bipartite graphs: every closed walk has even length, and
   $"dist"(u, v)$ is even iff $u$ and $v$ have the same colour. An
-  odd cycle is the only obstruction to a 2-colouring. So when all
-  vertices of a tree are paired up, the total distance has the
-  parity of the number of black vertices.
+  odd cycle is the only obstruction to a 2-colouring.
 - The $n times m$ grid ($n, m >= 2$) has a Hamiltonian cycle iff
   $n m$ is even (a cycle alternates colours). For even $n$: along
   row 1, snake over columns $2, dots, m$ of the other rows, then
@@ -128,17 +105,9 @@ small inputs, $n = 1, 2, 3$ included.
   them, at least $ceil(N\/c)$ elements are bad.
 - Triangle-free sorted lengths grow like Fibonacci numbers:
   _Numbers, estimates and numerics_.
-- Pigeonhole halving: if a range of values holds fewer elements
-  than it has values, it misses one, and so does one of its
-  halves. One counting pass per halving finds a missing value
-  in $O(log n)$ passes and $O(1)$ memory (the counter can stop at
-  the half's size).
-- Three parts: positive items in any order, sum $S$, each at most
-  $S\/2$. The longest prefix with sum at most $S\/2$, the next item
-  alone and the rest all have sum at most $S\/2$ (the prefix and
-  that item together exceed it), so no sort is needed. The rest is
-  empty only if the last item is $S\/2$. So the fewest groups of
-  sum at most $S\/2$ is 3, or 2 if a subset sums to exactly $S\/2$.
+- Pigeonhole halving: a range of values that holds fewer elements
+  than it has values misses one, and so does one of its halves: a
+  missing value in $O(log n)$ counting passes and $O(1)$ memory.
 
 === Building the answer
 - Brute force first: all objects for $n <= 8$, or a BFS over the
@@ -157,17 +126,9 @@ small inputs, $n = 1, 2, 3$ included.
 - Exact test, then greedy: with a test "can the rest still be
   completed?", fill positions left to right with the smallest
   choice that passes it. This never gets stuck and gives the
-  lexicographically smallest answer. Example: a multiset with
-  fixed outside neighbours $L$ and $R$ (when present) can be
-  ordered with no two equal neighbours iff
-  $c_x - ("len" - c_x) + [L = x] + [R = x] <= 1$ for every value
-  $x$, with $c_x$ its count and len the multiset's size.
-- At most $L$ equal items in a row: possible iff
-  $c <= L (n - c + 1)$, with $c$ the largest count among the $n$
-  items. Build it with that value in $B = ceil(c \/ L)$ runs and
-  the other items, grouped by value, dealt round-robin into the
-  gaps after runs $1, dots, B$: a value puts at most
-  $ceil(c_v \/ B) <= L$ adjacent items into one gap.
+  lexicographically smallest answer. Example: $n$ items can be
+  ordered with no two equal neighbours iff the largest count $c$
+  has $c <= n - c + 1$.
 - Almost-solution, then repair: meet every local constraint (a
   perfect matching, degrees mod $k$), then fix the global one
   (merge the cycles into one, fix the total parity) by small
@@ -180,87 +141,30 @@ small inputs, $n = 1, 2, 3$ included.
 - Hamiltonian path by search (a knight's tour): go to the unvisited
   neighbour with the fewest unvisited neighbours (Warnsdorff), with
   no backtracking. Ties matter: break them at random and restart
-  when stuck. From a corner of an $n times n$ board,
-  $5 <= n <= 60$, a try finds a knight's tour with probability over
-  $1\/2$; plain backtracking with a fixed move order already takes
-  over $2 dot 10^5$ steps at $6 times 6$ for most orders.
+  when stuck.
 - Exactly $k$: use gadgets whose contributions add up and take the
   largest that fits ($binom(m, 2)$, powers of two), a bitset
   subset sum over the gadget sizes, or independent gadgets whose
-  counts multiply (7 gadgets with 4 states give $4^7$).
+  counts multiply.
 - Exactly $X$ ways, $X$ huge: double-and-add. Carry two counts
   $(p, q)$ from $(0, 1)$ and give each bit $b$ of $X$, top bit first,
   a gadget that sends them to $(2 p + b q, q)$. The last $p$ is $X$,
-  by induction for every $X$, with $O(log X)$ gadgets and no search.
-  Paths in a DAG: $p$, $q$ are the path counts of two vertices, the
-  new $p$ vertex has two paths from the old one and, if $b = 1$, an
-  edge from the old $q$ vertex; the new $q$ vertex has an edge from
-  the old one.
-#fact[Exactly $X$ domino tilings][Double-and-add on two rails, rows
-  0 and 2 of 4. One cell on the bottom rail, then a block per bit,
-  then one cell on the top rail (`#` is a cell, `.` is not):
-  ```
-  b = 0   b = 1
-  ####    ######
-  ....    .##...
-  ####    ##..##
-  ##..    .####.
-  ```
-  Rows 1 and 3 cannot cross a cut between blocks, and an odd number
-  of cells lies left of each cut, so exactly one rail crosses it.
-  With $p$, $q$ the tilings of the left part where the top, bottom
-  rail crosses, the first cell gives $(0, 1)$, each block gives
-  $(2 p + b q, q)$ (check its 4 crossing counts by hand) and the last
-  cell keeps $p$. Width: 182 columns for $X < 2^30$. The snake in
-  _Number theory facts_ is smaller but only tested.]
+  by induction for every $X$, with $O(log X)$ gadgets and no search
+  (paths in a DAG: $p$, $q$ are the path counts of two vertices).
 - Read the budget: $floor(k\/3)$ means 3 classes, $2 log_2 n$
   means two queries per halving (or doubling) step, $3 n$ means
   $O(1)$ moves per element.
-- Interactive, a set-valued reply can answer one independent
-  question per level at once: if each element's answer lies in the
-  next level and labels are already classified by level, the reply
-  splits back into per-level answers. If every label is some
-  element's answer, asking the newest level whole gives the next
-  level: the labels never seen before. A limit near the depth, far
-  below the total number of questions, signals this: a perfect
-  binary tree of depth $d$ with hidden inner labels takes $d$
-  parent-set queries, not $d (d + 1) \/ 2$ as one level at a time.
 - Interactive, adaptive judge: a deterministic strategy that is
   right within the limit for every fixed hidden object cannot be
   beaten: the replies fit some object, and they are then that
-  object's own transcript, query count included. So its answer
-  holds for every object that fits the replies (an order valid for
-  all of them; no need to identify the object). A strategy that is
-  right only with high probability, or within the limit only on
+  object's own transcript, query count included. A strategy that
+  is right only with high probability, or within the limit only on
   average, can be beaten.
 - "Minimise $d$" with tiny answers: prove $d <= c$ by a
   construction, then characterise $d = 1$, $d = 2$, ... one by one.
 - Two runs (encode, then decode after the judge shuffles or
   relabels): make the message the unique structure of its kind,
-  or add parity bits and XOR checksums. To add one element to a
-  set $S$ of $k < n\/2$ values from $1, dots, n$ so that it can be
-  recovered from the result: read $1, dots, n$ as brackets (`(`
-  for members, `)` for the rest), match them greedily left to
-  right and add the last unmatched `)`. The decoder runs the same
-  matching on the new set and outputs the bottom of the stack.
-  A forest on $n$ vertices survives any renumbering with labels in
-  $[1, 2 n]$: write its DFS as brackets and label each vertex by
-  the position of its `(`. The decoder reads every position that is
-  not a label as `)` and replays with a stack: at a `(` the top is
-  the parent, and an empty stack starts a new tree.
-- Hat guessing: a guess that is a linear function of the visible
-  colours is right iff a linear form of the whole configuration
-  vanishes. Over $FF_q$, give $q + 1$ people pairwise
-  non-proportional forms from one 2-dimensional space of forms,
-  each nonzero on its owner's colour and zero on colours the owner
-  cannot see. On every configuration one of them vanishes
-  (Subspaces in _Linear algebra facts_), so someone guesses right.
-  If everyone sees all other hats and may
-  first announce a bit: use $2^(n - 1)$ colours as $n$-bit codes
-  of even parity; person $i$ announces bit $i$ of the XOR of the
-  codes it sees. Then everyone knows the other bits of its own
-  code (bit $j$ of the total XOR is announcement $j$ XOR bit $j$
-  of person $j$'s code) and gets bit $i$ from the parity.
+  or add parity bits and XOR checksums.
 
 ]
 === Standard constructions
@@ -396,18 +300,6 @@ vector<vector<bool>> tournament(vi s) {
   blocks in increasing order. Always $"LIS" dot "LDS" >= n$ and
   $"LIS" + "LDS" <= n + 1$.]
 #full[
-- Appending to a nonempty sequence raises at most one of LIS and
-  LDS. Every
-  prefix can be given its own LIS and LDS: grow a Young diagram
-  one corner cell at a time and give cell (column $c$, row $r$)
-  the rank of the key $(c, -r)$ among all cells; each prefix then
-  has LIS = its number of columns and LDS = its number of rows.
-- Swaps that only create inversions (swap $p_i < p_j$ with
-  $i < j$) turn $p$ into $q$ iff for all $i$ and $j$ at least as
-  many of $p_1, dots, p_i$ as of $q_1, dots, q_i$ are at most $j$.
-  Build it by placing the values from the smallest: move $x$ right
-  by swapping it with the smallest larger value between its
-  position and its target.
 - Positions and values: swapping positions $i$ and $j$ of $p$ swaps
   the values $i$ and $j$ in $p^(-1)$; pick the view in which the
   moves are local. Adjacent swaps at $i, i + 1, dots, j$ in this
@@ -429,8 +321,7 @@ vector<vector<bool>> tournament(vi s) {
   everyone is envied, follow "is envied by" edges to a cycle, let
   each person on it take the bundle it envies, and retry. The
   result is EF1: whoever envies a bundle stops once some single
-  item is removed from it. Only the bundle that grew needs new
-  values: $n$ valuation queries per item.]
+  item is removed from it.]
 - Degree sequences: Havel-Hakimi, Erdős-Gallai, Gale-Ryser
   (_Graph theory facts_). A tree with degrees $d_i >= 1$ exists iff
   $sum_i d_i = 2 n - 2$ ($n >= 2$): join a vertex of remaining
@@ -454,17 +345,12 @@ transitive, and cross-multiply instead of dividing.
 - Uncrossing: if two chosen tuples can be replaced by their
   coordinatewise maximum and minimum without becoming invalid or
   worse (a product of positive coordinates, say), some optimum is
-  a chain: match the largest with the largest. Example: disjoint
-  index quadruples $i < j < k < l$ spelling K, U, P, C with the
-  largest $sum i j k l$: scan from the right, a FIFO queue per
-  letter.
+  a chain: match the largest with the largest.
 - Cyclic orders: $sum_i max(0, x_(i + 1) - x_i)$ around a cycle is
   half of $sum_i |x_(i + 1) - x_i|$, and at most the sum of the
   $floor(m\/2)$ largest of the $m$ values minus the sum of the
   $floor(m\/2)$ smallest; alternate large and small values to reach
-  it. On a closed tour, step costs $max(Delta a, Delta b) =
-  Delta b + max(Delta (a - b), 0)$ reduce to this with
-  $x = a - b$.
+  it.
 - Canonical forms: show that some optimum is sorted, contiguous
   or has at most one fractional item, and search only those.
 #fact[Commuting moves][If every run of moves ends and, of any two
@@ -477,15 +363,13 @@ transitive, and cross-multiply instead of dividing.
 - To use it, show that valid moves read and write disjoint state,
   for example one forced next pointer per position. A target must
   have no valid move left: another order can skip a state that has
-  one. Sorting a root path equals sorting each prefix in turn, top
-  to bottom, so such operations split into single-vertex insertions.
+  one.
 - Rotor-router: a vertex sends its visitors to its $d$ exits in a
   fixed cyclic order (a switch that flips at every pass). Of $c$
   visitors, exit $t = 0, 1, dots$ (counted from the next one) gets
   $ceil((c - t) \/ d)$, whatever the order of arrivals. On a DAG
   push the counts in topological order: $O(n + m)$ for any number
-  of walkers, and the number of moves is the sum of the counts at
-  the non-sinks.
+  of walkers.
 
 ]
 === Scheduling
@@ -507,9 +391,7 @@ transitive, and cross-multiply instead of dividing.
   $C_j <= d_j$: put last the longest job with $d_j >= T$.
 - Two machines in sequence (times $a_i$, then $b_i$), least
   makespan: jobs with $a_i < b_i$ by increasing $a_i$, then the
-  others by decreasing $b_i$ (Johnson). If job $j$ takes $W_j$ on
-  each of $m$ machines in sequence (unlimited buffers), every
-  order has makespan $sum_j W_j + (m - 1) max_j W_j$.
+  others by decreasing $b_i$ (Johnson).
 #full[
 - Cache of size $k$ with all requests known: on a miss evict the
   item whose next request is farthest away (Belady); this
@@ -531,19 +413,8 @@ transitive, and cross-multiply instead of dividing.
 - The fewest intervals whose indicator vectors sum to $v >= 0$
   ("add 1 on a range" operations): $sum_i max(0, v_i - v_(i - 1))$
   with $v_0 = 0$.
-- Split intervals into $k$ groups to maximise the total length of
-  the groups' unions: the optimum is the integral of
-  $min(k, "depth"(t))$. Give the intervals, by left end, each to
-  the group whose union ends first.
 - Arcs on a circle, fewest stabbing points: put the first point at
   the end of some arc, then stab the rest greedily as on a line.
   The best over all arcs as the start is optimal; with next
   pointers and binary lifting each start costs $O(log n)$.
-- A circle cut into at most $k$ arcs of sum at most $M$: run the
-  line greedy from position 0. A greedy segment other than the
-  last, with the element that did not fit, sums to more than $M$,
-  so every feasible cutting starts an arc at one of its elements
-  after the first. Try those of the shortest such segment as
-  starts: with `nxt[i]` the start of the greedy arc after one
-  starting at `i`, $O(n)$ jumps in total.
 ]

@@ -17,10 +17,7 @@ time) are in _Offline techniques_.
   through a per-block summary and lazy tag, and $O(B)$ single
   elements in the two partial blocks, after which those blocks
   are rebuilt. Use it when a block summary is easy but a segment
-  tree node is not (mode, values `>= x` under adds). A block may
-  also tabulate its effect for each of the $O(B^2)$ contiguous
-  ranges of its own elements or operations, when a query always
-  uses such a range.]
+  tree node is not (mode, values `>= x` under adds).]
 #import "/typst/fig.typ": *
 #canvas(
   224pt,
@@ -64,19 +61,14 @@ time) are in _Offline techniques_.
   $n / d <= sqrt(n)$ positions directly. Updates along a
   progression `s, s + d, ..., s + (c - 1)d` with small $d$: in a
   difference array for $d$ add $x$ at `s` and $-x$ at `s + c d`,
-  then propagate once, `D[i] += D[i - d]`, $O(n)$ per small $d$.
-  If the weights grow by a factor $q$ per step, propagate with
-  `D[i] += q * D[i - d]` and put $-x q^c$ at `s + c d`.]
+  then propagate once, `D[i] += D[i - d]`, $O(n)$ per small $d$.]
 #fact[Split the bits][Keys of $2 b$ bits where a query must look
   at every stored key and the cost splits into a high
   and a low half (XOR distance $(y xor x)$, subset or superset
   tests): an update fills one row `T[hi(x)][*]` over all
   $2^b$ low halves, a query scans all $2^b$ rows at its own low
-  half. For the min over stored $(x, "val")$ of
-  $"val" + (y xor x)$: update
-  `T[hi(x)][l] = min(.., val + (lo(x) ^ l))` for all `l`; query
-  `min over h of T[h][lo(y)] + ((hi(y) ^ h) << b)`. Both cost
-  $O(2^b) = O(sqrt(V))$ for keys below $V = 4^b$.]
+  half. Both cost $O(2^b) = O(sqrt(V))$ for keys below
+  $V = 4^b$.]
 
 === Monotone stack and queue
 #full[
@@ -119,13 +111,6 @@ for i, x in enumerate(a):
   tag(112pt, 46pt, width: 224pt, [the prefix maxima 3, 4, 5 of the whole array (shaded).]),
 )
 ]
-#fact[Two smallest][In a permutation `p`, let positions $a$, $b$
-  hold the smallest and second smallest values of `[l, r]`. $a$ is
-  the nearest position left or right of $b$ with a value below
-  $p_b$, so at most $2 n$ pairs $(a, b)$ occur. With $L$ and $R$
-  the nearest positions outside $[min(a, b), max(a, b)]$ with
-  values below $p_b$ (else $-1$, $n$),
-  $(min(a, b) - L)(R - max(a, b))$ intervals have this pair.]
 #fact[Queue of any monoid][For gcd, matrix products or other
   folds without a deque trick, use two stacks. Push onto the back
   stack, which keeps the fold of all its elements. Pop from the
@@ -213,38 +198,22 @@ for x, c in b.items():  # sets: a |= b
   $O(n log n)$ in total (small to large on the Cartesian tree):
   one counting query per enumerated end.]
 
-=== Union-find tricks
 #full[
+=== Union-find tricks
 #fact[Skip pointers][Paint (or delete) all unpainted cells of
   arbitrary ranges, each cell once: a DSU where `find(i)` is the
   first unpainted cell `>= i`; painting `i` joins it to `i + 1`.
   $O(n alpha(n))$ in total. The same gives "next alive
   neighbour" after deletions.]
-]
-#fact[One DSU per mask][Edges carry masks $w$ of $B$ bits and
-  questions use only the edges whose mask contains $m$: keep a DSU
-  $D(m)$ for every $m$. Insert edge $(u, v, w)$ into $D(w)$, then
-  recurse to $w$ without one bit, for each bit, stopping where $u$
-  and $v$ are already joined (they are then joined in every
-  submask). A visit joins or stops, and a join spawns at most $B$
-  visits: $O(q + B 2^B n)$ finds in total.]
 
-#full[
 === Heap tricks
 #fact[Wake-up lists][Waiters watch values that only fall; each
   fires once its value drops below its threshold. Keep a max-heap
   of thresholds per value and after an update pop all above the new
   value. Each entry is popped once, so $U$ updates and $R$
-  registrations cost $O(U + R log R)$ however small the steps,
-  while rescanning all $W$ waiters costs $O(U W)$. A popped waiter
-  with another condition registers that one next; first test it
-  against the current value and, if it already holds, move on at
-  once: a pushed threshold is only checked at that value's next
-  update, which may never come. Met conditions stay met, so each
-  condition registers at most once and $R$ is at most the number of
-  conditions; a fresh threshold on every wake-up can reach
-  $R = U W$, no better than rescanning. Values that only rise:
-  min-heaps.]
+  registrations cost $O(U + R log R)$. A popped waiter that
+  registers its next condition first tests it against the current
+  value. Values that only rise: min-heaps.]
 ]
 
 === Bitsets and their costs
@@ -260,9 +229,7 @@ for x, c in b.items():  # sets: a |= b
 #fact[Too many bits][If $n$ bitsets of $N$ bits do not fit
   (reachability to $10^5$ targets), take the targets in chunks of
   $64 k$ bits with one pass over the graph per chunk: the same
-  time, $O(n k)$ words of memory. Bitsets cannot delete: give a
-  changed set a fresh id and AND with a mask of the ids valid at
-  that moment.]
+  time, $O(n k)$ words of memory.]
 #cpp[#fact[C++][`bitset<N>` needs a compile-time `N`: use the
   maximum, or a `template<int N>` that recurses to the next power
   of two. `_Find_first()` and `_Find_next(i)` walk the set bits

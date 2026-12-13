@@ -67,7 +67,7 @@ Notes: Why the tie rule: with ties toward fewer items, the
   of bisection on a float `lam`. All $F(k)$ at once: query `lam`
   at chord slopes of known points; each call finds a new vertex
   or proves a segment straight.
-Source: IOI 2016 "Aliens"; Packet 07 (UCup).
+Source: IOI 2016 "Aliens".
 Status: stress-tested against exhaustive search
 """
 

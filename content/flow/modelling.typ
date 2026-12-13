@@ -23,19 +23,9 @@
 #fact[All minimum cuts][After any maximum flow, the minimum $s$-$t$
   cuts are exactly the sets holding $s$, not $t$, with no residual
   arc leaving them: the closed sets of the residual SCC DAG
-  (Picard-Queyranne). To count or list the global minimum cuts of an
-  undirected graph that stays connected without its weight-0 edges:
-  for $i = 2, dots, n$ contract ${1, dots, i - 1}$ into the source
-  (delete the merged vertices: an isolated one left behind would
-  be an extra SCC) and flow to $i$; skip $i$ if the flow exceeds
-  the global minimum $lambda$. Each cut shows up at one $i$, the
-  first vertex outside the side holding 1. If the flow is
-  $lambda$, the other SCCs $P$ all lie between those of $s$ and
-  $t$ and no three are pairwise unreachable, so $i$ gives
-  $1 + |P| +$ (unreachable pairs) cuts; find the pairs by bitset
-  transitive closure. At most $binom(n, 2)$ such
-  cuts exist, as on a cycle, and a cactus represents them
-  (Dinitz-Karzanov-Lomonosov).]]
+  (Picard-Queyranne). A connected undirected graph with positive
+  weights has at most $binom(n, 2)$ global minimum cuts, as on a
+  cycle, and a cactus represents them (Dinitz-Karzanov-Lomonosov).]]
 
 === Building blocks
 #full[
@@ -210,9 +200,7 @@ clamp the minimum to zero. An edge carries $l$ plus its flow.
   equals the largest
   $sum_v x_v b_v$ over potentials with $|x_u - x_v| <= c(u v)$ on
   every edge, $b_v$ = demand minus supply ($x_v - x_u <= c(u -> v)$
-  for one-way edges). Integer costs allow integer $x$; with unit
-  costs on a bipartite graph some optimal $x$ has
-  $|x_u - x_v| = 1$ on every edge.]
+  for one-way edges). Integer costs allow integer $x$.]
 
 #full[
 === Worked examples
@@ -333,8 +321,6 @@ vectors_ in _Geometry facts_).
   "at least one of two": `graph/two-sat`.
 - $n$ up to $10^6$: use the cut condition to prove a criterion,
   then check it greedily.
-- Moving tokens on a grid with unit steps: the transport dual
-  turns it into a DP over potential profiles.
 - "Assign each A to a B, B has capacity", "schedule jobs into
   slots": bipartite flow, or Hungarian with costs.
 - "Fewest cells to block", "fewest roads to destroy": min cut,

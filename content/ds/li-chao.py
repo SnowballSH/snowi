@@ -56,7 +56,7 @@ Notes: Think of it when a DP transition expands to
   Each node keeps the line that wins at its middle point; the
   loser can win on one side only and moves down into that child.
   A query takes the minimum along the leaf-to-root path.
-Source: Li Chao tree as in cp-algorithms; Packet 06 (UCup).
+Source: Li Chao tree as in cp-algorithms.
 Status: stress-tested against brute force
 """
 

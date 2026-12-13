@@ -7,9 +7,11 @@
 #let soft = luma(120)
 #let tint = luma(225)
 #let fig-size = 6.5pt
+// Figures are drawn at full size and printed slightly smaller.
+#let fig-scale = 88%
 
 /// A centred drawing area. `items` are the helpers below.
-#let canvas(width, height, ..items) = align(center, box(
+#let canvas(width, height, ..items) = align(center, scale(fig-scale, reflow: true, box(
   width: width,
   height: height,
   {
@@ -17,7 +19,7 @@
     show raw: set text(size: fig-size)
     for item in items.pos() { item }
   },
-))
+)))
 
 /// Text centred on (x, y).
 #let tag(x, y, body, fill: ink, width: 100pt) = place(

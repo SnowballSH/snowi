@@ -75,8 +75,7 @@ Notes: Think of it when edges (or items) appear and disappear,
   the last answer): this does not apply. Memory is $O(m log q)$
   stored edges.
 Uses: ds/dsu-rollback
-Source: Segment tree over time; kactl RollbackUF (CC0); UCup
-  S4-S5 Training Packet 14.
+Source: Segment tree over time; kactl RollbackUF (CC0).
 Status: stress-tested against brute force
 """
 

@@ -62,7 +62,7 @@
  *   keys has $sum_i ("depth"(v_i) + 1) - sum_i ("depth"(l_i) + 1)$
  *   vertices for $l_i = "lca"(v_i, v_(i+1))$, $i < k$. Cues:
  *   "$q$ queries, each with a set of $k_i$ vertices", "cut the
- *   tree to separate the marked cities" (Codeforces 613D).
+ *   tree to separate the marked cities".
  * Source: kactl CompressTree (CC0).
  * Status: stress-tested against brute force over all key pairs
  */

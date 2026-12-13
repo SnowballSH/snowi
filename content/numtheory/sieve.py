@@ -56,7 +56,7 @@ Notes: $sum_(d | n) mu(d) = [n = 1]$ and $sum_(d | n) phi(d) = n$.
   with $gcd(i, j) = 1$ number $sum_d mu(d) floor(N/d) floor(M/d)$,
   as in the Example. There are 664579 primes below $10^7$ and 78498
   below $10^6$.
-Source: Linear (Euler) sieve, UCup Packet 12.
+Source: Linear (Euler) sieve.
 Status: stress-tested against trial division
 """
 

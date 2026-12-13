@@ -59,7 +59,7 @@
  *   ($n^2 / 64$). Other cross steps work too: a merge of two convex
  *   hulls, a two-pointer count, a convolution. A static rectangle
  *   count needs no CDQ: sweep $x$ with a Fenwick tree over $y$.
- * Source: Chen Danqi (CDQ); UCup S4-S5 Training Packet 14.
+ * Source: Chen Danqi (CDQ).
  * Status: stress-tested against brute force
  */
 #pragma once

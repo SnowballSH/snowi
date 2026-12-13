@@ -97,7 +97,7 @@ Notes: Think of it for "for each query, the first day (edge,
   query per sector each round) takes 1.5 s in PyPy for
   $n = m = k = 10^5$ but about 7 s at the full $3 dot 10^5$, where
   C++ needs 1.5 s.
-Source: UCup S4-S5 Training Packet 14; POI 2011 Meteors.
+Source: POI 2011 Meteors.
 Status: stress-tested against brute force; rounds bounded
 """
 

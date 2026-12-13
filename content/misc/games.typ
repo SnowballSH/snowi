@@ -39,23 +39,15 @@
 - Different moves for the two players (partizan games): no
   Grundy values; solve win/lose on the whole state.
 ]
-- Tree, each move claims a connected set of free vertices next to
-  the claimed set (which stays connected): the position is the sum
-  of the subtrees hanging off the claimed set. Memoise one value
-  per directed edge $u -> v$, the part on $v$'s side entered at
-  $v$ (these parts have total size $n(n - 1)$); a start $s$ is
-  worth the XOR over its neighbours $v$ of $s -> v$.
 
 === Nim and relatives
 #fact[Misère Nim][Whoever makes the last move loses. If every pile
   has at most 1 stone, the mover wins iff the number of piles of
   size 1 is even; otherwise iff the XOR of the piles is nonzero.]
 #fact[Subtraction games][If every amount $1, dots, M - 1$ is
-  allowed and no multiple of $M$ is, then $g(n) = n mod M$; e.g.
-  amounts with at most $m$ set bits: $M = 2^(m + 1) - 1$#full[
-  (Digit sums in _Number theory facts_)]. For any finite set of
-  allowed amounts, $g$ is eventually periodic: tabulate it and
-  find the period.]
+  allowed and no multiple of $M$ is, then $g(n) = n mod M$. For
+  any finite set of allowed amounts, $g$ is eventually periodic:
+  tabulate it and find the period.]
 #fact[Staircase Nim][Coins on steps $0, 1, dots$; a move shifts
   coins from step $i > 0$ to step $i - 1$. It is Nim on the odd
   steps: moves from even steps are undone by the opponent.]
@@ -131,9 +123,8 @@
 - Fixed length: if every play has the same number of moves (each
   move adds one item to a forced final set), only that number
   matters. Writing $abs(x - y)$ for two numbers on the board until
-  nothing is new (Differences in _Number theory facts_) takes
-  $M \/ g - n$ moves from $n$ distinct positive numbers with gcd
-  $g$ and maximum $M$.
+  nothing is new takes $M \/ g - n$ moves from $n$ distinct
+  positive numbers with gcd $g$ and maximum $M$.
 - Token on an undirected graph, visited vertices deleted: the
   mover wins iff the start vertex is in every maximum matching,
   i.e. $nu(G - s) < nu(G)$.
@@ -147,13 +138,7 @@
   $r = 1 +$ the least even child $r$ if there is one, else
   $1 +$ the largest child $r$. The mover wins iff $r$ is odd, and
   $r$ is the length of play when the winner hurries and the loser
-  stalls. Nim with total $T$ and XOR $X$: $r = T$ if $X = 0$, else
-  $1 + T - max_i (a_i - (a_i xor X))$.
-- Every move succeeds with probability $s > 0$, the same for all
-  moves, and otherwise passes the turn: the mover wins with
-  $W = (1 - s min W_"child") \/ (2 - s)$, so the best move is the
-  one remoteness picks and $W = (1 - (-s \/ (2 - s))^r) \/ 2$, with
-  $r$ the remoteness of the game without failures.
+  stalls.
 - Zero-sum game with mixed strategies (simultaneous moves, or the
   opponent sees your probabilities but not your draw): over your
   mix $x$, maximise $v$ with $sum_i x_i A_(i j) >= v$ for every $j$
@@ -166,29 +151,14 @@
 - A fixed, huge number $N$ of alternating moves, scored at the
   end: the value tables (max or min over the moves, built
   backwards) take only score values, so the two-move step is
-  eventually periodic. The cycle can be as long as an lcm of the
-  move graph's cycle lengths, so this is fast only with a proven
-  small bound $s$ on where it starts (in moves) and its length $l$
-  (in two-move steps, or a multiple of it): for $N >= s$ use
-  $s + ((N - s) mod 2 l)$ moves. Clamping $N$ with its parity is
-  right only if $l = 1$. Maps built from max and min commute with
-  thresholds, $[f(a) >= t] = f([a >= t])$, so the bound needs
-  proving on 0/1 scores only: the start is the latest and the
-  length the lcm over all $t$ (0-1 principle in _Constructive
-  problems and invariants_). If every move can be undone and every
-  position has one, the value for $N >= 1$ is that for
-  $2 - (N mod 2)$ moves: each player undoes every later move of the
-  other.
+  eventually periodic. With a proven bound $s$ on where the cycle
+  starts (in moves) and its length $l$ (in two-move steps): for
+  $N >= s$ use $s + ((N - s) mod 2 l)$ moves. Clamping $N$ with
+  its parity is right only if $l = 1$.
 - Hidden information that the opponent need not commit to (a
   hider that only has to stay consistent with the answers): play
   against the set of positions still possible; the hider becomes
   an adversary choosing each answer. Memoise on that set.
-- Searching a forest: each turn probe a vertex $x$; a hidden
-  target not at $x$ stays or moves to a neighbour other than $x$.
-  Some fixed probe sequence always catches it iff every component
-  is a caterpillar (no vertex has three neighbours of degree
-  $>= 2$): along the spine, at $v$ probe $v, ell_1, v, ell_2,
-  dots, v$ over its leaves $ell_i$.
 - Recognition: "both play optimally" plus independent piles,
   subtrees or segments: Sprague-Grundy. Huge counts with a simple
   rule: tables and periods. A modification step before the game
@@ -199,11 +169,9 @@
 Large inputs with a simple rule hide a period or a formula. Write
 the brute force, print tables over each parameter, guess, then
 check the guess against the brute force on every small case.
-Reduce objects to a small invariant first: if only "is the
-product a square mod $p$" matters, each number is one Legendre bit
-($a^((p - 1) \/ 2) mod p = plus.minus 1$, multiplicative; a
-multiple of $p$ makes the product 0, a square), so the
-state is a few counts and a parity; tabulate those.
+Reduce objects to a small invariant first (a parity, a residue,
+one Legendre bit per number), so that the state is a few counts;
+tabulate those.
 #lang-code(
   cpp: "// g[n] for n < N; opts(n, g) lists the values of the moves
 template<class F> vi grundy(int N, F opts) {

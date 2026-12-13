@@ -333,9 +333,7 @@ vertex cover, minimum edge cover.
 === More facts
 - Whitney: vertex connectivity $<=$ edge connectivity $<=$
   minimum degree. $k$-connected iff every two vertices are joined
-  by $k$ internally disjoint paths. A 2-connected graph with
-  $n >= 4$ has a cycle of length $>= 4$, so if every cycle is a
-  triangle, every block is an edge or a triangle.
+  by $k$ internally disjoint paths.
 - st-orientation: for $s != t$ the edges can be oriented without
   cycles so that $s$ is the only source and $t$ the only sink iff
   adding the edge $s t$ makes the graph 2-connected (so any
@@ -351,9 +349,8 @@ vertex cover, minimum edge cover.
 - Series-parallel: a graph has no $K_4$ minor (treewidth $<= 2$)
   iff it vanishes under: delete a vertex of degree $<= 1$, delete a
   self-loop, merge parallel edges, replace a degree-2 vertex and
-  its two edges by one edge. Heaviest simple cycle: series adds
-  the weights; merging parallel $a$, $b$ records the 2-cycle
-  $a + b$ and keeps $max(a, b)$; a self-loop is a cycle too.
+  its two edges by one edge (carry DP values on the edges through
+  the reductions).
 - Vertex elimination (delete $v$, join its remaining neighbours
   pairwise): after eliminating a set $D$, in any order, two
   remaining vertices are adjacent iff some path joins them with
@@ -362,14 +359,7 @@ vertex cover, minimum edge cover.
 - Inversion graph of a permutation ($i < j$ adjacent iff
   $p_i > p_j$): cliques are decreasing and independent sets
   increasing subsequences. It is bipartite iff no decreasing
-  subsequence has length 3, and then the LIS is $n - nu$ (Kőnig);
-  if it is a tree, it is a caterpillar (a path plus leaves).
-- Grid cut vertices (4-adjacency): walk around the 8 neighbours of
-  a free cell $v$; cells outside the grid are blocked, and so is a
-  free diagonal cell between two blocked ones. $v$ is a cut vertex
-  iff two different blocked stretches belong to the same
-  8-connected blocked component, where all blocked cells on the
-  border join the outside.
+  subsequence has length 3, and then the LIS is $n - nu$ (Kőnig).
 - Hamiltonian cycles ($n >= 3$): Dirac ($deg(v) >= n\/2$ for all
   $v$) and Ore ($deg(u) + deg(v) >= n$ for non-adjacent $u, v$)
   suffice; in general $O(2^n n^2)$ bitmask DP. Every tournament
@@ -385,19 +375,6 @@ vertex cover, minimum edge cover.
   An edge is in every MST iff it is strictly lighter than every
   other edge crossing some cut, iff no cycle has it as a weakly
   heaviest edge. Kruskal reconstruction tree: _Tree techniques_.
-- Pair operations: one operation picks any two vertices $u, v$
-  and a label $L$, costs $max(c_u, c_v)$ ($c >= 0$) and XORs $L$
-  into the labels of both; all labels must become 0. (Parity fixing
-  and T-joins, edge sets with odd degree exactly on a set $T$, are
-  the 1-bit case; a range flip is two toggles in difference form.)
-  Say the dearer end pays for the pair. Some optimum has every
-  vertex paying for at most one pair: if $v$ pays for $v u$ (label
-  $L_1$) and $v w$ ($L_2$), use $v u$ ($L_1 xor L_2$) and $u w$
-  ($L_2$) instead. So a group whose labels XOR to 0 costs
-  $sum c - min c$ (a chain by decreasing $c$), and the answer is
-  the cheapest split of the vertices with nonzero labels into such
-  groups. This needs every pair to be allowed: on a sparse graph
-  $u w$ may be missing.
 - Directed shortest cycle through $s$: shortest $s -> u$ plus an
   edge $u -> s$; over all $s$, $O(n m)$ BFS or $n$ Dijkstras.
 - Sources added one at a time (unweighted): BFS from each new
@@ -407,48 +384,7 @@ vertex cover, minimum edge cover.
   faster vehicle picked up on the way): Dijkstra on labels, better
   resource first on equal times, expanding a popped label at $v$
   only if its resource strictly beats every label already expanded
-  at $v$. With $k$ resources at fixed pick-up points in uniformly
-  random order and the start at one of them with its resource,
-  each vertex is expanded at most $H_k <= ln k + 1$ times on
-  average; starting with a fixed worse resource (on foot) adds one,
-  $1 + H_k$. The $r$-th best is expanded at $v$ only if its point
-  $p$ uniquely minimises $g(p) +$ (cost from $p$ to $v$ with it)
-  over the points of the $r$ best, where $g(p)$, the earliest
-  arrival at $p$ with resources worse than the $r$ best, ignores
-  how the $r$ best are placed; so with probability $<= 1\/r$. A fixed order can force
-  $k$ expansions.
-- Sequential overwrite on a functional graph $v -> A_v$, labels
-  $l(v) in {1, dots, n}$: for $p = 1, dots, n$ in turn, all nodes
-  labelled $p$ at that moment take the label of $A_v$ at once, read
-  before any write of that turn. After this round $l'(v) = l(w)$,
-  with $w$ the first node after $v$ on its forward path entered by
-  a non-descent, $l(w) >= l("previous node")$. Every later round is
-  the plain shift $l(v) <- l(A_v)$, so after round $t >= 1$ node $v$
-  holds $l'(A^(t - 1)(v))$. Label $p$ survives round 1 iff some
-  node labelled $p$ has a predecessor with label $<= p$. A cycle
-  loses labels only then (same test along the cycle) and rotates
-  after, so it can keep many forever: 1, 1, 2, 3 along a 4-cycle
-  keeps all three. Turn games on pointers: one round, then jumps.
-  #import "/typst/fig.typ": *
-  #let g = 5.5pt
-  #let xs = range(5).map(i => 24pt + i * 34pt)
-  #canvas(
-    226pt,
-    66pt,
-    ..range(4).map(i => arrow((xs.at(i), 24pt), (xs.at(i + 1), 24pt), gap: g)),
-    edge((xs.at(4), 24pt), (xs.at(4), 8pt)),
-    edge((xs.at(4), 8pt), (xs.at(2), 8pt)),
-    arrow((xs.at(2), 8pt), (xs.at(2), 24pt), gap: g),
-    ..range(5).map(i => node(xs.at(i), 24pt, str((3, 2, 1, 2, 4).at(i)))),
-    ..range(5).map(i => tag(xs.at(i), 38pt, str((2, 2, 2, 4, 2).at(i)))),
-    tag(200pt, 24pt, [$l$], fill: soft),
-    tag(200pt, 38pt, [$l'$], fill: soft),
-    place(dx: 0pt, dy: 46pt, box(width: 226pt, align(center)[
-      Labels before and after round 1. From the first node the path
-      reads 3, 2, 1, 2: the first non-descent is $1 -> 2$, so
-      $l' = 2$. Labels 1 and 3 die.
-    ])),
-  )
+  at $v$.
 
 === Cues
 - Implicit dense graphs (XOR MST, Manhattan MST, "cheapest

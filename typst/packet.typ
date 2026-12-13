@@ -126,13 +126,30 @@
   include entry.path
 }
 
-/// One run-in paragraph per section: "Section 3: Item 3, Item 4, ...".
+/// A contents list: per section a heading line, then one line per
+/// item with its page, read down the left half and then the right.
 #let compact-toc(sections, variant, language) = context {
-  set par(justify: false, leading: 0.4em, spacing: 0.45em)
+  set par(justify: false, leading: 0.3em, spacing: 0.3em)
+  set text(size: 0.94em, hyphenate: false)
   let page-of(entry) = counter(page).at(entry-label(entry, variant, language)).first()
+  let dots = box(width: 1fr, inset: (x: 2pt), text(fill: luma(170), repeat(gap: 1.5pt)[.]))
+  let row(e) = link(entry-label(e, variant, language), grid(
+    columns: (1fr, auto),
+    align: bottom,
+    [#e.title#dots], str(page-of(e)),
+  ))
   for (title, entries) in sections {
-    let items = entries.map(e => link(entry-label(e, variant, language))[#e.title~#text(fill: muted, str(page-of(e)))])
-    par[*#title*~#text(weight: "bold", str(page-of(entries.first())))#h(0.4em)#items.join([, ])]
+    let half = calc.ceil(entries.len() / 2)
+    block(breakable: false, width: 100%, above: 0.6em, below: 0.3em, {
+      block(spacing: 0.3em, width: 100%, stroke: (bottom: 0.4pt + luma(150)), inset: (bottom: 1.5pt))[
+        *#title* #h(1fr) *#str(page-of(entries.first()))*
+      ]
+      grid(
+        columns: (1fr, 1fr),
+        column-gutter: 8pt,
+        stack(spacing: 0.3em, ..entries.slice(0, half).map(row)), stack(spacing: 0.3em, ..entries.slice(half).map(row)),
+      )
+    })
   }
 }
 

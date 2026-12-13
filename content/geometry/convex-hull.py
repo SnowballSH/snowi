@@ -58,8 +58,7 @@ Notes: The answer only ever involves hull vertices when the
   then `y`, without duplicates, can skip the sort (each chain is
   $O(n)$); sorted by `x` alone is not enough.
 Uses: geometry/lines
-Source: kactl ConvexHull, PointInsideHull, HullDiameter (CC0);
-  UCup S4-S5 Training Packet 20.
+Source: kactl ConvexHull, PointInsideHull, HullDiameter (CC0).
 Status: stress-tested against brute force
 """
 

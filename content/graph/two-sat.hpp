@@ -56,7 +56,7 @@
  *   group" with pairwise clauses is quadratic: use `at_most_one`.
  *   With $10^6$ clauses, flat edge arrays beat `vector<vi>`.
  * Uses: graph/scc
- * Source: kactl 2-SAT (CC0); UCup S4-S5 Training Packet 18.
+ * Source: kactl 2-SAT (CC0).
  * Status: stress-tested against exhaustive search
  */
 #pragma once

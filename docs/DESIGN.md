@@ -64,6 +64,11 @@ The ICPC packets carry no contents list and no recognition advice
 notes. `icpc` in `section.toml` may name languages, because the PyPy code
 is longer and its 25 pages fill first.
 
+The full packets open with a contents list: one heading per section and
+one line per item with its page, in two halves read top to bottom.
+Figures are drawn at full size in points and printed at `fig-scale`
+(`typst/fig.typ`), the one knob for trading figure size against pages.
+
 ## Tests
 
 Every snippet has a stress test per language against an independent

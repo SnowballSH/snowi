@@ -91,7 +91,7 @@ Notes: Think of it when a DP has one numeric state `x` (a
   roles swapped: store its marginal gains in a heap (buy low,
   sell high: for each price `p`, if the cheapest kept price
   `q < p`, gain `p - q`, pop `q`, push `p`; always push `p`).
-Source: Packet 13 (UCup); "Slope trick" by maspy.
+Source: "Slope trick" by maspy.
 Status: stress-tested against brute force on a grid
 """
 

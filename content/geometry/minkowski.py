@@ -47,8 +47,7 @@ Notes: The extreme point of $A + B$ in a direction is the sum of
   clockwise input first; the merge itself starts both polygons at
   their smallest point.
 Uses: geometry/point
-Source: UCup S4-S5 Training Packet 20; cp-algorithms Minkowski
-  sum (idea).
+Source: cp-algorithms Minkowski sum (idea).
 Status: stress-tested against brute force
 """
 

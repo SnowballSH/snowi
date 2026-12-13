@@ -68,19 +68,8 @@ product = q[0] if q else [1]",
   merge $F = F_L F_R$, $H = H_L + F_L H_R$. $O(D log^2 D)$ for
   total degree $D$.
 - The transpose, $q_t = sum_i a_i [x^i] product_(j < t) P_j$ for
-  every $t$, also in $O(D log^2 D)$. Recurse on $[l, r]$ with a
-  vector $a$ such that $q_t = sum_i a_i [x^i] product_(l <= j < t)
-  P_j$ there: the left half $[l, m]$ keeps $a$, the right half gets
-  the correlation $a'_i = sum_s g_s a_(s + i)$ with
-  $g = P_l P_(l + 1) dots P_m$ (a product tree), a leaf $t$ gives
-  $q_t = a_0$, and $a$ needs only $1 + sum_(l <= j < r) deg P_j$
-  entries. Falling moments
-  $Q_k = sum_u X_u^(underline(k)) = k! sum_u binom(X_u, k)$ for all
-  $k <= n$: $P_j = x - j$ and $a$ the power sums
-  $a_i = sum_u X_u^i$, from
-  $ln product_u (1 - X_u z) = -sum_(i >= 1) a_i z^i \/ i$ ($a_0$ is
-  the count). $X_u$ may be huge: only $X_u mod p$ matters while
-  $k < p$.
+  every $t$, costs the same: recurse with a vector $a$; the right
+  half gets its correlation with the product of the left half.
 
 ]
 
@@ -153,17 +142,6 @@ answer is a polynomial in $K$, its degree, and a DP dimension that
 only adds under merges replaced by a variable $z$. Further:
 - Lattice points in the $t$-times dilated lattice polytope: a
   polynomial in $t$ of degree = dimension (Ehrhart).
-- With that $z$ (a component size, a total weight) and an answer
-  $sum_s q_s ["count with size" s]$, $s <= n$: precompute weights
-  $w_j$ with $sum_j w_j z_j^s = q_s$; the answer is
-  $sum_j w_j "DP"(z_j)$, no interpolation. A 2-D tree knapsack in
-  $O(n^4)$ becomes $O(n^3)$.
-- A rational answer $N(x) \/ D(x)$ with a known denominator (such
-  as $product_i (1 - i x)^(c_i)$) and $deg N <= d$: run the scalar
-  DP at $d + 1$ points $x_0$ that are not poles, multiply by
-  $D(x_0)$, `interpolate` $N$, then expand $N \/ D$ by dividing by
-  each factor $1 - i x$: $s_n <- s_n + i s_(n - 1)$ for increasing
-  $n$.
 - A fixed linear transition repeated $N$ times (fixed matrix or
   automaton) gives a linear recurrence instead:
   `poly/linear-rec`.
@@ -197,20 +175,6 @@ only adds under merges replaced by a variable $z$. Further:
       $k - L$.
     ])),
   )
-- Binomial kernel: $sum_(i < h) f_i binom(h - 1 - i + t, t)$ for
-  $t = 0..w$ is $1\/t!$ times coefficient $h - 1 + t$ of $U F$ with
-  $U_i = f_i \/ (h - 1 - i)!$ and $F_m = m!$, $m < h + w$: a middle
-  product, cyclic length $h + w$.
-- $[y^n] E(y) B(y)^n$ for every $n < N$, $deg B = d$: divide and
-  conquer over $n$. For $[l, r)$ only the coefficients of $E B^l$
-  with exponents in $[d l - (d - 1) r, r)$ matter. Recurse left on
-  the sub-window for $[l, m)$; for the right half multiply the
-  window by $B^(m - l)$ (a middle product) and keep
-  $[d m - (d - 1) r, r)$. $O(N log^2 N)$ for constant $d$; for
-  $B = (1 + y)^2$ the powers are binomials.
-- $[x^(c_i)]$ of a prefix times a suffix product for every $i$:
-  All but one (Offline techniques), carrying only the window of
-  coefficients that the leaves below can still read.
 
 === Sums as convolutions
 - Binomial sums: expand into factorials and split into a factor

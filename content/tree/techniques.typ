@@ -53,10 +53,7 @@
   $"lca"(u, r)$, $"lca"(v, r)$ (two of them coincide), so queries
   under any root need no rerooting. For distinct $u, v, r$ it is the
   one vertex $w$ that puts them in three different parts: $w$
-  itself and the components of $T - w$. With $A(x, y)$ the XOR of
-  the labels on the path, both ends included,
-  $A(u, v) plus.o A(v, r) plus.o A(r, u)$ is the median's label:
-  every other vertex of the three paths lies on exactly two.]
+  itself and the components of $T - w$.]
 #full[
   #import "/typst/fig.typ": *
   #canvas(
@@ -211,22 +208,11 @@ for i in range(n - 1, -1, -1):  # children before parents
   whose removal leaves parts of weight at most $W \/ 2$ minimises
   $sum_x w_x d(x, v)$ (unit weights: the sum of distances).]
 #full[
-#fact[Weighted medians][The medians, minimisers of
-  $F(s) = sum_x w_x d(x, s)$ ($w >= 0$, lengths $> 0$), are exactly
-  the vertices of Centroid. Crossing an edge from side $A$ to side
-  $B$ changes $F$ by its length times $W(A) - W(B)$, which never
-  falls along a path: $F$ is convex on paths and never rises towards
-  a median. If $W > 0$ the medians form a path. Moving each vertex
-  to its nearest one in a subtree never increases a distance, nor
-  $F$ if the subtree holds a median. So for two such sums $F_1$,
-  $F_2$, $F_1(a) + F_2(b) + c dot d(a, b)$, $c >= 0$, has its closest
-  optimal pair on the path between any medians $m_1$, $m_2$. Walk
-  $a$ from $m_1$ and $b$ from $m_2$ along it, each while its next
-  step costs it at most $c$ per unit of length. If they stop apart
-  that is the pair; if they meet or cross, $a = b$ at the minimum of
-  $F_1 + F_2$ on the stretch both walked. The walk also works for
-  any $G$, $H$ convex along a path in place of $F_1$, $F_2$, started
-  from minimisers $a_0 <= b_0$.]
+#fact[Weighted medians][$F(s) = sum_x w_x d(x, s)$ ($w >= 0$,
+  lengths $> 0$) is convex along every path: crossing an edge from
+  side $A$ to side $B$ changes it by the length times
+  $W(A) - W(B)$. Its minimisers are exactly the vertices of
+  Centroid.]
 ]
 #fact[Binary-tree split][At most two children per vertex and
   $W >= 2$ marked vertices, none an ancestor of another (say leaves,
@@ -377,25 +363,14 @@ for w, u, v in sorted(es):
 
 #full[
 === More facts
-#fact[Leaf pairings][Pair up an even number of leaves and route
-  each pair along its path. The possible edge loads $b_e$ are
-  exactly those with $b_e = 1$ on leaf edges, $b_e$ of the parity
-  of the number of leaves on one side of $e$, and at every inner vertex
-  the largest incident load at most the sum of the others.]
 #fact[Disjoint pieces][Two vertex-disjoint connected pieces are
   joined by a path with $j$ inner vertices and $j + 1$ edges. So
   the pairs that deleting $e$ separates, summed over the edges $e$,
   minus the pairs avoiding $v$ that deleting $v$ separates, summed
-  over the vertices $v$, count every disjoint pair once (pairs of
-  vertex sets whose spanning subtrees are disjoint).]
-#fact[Peeling leaves][Deleting vertices of current degree $<= 1$
-  one at a time until none is left: the last vertex $r$ roots the
-  tree, and an order works iff every other vertex goes before its
-  parent (its neighbour towards $r$). So there are
-  $sum_r n! \/ product_v "size"_r (v)$ orders (Tree orders in
-  _Counting formulas_, reversed). To optimise over $r$ as well, a
-  tree DP keeps a state: $r$ is outside $v$'s subtree, is $v$, or
-  lies under one child (then $v$'s neighbour towards $r$).]
+  over the vertices $v$, count every disjoint pair once.]
+#fact[Unknown root][When the solution also chooses a root $r$, a
+  tree DP keeps where $r$ is: outside $v$'s subtree, $v$ itself, or
+  under one child.]
 
 === Cues
 - A resource that only grows (rating, water level, time) and
@@ -407,26 +382,14 @@ for w, u, v in sorted(es):
   of a chosen one": distance-$k$ cover.
 - Depth-indexed DP ("pairs at distance $k$", "vertices $d$ levels
   below"): long paths, not small to large.
-- "Each vertex becomes the XOR of itself and its children, $t$
-  times": $(I + C)^t$ over $"GF"(2)$; the descendant $d$ levels
-  below contributes iff $binom(t, d)$ is odd, iff $d$ is a submask
-  of $t$ (Lucas). Split $t$ into high and low bits and lift over
-  levels.
-- A walk goes to its largest unvisited neighbour, ties your way, and
-  stops at the root $r$. It reaches $r$ from every start iff
-  $w_x <= w_g$ for every $x$ of depth $>= 2$ with grandparent $g$
-  ($<$ if ties go against you): the start at $y$ needs the parent of
-  $y$ at least every child of $y$. Lowering values to fit, the best
-  $w'_x$ is the minimum of $w$ on every other vertex of the path
-  from $x$ to $r$, starting at $x$ (all roots: `tree/centroid`).
+- A linear step repeated $t$ times ("each vertex becomes the XOR
+  of itself and its children"): $(I + C)^t$ over $"GF"(2)$; the
+  descendant $d$ levels below contributes iff $binom(t, d)$ is
+  odd, iff $d$ is a submask of $t$ (Lucas).
 - Per centroid $c$: to count paths of length at most $K$ no second
   sort is needed, since one stable pass over the piece's sorted
   list, appending each vertex to its part's list, leaves every part
-  sorted. With integer lengths and $x$, $r$ in different parts,
-  the least weight of a vertex $y$ on the path from $r$ to $c$ at
-  even distance from $x$ is one of two minima kept per $r$, over
-  the $y$ with $d(y, c)$ even and odd: take the one with the
-  parity of $d(c, x)$.
+  sorted.
 - $x mod a_i$ along a path changes $x$ only $O(log x)$ times (each
   change at least halves it): jump to the next $a_i <= x$ with a
   path-minimum descent (binary lifting, or a link-cut tree when

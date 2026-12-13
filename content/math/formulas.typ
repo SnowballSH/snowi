@@ -75,12 +75,10 @@
   (S_"left" + S_"right" - S)\/15$.#full[ Volume of revolution:
   $pi integral f^2$.]]
 #full[
-#fact[Quadrature][Over a full period of an analytic periodic function
-  the trapezoid rule $h sum_i f(i h)$ converges exponentially
-  (for $e^(cos t)$ on $[0, 2 pi]$: error $10^(-6)$ with 8 points,
-  where Simpson still has $10^(-2)$); double the points until two
-  results agree. Split at kinks, singular points and sharp peaks
-  before applying any rule.]
+#fact[Quadrature][Split at kinks, singular points and sharp peaks
+  before applying any rule. Over a full period of an analytic
+  periodic function the plain trapezoid rule $h sum_i f(i h)$
+  converges exponentially.]
 ]
 #fact[Precision][Clamp `acos`/`asin` arguments into $[-1, 1]$.
   `expm1(x)` and `log1p(x)` keep the digits of $e^x - 1$ and
@@ -99,19 +97,12 @@
   a feasible `x` is optimal iff
   $nabla f(x) + sum_j mu_j nabla g_j (x) = 0$ for some
   $mu_j >= 0$ with $mu_j g_j (x) = 0$; usually one multiplier is
-  found by bisection. Projection of `x` onto the box
-  $|y_i| <= l_i$ cut by the ball $|y|^2 <= a$: if clamping `x`
-  to the box lands in the ball, that is it; otherwise
-  $y_i = op("clamp")(s x_i, -l_i, l_i)$ with $s in (0, 1]$ chosen
-  so that $|y|^2 = a$.]]
+  found by bisection.]]
 #full[
 #fact[Saturating sums][The sign of $sum_(i < n) 2^i a_i$ with all
   $|a_i| <= M$, without big integers: Horner from the top,
   $v <- 2 v + a_i$, clamping $v$ to $[-(M + 1), M + 1]$. Once
-  $|v| = M + 1$ the sign never changes. A block of terms maps the
-  clamped $v$ to the clamped $v$: store that map as its table of
-  $2M + 3$ values and compose tables, so a segment tree can keep
-  them.]
+  $|v| = M + 1$ the sign never changes.]
 ]
 
 === Fibonacci
