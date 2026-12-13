@@ -1,8 +1,10 @@
 /**
  * Title: Dinic max flow
  * Description: Compute the maximum flow from `s` to `t`. Then
- *   `flow(id)` gives the net flow on each edge, and
- *   `source_side(v)` identifies the source side of a minimum cut.
+ *   `flow(id)` gives the net flow on each edge (negative if it
+ *   runs backward on an undirected edge). `source_side(v)` tells
+ *   whether `s` reaches `v` in the residual graph: the source
+ *   side of a minimum cut.
  * Precondition: Vertices 0-indexed, `s != t`, capacities `>= 0`.
  *   Each `cap + rev_cap` and the total capacity out of `s` stay
  *   below $2^63$. Parallel edges and self-loops are allowed.

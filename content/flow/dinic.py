@@ -1,8 +1,10 @@
 """
 Title: Dinic max flow
 Description: Compute the maximum flow from `s` to `t`. Then
-  `flow(i)` gives the net flow on each edge, and
-  `source_side(v)` identifies the source side of a minimum cut.
+  `flow(i)` gives the net flow on each edge (negative if it
+  runs backward on an undirected edge). `source_side(v)` tells
+  whether `s` reaches `v` in the residual graph: the source
+  side of a minimum cut.
 Precondition: Vertices 0-indexed, `s != t`, capacities `>= 0`.
 Time: $O(n^2 m)$, far faster in practice. Unit capacities:
   $O(m sqrt(m))$, and $O(m sqrt(n))$ if every vertex but $s$, $t$

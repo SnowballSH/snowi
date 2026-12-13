@@ -7,7 +7,7 @@ expensive part.
 === Step 1: Estimate the budget
 #table(
   columns: (auto, auto, 1fr),
-  [*$n$*], [*work to estimate*], [*typical tools*],
+  [*$n$ up to*], [*time*], [*typical tools*],
   [9–11], [$n!$], [permutations, backtracking],
   [20–25], [$n 2^n$, $2^n$], [bitmask DP, subset enumeration],
   [500], [$n^3$], [interval DP, Floyd-Warshall, Hungarian],
@@ -17,28 +17,34 @@ expensive part.
   [$10^(12)$], [$sqrt(n)$], [divisors, floor blocks],
   [$10^18$], [$log n$, $O(1)$], [formula, matrix power, binary search],
 )
-At $n approx 40$, try meet in the middle. For multiple test cases,
-sum the work over all cases. Check memory too. At $n = 25$, even
-one 64-bit value per subset takes 256 MiB.
+#box[C++] runs about $10^8$ simple operations per second, and PyPy
+3 to 10 times fewer. At $n approx 40$, try meet in the middle. For
+multiple test cases, sum the work over all cases. Small values or a
+small $k$ are budgets too (index by value, $2^k$ states). Check
+memory too. At $n = 25$, even one 64-bit value per subset takes
+256 MiB.
 
 === Step 2: Identify the task
 #fact[A. Count][Can you count each object exactly once by fixing
   a construction order? For a sum or expectation, try counting
   each element's contribution. Can you count the complement?
-  For all $k$ at once, look for a convolution.
+  For all $k$ at once, look for a convolution. For a huge
+  parameter, check whether the answer is a polynomial in it.
   _Counting formulas_, _Probability and expectation_,
   `combo/binom`, `poly/ntt`, `poly/lagrange`, `linalg/matrix`.]
 #fact[B. Optimize][Can you test whether a target is feasible?
   If feasibility is monotone, binary search the target. Can you
   prove a greedy order by swapping adjacent choices? For exactly
-  $k$ choices, check convexity before trying WQS.
+  $k$ choices, check convexity before trying WQS. Is it a graph
+  problem in disguise: shortest path, MST, flow, or cut?
   _DP techniques_, `dp/dc-opt`, `dp/wqs`, `ds/li-chao`,
   `graph/dijkstra`, `ds/dsu`, `flow/min-cost-flow`,
   `misc/ternary-search`.]
 #fact[C. Decide or construct][What invariant rules out impossible
   cases? Can you construct an answer for every remaining case?
   For two choices per item with pairwise conflicts, try 2-SAT.
-  For distinct representatives, try matching.
+  For distinct representatives, try matching and Hall's theorem.
+  For "use every edge once," check degrees (Euler).
   `graph/two-sat`, `flow/hopcroft-karp`, _Flow and cut modeling_,
   `graph/euler-path`, _Graph theory facts_.]
 #fact[D. Answer queries][Can you reorder the queries or reverse

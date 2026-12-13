@@ -20,6 +20,8 @@ Interface:
     `(f, c)`. Here `f` is the flow added by this call and `c` is
     the change in total cost. Each call stops after sending
     `limit` more units or when no augmenting path remains.
+    Each unit costs at least as much as the one before it, so
+    the cost is convex in the amount of flow.
     Use a nonnegative integer limit or omit it. To continue,
     keep the same terminals and edges. A new edge could create
     a negative cycle in the residual graph.

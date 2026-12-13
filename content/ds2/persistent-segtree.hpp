@@ -1,7 +1,8 @@
 /**
  * Title: Persistent segment tree
  * Description: Point updates and range sums with access to every
- *   version. `add` creates a new version from any previous one.
+ *   version. Root 0 is the all-zero array. `add` creates a new
+ *   version from any previous one.
  *   For subarray order statistics, build a histogram for each
  *   prefix. `kth` subtracts two histograms to find the value
  *   with zero-based rank `k` in the subarray.
@@ -22,7 +23,8 @@
  *     It returns 0 for `l >= r`.
  *   `st.kth(a, b, k)` returns the smallest index `i` where the
  *     prefix sum through `i` in version `b` exceeds the same sum
- *     in version `a` by more than `k`. For prefix histograms,
+ *     in version `a` by more than `k`. If `k` is too large, it
+ *     returns `n - 1`. For prefix histograms,
  *     pass the roots for lengths `l` and `r` to search `[l, r)`.
  *     The result is a compressed index. Map it back to the
  *     original value if you compressed the coordinates.

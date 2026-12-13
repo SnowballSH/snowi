@@ -1,7 +1,9 @@
 /**
  * Title: Circles
  * Description: `circle_line` and `circle_inter` find where a
- *   circle intersects a line or another circle. `tangents` returns
+ *   circle intersects a line or another circle: zero, one, or two
+ *   points, ordered along `a -> b` for the line and with the point
+ *   left of `a -> b` first for two circles. `tangents` returns
  *   pairs of contact points on the two circles. Negate `r2` for
  *   inner tangents or set it to zero for tangents from a point.
  *   `circumcircle` fits a circle through three points. `mec` finds
