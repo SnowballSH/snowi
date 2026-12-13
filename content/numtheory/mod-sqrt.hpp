@@ -6,6 +6,14 @@
  * Precondition: `p` prime, $p < 2^63$; `a` any integer.
  * Time: $O(log^2 p)$ worst case, when $2^k | p - 1$ for large $k$;
  *   about 3 µs for $p = 998244353$.
+ * Interface:
+ *   `ll mod_sqrt(ll a, ll p)` returns `r` with
+ *     $r^2 equiv a thick (mod p)$ and $0 <= r <= p\/2$, or -1 when no
+ *     such `r` exists. The other root is $p - r$; there are no more.
+ *     `a` may be any `ll`, negative too, and is reduced modulo `p`
+ *     first; $a equiv 0$ gives 0. `p` must be prime (2 is allowed):
+ *     nothing is checked, and a composite `p` gives a wrong answer or
+ *     never returns.
  * Usage:
  *   ll r = mod_sqrt(a, p); // -1, or roots r and p - r
  * Tweak: Only its `powmod` and `mulmod` are needed.
@@ -14,9 +22,9 @@
  *   mod_sqrt(2, 7); // 3: 3^2 = 9 = 2, and 4^2 = 16 = 2
  *   mod_sqrt(3, 7); // -1: the squares mod 7 are 0, 1, 2, 4
  *   mod_sqrt(0, 5); // 0
+ *   mod_sqrt(-1, 13); // 5: 25 = -1 mod 13
  *   mod_sqrt(2, 998244353); // 116195171
- * Notes: The roots are `r` and $p - r$, distinct unless $r = 0$ or
- *   $p = 2$.
+ * Notes: The roots `r` and $p - r$ differ unless $r = 0$ or $p = 2$.
  *   Legendre symbol: $a^((p - 1)\/2) mod p$ is 1 for a nonzero
  *   square, $p - 1$ for a non-square, 0 for $a equiv 0$; half of the
  *   nonzero residues are squares. Solve $x^2 + b x + c equiv 0$ for

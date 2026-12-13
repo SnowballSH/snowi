@@ -1,14 +1,38 @@
 /**
  * Title: Aho-Corasick
- * Description: Find overlapping occurrences of multiple patterns
- *   in a text. `next[v][c]` follows letter `c` from state `v`.
- *   `link[v]` points to the longest proper suffix of `v`'s prefix
- *   in the trie. `words[v]` counts patterns ending at the current
- *   text position when the automaton is in state `v`.
- * Precondition: The text and patterns use `'a'` to `'z'`. Patterns
- *   must be nonempty. Duplicate patterns count separately.
+ * Description: Find all occurrences of many patterns in a text.
+ *   States are the prefixes of the patterns, 0 the empty one.
+ *   `next[v][c]` follows letter `c` from state `v`. `link[v]` is
+ *   the longest proper suffix of `v` that is a state. In state `v`,
+ *   `words[v]` patterns end at the current text position.
+ * Precondition: Text and patterns use `'a'` to `'z'`. Patterns are
+ *   non-empty; duplicates count separately.
  * Time: $O(26 L)$ to build, $L$ the total pattern length; $O(|t| +
  *   L)$ for `count(t)`.
+ * Interface:
+ *   `AhoCorasick ac(pats)` takes a `vector<string>`. Every distinct
+ *     prefix of a pattern is one state; states are numbered from 0 to
+ *     `sz(ac.next) - 1` in order of insertion, and state 0 is the
+ *     empty prefix.
+ *   `ac.next[v][c]`, `c` in $[0, 26)$, is the state after reading the
+ *     letter `c` in state `v`: the longest suffix of `v`'s string
+ *     plus `c` that is a state. It is defined for every `v` and `c`;
+ *     0 means nothing matches. Starting from `v = 0` and stepping
+ *     once per text letter, `v` is the longest pattern prefix that
+ *     ends at the current letter.
+ *   `ac.link[v]` is the state of the longest proper suffix of `v`'s
+ *     string that is a state; 0 for the root and its children.
+ *   `ac.words[v]` (`ll`) is the number of patterns that are suffixes
+ *     of `v`'s string, `v` itself included, duplicates counted: the
+ *     patterns at `v` plus `words[link[v]]`.
+ *   `ac.node[i]` is the state whose string is `pats[i]`; equal
+ *     patterns share a state.
+ *   `ac.q` lists all states in BFS order from `q[0] = 0`: `link[v]`
+ *     always comes before `v`.
+ *   `ac.count(t)` returns `occ` of size `sz(pats)`: `occ[i]` is the
+ *     number of positions where `pats[i]` occurs in the lowercase
+ *     text `t`, overlapping ones included. It may be called for any
+ *     number of texts.
  * Usage:
  *   AhoCorasick ac(pats); // vector<string>
  *   vi occ = ac.count(t); // occ[i]: occurrences of pats[i]
@@ -19,6 +43,10 @@
  *     total += ac.words[state];
  *   }
  * Example:
+ *   vector<string> pats{"he", "she", "his", "hers", "he"};
+ *   string t = "ushers";
+ *   AhoCorasick ac(pats);
+ *   ac.count(t); // {1, 1, 0, 1, 1}
  *   // Every match as (pattern, end position). out[v]: nearest
  *   // state on the link path from v, v included, that ends a
  *   // pattern. Duplicate patterns report one index.
@@ -27,11 +55,12 @@
  *   rep(i, 0, sz(pats)) id[ac.node[i]] = i;
  *   for (int u : ac.q) out[u] = id[u] >= 0 ? u : out[ac.link[u]];
  *   int v = 0;
+ *   vector<pii> res;
  *   rep(i, 0, sz(t)) {
  *     v = ac.next[v][t[i] - 'a'];
  *     for (int u = out[v]; u >= 0; u = out[ac.link[u]])
- *       report(id[u], i); // pats[id[u]] ends at t[i]
- *   }
+ *       res.push_back({id[u], i}); // pats[id[u]] ends at t[i]
+ *   } // res = {{1, 3}, {4, 3}, {3, 5}}
  * Notes: The links form the failure tree: `words[v]` sums the
  *   pattern ends on the path from `v` to the root (BFS order `q`),
  *   and `count` sums the hits over subtrees (reverse BFS order).

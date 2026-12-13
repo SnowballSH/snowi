@@ -1,32 +1,49 @@
 """
 Title: Lagrange interpolation
-Description: `lagrange(y, x)` returns $f(x)$, where $f$ is the
-  polynomial of degree below `len(y)` with $f(i) = y_i$ for every
-  index $i$. `interpolate(xs, ys)` returns the coefficients of the
-  polynomial of degree below $n$ through $n$ points $(x_i, y_i)$,
-  lowest degree first.
+Description: `lagrange(y, x)` returns $f(x)$ for the polynomial
+  $f$ of degree below `len(y)` with $f(i) = y_i$ at
+  $i = 0, dots,$ `len(y) - 1`. `interpolate(xs, ys)` returns the
+  coefficients of the polynomial of degree below $n$ through $n$
+  points $(x_i, y_i)$, lowest degree first.
 Precondition: Arithmetic modulo the prime `MOD`; values in
   `[0, MOD)`. `lagrange`: `y` not empty, `len(y)` $<=$ `MOD`, any
   integer `x`. `interpolate`: the `xs` are distinct and in
   `[0, MOD)`.
 Time: $O(n)$ for `lagrange`, 0.2 s for $n = 10^6$; $O(n^2)$ for
   `interpolate`, 2 s for $n = 5000$.
+Interface:
+  `lagrange(y, x)` takes the samples `y[i]` $= f(i)$ at the points
+    $i = 0, 1, dots, d$, `d = len(y) - 1`, and returns $f(x)$ mod
+    `MOD`, in `[0, MOD)`, for the one polynomial $f$ of degree at
+    most `d` through them. `x` is any integer: negative, above
+    `MOD`, or one of the sample points. A polynomial of degree `d`
+    needs `d + 1` samples; extra samples do no harm.
+  `interpolate(xs, ys)` returns a list `c` with `len(xs)` entries in
+    `[0, MOD)` such that $f(t) = sum_k$ `c[k]` $t^k$ has
+    `f(xs[i]) = ys[i]` for every `i`. The `xs[i]` are distinct
+    modulo `MOD`, in any order; `[]` for no points.
+  Neither function changes its arguments.
 Usage:
   s = lagrange([0, 1, 5, 14], 10)  # sum_(i <= 10) i^2: 385
   c = interpolate(xs, ys)  # f(t) = sum_k c[k] t^k
 Tweak: Nodes $a, a + h, a + 2h, dots$: evaluate at $(x - a) / h$
-  (division mod `MOD`). An exact integer answer without a
-  modulus: interpolate modulo two or three primes and combine by
-  CRT; never in floating point.
+  (division mod `MOD`). An exact integer answer: interpolate
+  modulo two or three primes and combine by CRT; never in
+  floating point.
 Uses: numtheory/modpow
 Example:
-  >>> k, n = 3, 10**18  # sum_(i = 1)^n i^k: degree k + 1
+  >>> # sum_(i = 1)^n i^k for huge n: degree k + 1, so k + 2
+  >>> # samples at 0, 1, ..., k + 1.
+  >>> k, n = 3, 10**18
   >>> y = [0] * (k + 2)
   >>> for i in range(1, k + 2):
   ...   y[i] = (y[i - 1] + pow(i, k, MOD)) % MOD
+  >>> y
+  [0, 1, 9, 36, 100]
   >>> lagrange(y, n) == (n * (n + 1) // 2) ** 2 % MOD
   True
-  >>> interpolate([1, 2, 3], [2, 5, 10])  # t^2 + 1
+  >>> # The parabola through (1, 2), (2, 5), (3, 10) is t^2 + 1:
+  >>> interpolate([1, 2, 3], [2, 5, 10])
   [1, 0, 1]
 Notes: The answer is a polynomial in a huge parameter $K$ when a
   DP over values $0, dots, K$ only adds, multiplies and takes

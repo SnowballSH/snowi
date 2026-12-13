@@ -8,6 +8,41 @@ Precondition: 0-indexed, half-open ranges. `mapping(f, op(a, b))
   = op(mapping(f, a), mapping(f, b))` and `mapping(id, s) = s`.
   `pred(e)` is true and `pred` is monotone.
 Time: $O(n)$ build, $O(log n)$ per operation.
+Interface:
+  `st = LazySegTree(values, op, e, mapping, composition, id)`
+    builds from the list `values` of node values, leaf `i` =
+    `values[i]`, $n >= 0$. Below, `a` is the current array.
+  `op(a, b)` takes the summary `a` of a range and `b` of the range
+    just right of it, and returns the summary of both.
+    Associative, with `op(a, e) == op(e, a) == a`.
+  `mapping(f, s)` takes the summary `s` of a range and returns the
+    summary after `f` is applied to every element of that range.
+    It sees only `f` and `s`: whatever else it needs (the length
+    for a sum, the first index for "add `c + d i`") must be part
+    of the node value.
+  `composition(f, g)` takes the tag `g` already waiting on a node
+    and a newer update `f`, and returns one tag that does `g`
+    first, then `f`: `mapping(composition(f, g), s) ==
+    mapping(f, mapping(g, s))`.
+  `id` is the tag that changes nothing: `mapping(id, s) == s` and
+    `composition(f, id) == composition(id, f) == f`. Tags are
+    compared to it with `!=`, and a tag equal to `id` is not
+    pushed down.
+  `st.apply(l, r, f)` applies `f` to `a[i]` for every `l <= i < r`,
+    `0 <= l <= r <= n`; nothing happens when `l == r`.
+  `st.query(l, r)` returns `op(a[l], ..., a[r-1])`, combined from
+    left to right, for `0 <= l <= r <= n`; `e` when `l == r`.
+    `st.query_all()` is `query(0, n)`.
+  `st.set(i, v)` assigns `a[i] = v`, where `v` is a node value.
+    `st.get(i)` returns the current `a[i]`.
+  `st.max_right(l, pred)` returns the largest `r` in `[l, n]` with
+    `pred(query(l, r))` true; `st.min_left(r, pred)` the smallest
+    `l` in `[0, r]`. `pred` takes a node value, must be true for
+    `e`, and once false must stay false as the range grows.
+  `st.d[v]` is the summary of node `v`'s range with `lz[v]` already
+    applied but not the tags waiting on `v`'s ancestors. `st.lz[v]`
+    still has to be applied to both children. Root 1, children
+    `2v` and `2v + 1`, leaf `i` at `st.size + i`.
 Usage:
   from operator import add  # range add, range min:
   st = LazySegTree(a, min, INF, add, add, 0)
@@ -22,6 +57,27 @@ Tweak: Range sum: nodes `(sum, len)`, leaves `(a_i, 1)`,
   `op = add`, `mapping(f, s) = s + (f * (s & M) << 20)`,
   `M = 2**20 - 1`.
 Example:
+  >>> from operator import add
+  >>> INF = 1 << 62  # range add, range min
+  >>> a = [5, 3, 8, 6, 2, 7]
+  >>> st = LazySegTree(a, min, INF, add, add, 0)
+  >>> st.apply(1, 4, 5)  # a = [5, 8, 13, 11, 2, 7]
+  >>> st.query(0, 3), st.get(2), st.query(2, 2) == INF
+  (5, 13, True)
+  >>> st.max_right(1, lambda v: v > 6)  # first a[i] <= 6, i >= 1
+  4
+  >>> a = [(3, 1), (1, 1), (4, 1)]  # range add, range sum
+  >>> op = lambda x, y: (x[0] + y[0], x[1] + y[1])  # (sum, len)
+  >>> mapping = lambda f, s: (s[0] + f * s[1], s[1])
+  >>> st = LazySegTree(a, op, (0, 0), mapping, add, 0)
+  >>> st.apply(0, 2, 10); st.query(0, 3)
+  (28, 3)
+  >>> a = [3, 1, 4, 1, 5]  # range assign, range max; None: keep
+  >>> mapping = lambda f, s: s if f is None else f
+  >>> comp = lambda f, g: g if f is None else f
+  >>> st = LazySegTree(a, max, -INF, mapping, comp, None)
+  >>> st.apply(1, 4, 2); st.query(0, 4), st.query(1, 4)
+  (3, 2)
   >>> MOD = 998244353  # range affine a_i = b a_i + c, range sum
   >>> def op(x, y):  # node: (sum, len)
   ...   return (x[0] + y[0]) % MOD, x[1] + y[1]

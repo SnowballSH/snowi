@@ -1,15 +1,41 @@
 /**
  * Title: Slope trick
- * Description: A convex piecewise-linear function $f$ with
- *   integer slopes, stored as its minimum `min_f` and its
- *   breakpoints: `L` (max-heap) left of the minimum, where the
- *   slope drops by 1 per point going left, and `R` (min-heap)
- *   right of it. The minimum is reached on `[top_l(), top_r()]`
+ * Description: A convex piecewise-linear $f$ with integer
+ *   slopes, kept as $f(x) = "min_f" + sum_(l in L) max(0, l - x)
+ *   + sum_(r in R) max(0, x - r)$: `L` (max-heap) holds the
+ *   breakpoints left of the minimum, `R` (min-heap) those right
+ *   of it. $f$ is `min_f` on `[top_l(), top_r()]`
  *   (`INF` means unbounded). Shifts are lazy.
  * Precondition: Breakpoints, shifts and values stay below
  *   $10^18$ in absolute value. `slide` needs `a <= b`.
  * Time: $O(log n)$ per hinge, $O(1)$ for the rest (clearing is
  *   amortised), $O(n log n)$ for `eval`.
+ * Interface:
+ *   `SlopeTrick st` starts as $f(x) = 0$ for every `x`. Arguments and
+ *     results are `ll`; `x` ranges over all integers (or reals).
+ *   `st.min_f` is the minimum of $f$.
+ *   `st.top_l()`, `st.top_r()` are the ends of the closed range of `x`
+ *     where $f(x)$ equals `min_f`. An end is `-INF` or `INF`
+ *     (`SlopeTrick::INF`, `LLONG_MAX / 4`) when $f$ stays flat forever
+ *     on that side.
+ *   `st.add_const(c)` adds `c` to $f$.
+ *   `st.add_x_minus_a(a)` adds $max(0, x - a)$, a hinge rising to the
+ *     right of `a`.
+ *   `st.add_a_minus_x(a)` adds $max(0, a - x)$, a hinge rising to the
+ *     left of `a`.
+ *   `st.add_abs(a)` adds $|x - a|$, both hinges.
+ *   `st.prefix_min()` replaces $f(x)$ by $min_(y <= x) f(y)$: $f$
+ *     becomes flat right of its minimum.
+ *   `st.suffix_min()` replaces $f(x)$ by $min_(y >= x) f(y)$.
+ *   `st.slide(a, b)` replaces $f(x)$ by the minimum of $f(y)$ over
+ *     $x - b <= y <= x - a$, for `a <= b` of any sign: the part left
+ *     of the minimum moves by `a`, the part right of it by `b`.
+ *     `slide(a, a)` shifts the graph right by `a`.
+ *   `st.eval(x)` returns $f(x)$ and changes nothing. It copies both
+ *     heaps, so it is slow.
+ *   `st.L`, `st.R` hold each breakpoint once per unit of slope change,
+ *     stored minus `add_l` or `add_r`; `L.top() + add_l` is the true
+ *     point `top_l()`. Insert only through the `add_` methods.
  * Usage:
  *   SlopeTrick st; // f = 0
  *   st.add_abs(a); // f += |x - a|; also add_x_minus_a,
@@ -24,16 +50,27 @@
  *   added later. Domain $x >= 0$: add `K` times
  *   `add_a_minus_x(0)`, or show the optimum never leaves it.
  * Example:
+ *   SlopeTrick s; // sum of distances to 4, 1, 6
+ *   for (ll x : {4, 1, 6}) s.add_abs(x);
+ *   s.min_f; s.top_l(); s.top_r(); // 5, 4, 4: the median
+ *   s.eval(0); // 11
+ *   s.slide(-2, 3); // x may move 2 left or 3 right
+ *   s.top_l(); s.top_r(); s.eval(0); // 2, 7, 7
  *   // Fewest +-1 steps making a non-decreasing (CF 13C):
  *   // f_i(x) = |x - a_i| + min over y <= x of f_(i-1)(y).
  *   SlopeTrick st;
  *   for (ll x : a) st.prefix_min(), st.add_abs(x);
- *   ll steps = st.min_f;
+ *   ll steps = st.min_f; // a = {5, 2, 4, 1}: 6
  *   // An optimal b: store opt[i] = st.top_l() after step i,
  *   // then b[n-1] = opt[n-1], b[i] = min(b[i + 1], opt[i]).
  *   // Strictly increasing: run on a[i] - i. Neighbours within
  *   // d, |b[i] - b[i-1]| <= d: slide(-d, d) in place of
  *   // prefix_min(). Rising by 0 to d: slide(0, d) instead.
+ *   // f += g for another SlopeTrick g, which is emptied (on a
+ *   // tree, add the smaller of the two into the larger):
+ *   st.add_const(g.min_f);
+ *   for (; sz(g.L); g.L.pop()) st.add_a_minus_x(g.top_l());
+ *   for (; sz(g.R); g.R.pop()) st.add_x_minus_a(g.top_r());
  * Notes: Think of it when a DP has one numeric state `x` (a
  *   value, position or time) and costs like $|x - a|$ or
  *   $max(0, x - a)$, with transitions "min over $y <= x$", "min
@@ -41,10 +78,11 @@
  *   Signals: make an array monotone with fewest $plus.minus 1$
  *   steps, move at speed at most 1 and pay distances at given
  *   times (`slide(-t, t)`), equalise root-to-leaf path lengths
- *   on a tree (merge children's heaps small-to-large). Adding a
- *   right hinge pays `top_l - a` if `a` is left of the minimum,
- *   then moves the new largest left point to `R`; the left hinge
- *   mirrors it. `min` of two different convex functions or a
+ *   on a tree (add the children's functions small-to-large, as
+ *   at the end of the Example). `add_x_minus_a(a)` raises `min_f`
+ *   by `top_l() - a` if `a` is left of the minimum, pushes `a`
+ *   into `L` and moves the largest point of `L` to `R`;
+ *   `add_a_minus_x` mirrors it. `min` of two different convex functions or a
  *   concave term break convexity. Track `min_f`; `eval` is for
  *   the final answer only. A concave function of a count works
  *   the same way with roles swapped: store its marginal gains in

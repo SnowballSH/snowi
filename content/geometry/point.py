@@ -9,6 +9,31 @@ Precondition: Extra tuple fields after `x, y` are ignored, so
   `(x, y, i)` carries an index along. Angle order: no zero vectors;
   equal directions tie.
 Time: $O(1)$ each; `angle_sort` $O(n log n)$.
+Interface:
+  `(x, y)` is a point or a vector: a tuple of ints or floats. Every
+    function reads only fields 0 and 1, so `(x, y, i)` is accepted.
+  `sub(a, b)` returns the vector `(a[0] - b[0], a[1] - b[1])`, without
+    the extra fields.
+  `dot(a, b)` returns $a_x b_x + a_y b_y = |a| |b| cos theta$: positive
+    iff the vectors are less than 90 degrees apart.
+  `cross(a, b)` returns $a_x b_y - a_y b_x = |a| |b| sin theta$:
+    positive iff `b` points to the left of `a` (counter-clockwise of
+    it by less than a half turn), 0 iff they are parallel.
+  `cross3(o, a, b)` returns `cross(sub(a, o), sub(b, o))`, twice the
+    signed area of triangle `o a b`: positive iff the path
+    `o -> a -> b` turns left (counter-clockwise), negative iff it
+    turns right, 0 iff the three points are collinear.
+  `dist2(a, b)` returns the squared distance between the points `a`
+    and `b`.
+  `half(a)` is False for directions with angle in $[0, pi)$ and True
+    for $[pi, 2 pi)$.
+  `angle_cmp(a, b)` returns -1, 0 or 1: the angle of `a`, measured
+    counter-clockwise from the positive x-axis in $[0, 2 pi)$, is
+    smaller than, equal to or larger than that of `b`. Vectors of
+    the same direction give 0, whatever their lengths.
+  `angle_sort(v)` sorts the list `v` by that angle in place and
+    returns None. Vectors of the same direction keep their input
+    order.
 Usage:
   o, a, b = (0, 0), (3, 1), (x, y)
   c, turn = cross(a, b), cross3(o, a, b)

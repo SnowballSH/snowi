@@ -10,6 +10,30 @@ Description: Palindromic tree, built letter by letter. Its nodes are
 Precondition: Letters `'a'` to `'z'`.
 Time: $O(n)$ amortized; at most $n + 2$ nodes. PyPy: about 0.3 s for
   $n = 2 dot 10^5$.
+Interface:
+  `et = Eertree(s)` builds the tree of a lowercase `str`; `Eertree()`
+    starts from the empty string. Nodes are numbered from 0 to
+    `len(et.len) - 1`: 0 and 1 are the roots and each node `v >= 2` is
+    one distinct palindromic substring, numbered in order of first
+    occurrence.
+  `et.add(c)` appends the letter `c` in $[0, 26)$ to `s`.
+  `et.len[v]` is the length of palindrome `v`; `len[0] = -1` and
+    `len[1] = 0`.
+  `et.link[v]` is the node of the longest palindromic suffix of `v`
+    other than `v`: node 1 for a single letter, and
+    `link[0] = link[1] = 0`. `1 <= link[v] < v` for `v >= 2`.
+  `et.nxt[26 * v + c]` is the node of the palindrome `c + v + c`, and
+    0 when that is not a substring of `s`. From node 0 it is the single
+    letter `c`, from node 1 the pair `cc`.
+  `et.suf[i]` is the node (`>= 2`) of the longest palindrome ending at
+    `s[i]`: `s[i + 1 - k : i + 1]` with `k = et.len[et.suf[i]]`. The
+    first `i` with `suf[i] == v` is where `v` first ends, which
+    recovers the letters of `v`.
+  `et.count()` fills `cnt` and returns nothing. It recomputes from
+    scratch, so it may be called again after more `add`s.
+  `et.cnt[v]`, after `count()`, is the number of occurrences of
+    palindrome `v >= 2` in `s`, overlapping ones included. `cnt[0]` and
+    `cnt[1]` mean nothing. `cnt` is empty before `count()`.
 Usage:
   et = Eertree(s)  # or et.add(c), c in [0, 26)
   distinct = len(et.len) - 2  # palindromic substrings

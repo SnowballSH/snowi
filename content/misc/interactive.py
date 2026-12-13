@@ -8,6 +8,21 @@ Precondition: Replies are integers separated by any whitespace.
   `sys.stdin.buffer` (the template's way): that waits forever.
 Time: 25 to 40 µs of wall time per query: $10^5$ queries take 3
   to 4 s.
+Interface:
+  `reply()` returns the next whitespace-separated token of stdin as an
+    `int`; tokens may share a line or come one per line. It prints
+    nothing. At end of input, or if the token is `-1`, it calls
+    `sys.exit(0)`. Any other token that is not an integer raises
+    `ValueError`.
+  `ask(*xs)` prints one line, `?` and then `str` of each argument after
+    a space, flushes, and returns `reply()`. It takes any number of
+    arguments: `ask(2, 5)` prints `? 2 5`, `ask("add", x)` prints
+    `? add 7` for `x = 7`.
+  `answer(*xs)` prints the line `! xs...` in the same way and flushes.
+    It reads nothing: if the judge then sends a verdict or the next
+    test, read it with `reply()`.
+  `judge_tokens` holds the tokens of the current line that `reply()`
+    has not returned yet, the next one last.
 Usage:
   n = reply()  # the judge's input, too
   r = ask(u, k)  # prints "? u k", reads one reply

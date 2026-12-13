@@ -11,9 +11,12 @@ vertex cover, minimum edge cover.
   Directed: a circuit iff $"in"(v) = "out"(v)$ everywhere, a path
   iff that holds except that one vertex may have $"out" = "in" + 1$
   (the start) and one $"in" = "out" + 1$ (the end).]]
-#fact[Trails][Connected, $k > 0$ odd vertices: the edges split into
-  $k\/2$ trails and no fewer (`graph/euler-path` after pairing the
-  odd vertices by dummy edges). A connected digraph needs
+#fact[Trails][In a connected graph with $k > 0$ odd vertices, the
+  edges split into $k\/2$ trails and no fewer (`graph/euler-path`
+  after pairing the odd vertices by dummy edges).#full[ That is,
+  append the $k\/2$ dummy edges, so that their ids are $>= m$, call
+  `euler_path(n, edges, false, src)` from an odd vertex `src` and
+  cut the returned circuit at the dummy ids in `es`.] A connected digraph needs
   $max(1, sum_v max(0, "out"(v) - "in"(v)))$ trails. For the
   undirected Chinese postman problem (a cheapest closed walk using
   every edge), pair the odd vertices by minimum-weight perfect
@@ -27,6 +30,31 @@ vertex cover, minimum edge cover.
   degrees mod $k$ at all vertices but the root. The root's residue
   is then forced: both colour classes of the 2-coloured tree have
   degree sum $sum_e m_e$ (for $k = 2$: the total must be even).]
+#full[
+  #import "/typst/fig.typ": *
+  #let thick = 1.3pt + ink
+  #let off = (thickness: 0.5pt, paint: soft, dash: "dashed")
+  #canvas(
+    226pt,
+    58pt,
+    edge((60pt, 8pt), (36pt, 28pt), stroke: off),
+    edge((60pt, 8pt), (84pt, 28pt), stroke: thick),
+    edge((36pt, 28pt), (22pt, 48pt), stroke: thick),
+    edge((36pt, 28pt), (50pt, 48pt), stroke: thick),
+    edge((84pt, 28pt), (84pt, 48pt), stroke: thick),
+    node(60pt, 8pt, [0], fill: tint),
+    node(36pt, 28pt, [1]),
+    node(84pt, 28pt, [2]),
+    node(22pt, 48pt, [3], fill: tint),
+    node(50pt, 48pt, [4], fill: tint),
+    node(84pt, 48pt, [5], fill: tint),
+    place(dx: 104pt, dy: 6pt, box(width: 120pt, align(left)[
+      Grey: $T = {0, 3, 4, 5}$. Bold: the kept edges. The edge above
+      1 is dropped, since the subtree of 1 holds two vertices of $T$.
+      In the bold edges exactly the grey vertices have odd degree.
+    ])),
+  )
+]
 
 === Matchings, covers and orders
 #fact[Gallai, Kőnig][$alpha + tau = n$; $nu + rho = n$ without
@@ -49,6 +77,36 @@ vertex cover, minimum edge cover.
   is covered by $n - nu$ vertex-disjoint paths, matching out-copies
   to in-copies along edges; paths that may share vertices: the same
   on the transitive closure.]
+#full[
+  #import "/typst/fig.typ": *
+  #let g = 5.5pt
+  #let ys = (7pt, 21pt, 35pt, 49pt)
+  #canvas(
+    226pt,
+    78pt,
+    arrow((14pt, 28pt), (48pt, 10pt), gap: g, thickness: 1.3pt),
+    arrow((14pt, 28pt), (48pt, 46pt), gap: g),
+    arrow((48pt, 10pt), (82pt, 28pt), gap: g, thickness: 1.3pt),
+    arrow((48pt, 46pt), (82pt, 28pt), gap: g),
+    node(14pt, 28pt, [1]),
+    node(48pt, 10pt, [2]),
+    node(48pt, 46pt, [3]),
+    node(82pt, 28pt, [4]),
+    edge((140pt, ys.at(0)), (196pt, ys.at(1)), stroke: 1.3pt + ink),
+    edge((140pt, ys.at(0)), (196pt, ys.at(2))),
+    edge((140pt, ys.at(1)), (196pt, ys.at(3)), stroke: 1.3pt + ink),
+    edge((140pt, ys.at(2)), (196pt, ys.at(3))),
+    ..range(4).map(i => node(140pt, ys.at(i), str(i + 1))),
+    ..range(4).map(i => square-node(196pt, ys.at(i), str(i + 1))),
+    tag(120pt, 28pt, [out], fill: soft),
+    tag(214pt, 28pt, [in], fill: soft),
+    place(dx: 0pt, dy: 58pt, box(width: 226pt, align(center)[
+      Edge $u -> v$ joins out-copy $u$ to in-copy $v$. A matched edge
+      (bold) glues two paths: $nu = 2$, so $4 - 2 = 2$ paths,
+      $1 -> 2 -> 4$ and $3$.
+    ])),
+  )
+]
 #fact[Stable matching][Gale-Shapley: each free proposer proposes to
   the next on its list; a receiver keeps its best offer so far.
   $O(n^2)$ proposals; every proposer gets its best and every
@@ -89,7 +147,7 @@ vertex cover, minimum edge cover.
   in-degrees on the diagonal. Use out-degrees for arborescences
   directed toward $r$. In either case $L_(u v) = -c(u -> v)$ for
   $u != v$. Delete row and column $r$ and take the determinant.
-  For determinants modulo $p$, use `linalg/gauss-mod`.]
+  Mod $p$: `det` of `linalg/gauss-mod`.]
 #fact[BEST][Eulerian digraph: the Euler circuits (up to rotation)
   number $t_w product_v ("out"(v) - 1)!$, with $t_w$ the spanning
   trees directed into any fixed $w$. Starting at $s$: times
@@ -119,7 +177,9 @@ vertex cover, minimum edge cover.
 - Chromatic number, $n <= 20$: $chi <= k$ iff
   $sum_(S subset.eq V) (-1)^(n - |S|) i(S)^k > 0$, with $i(S)$ the
   number of independent subsets of $S$ (subset sums; count modulo
-  a random large prime).
+  a random large prime).#full[ Here
+  $i(S) = i(S - v) + i(S - v - N(v))$ for any $v in S$ and
+  $i(emptyset) = 1$.]
 - Turán: without $K_(r + 1)$ at most $(1 - 1\/r) n^2\/2$ edges
   (balanced complete $r$-partite); triangle-free:
   $floor(n^2\/4)$.
@@ -177,6 +237,24 @@ vertex cover, minimum edge cover.
   one that finds the pair joined stops. Each level merges at most
   $n - 1$ times: $O(n log n)$ unions. In Kruskal (groups by cost)
   a level-0 merge is a tree edge.
+#full[
+  #import "/typst/fig.typ": *
+  #let w = 26pt
+  #let x0 = 35pt
+  #canvas(
+    226pt,
+    84pt,
+    ..range(6).map(k => edge((x0 + (k + 0.5) * w, 16pt), (x0 + (k + 0.5) * w, 28pt))),
+    cells(x0, 6pt, ([$u$], ..range(1, 6).map(k => [$u + #k$])), w: w, index: false),
+    cells(x0, 28pt, ([$v$], ..range(1, 6).map(k => [$v + #k$])), w: w, index: false),
+    span(x0 + 1pt, x0 + 4 * w - 1pt, 44pt, [union of $u$, $v$ at level 2]),
+    span(x0 + 2 * w + 1pt, x0 + 6 * w - 1pt, 58pt, [union of $u + 2$, $v + 2$ at level 2]),
+    place(dx: 0pt, dy: 70pt, box(width: 226pt, align(center)[
+      $ell = 6$: two blocks of length $2^2$ at offsets 0 and $ell - 2^2$
+      cover all six edges.
+    ])),
+  )
+]
 - Two groups maximizing the lightest edge inside a group: add
   edges by increasing weight to a parity DSU; the first one that
   closes an odd cycle is the answer, and the parity colouring at
@@ -209,6 +287,47 @@ vertex cover, minimum edge cover.
   nodes $-> x$. 2-SAT "$x$ forbids every $y$ in a range": $x ->$
   down nodes whose leaves lead to $not y$, and $y ->$ up leaf, up
   nodes $-> not x$, so every implication keeps its contrapositive.
+#full[
+  #import "/typst/fig.typ": *
+  #let g = 5.5pt
+  #let tree(ox, up) = {
+    let lv = range(4).map(i => (ox + 14pt + i * 28pt, 50pt))
+    let mid = ((ox + 28pt, 30pt), (ox + 84pt, 30pt))
+    let top = (ox + 56pt, 10pt)
+    let x = (ox + 30pt, 76pt)
+    let ar(a, b, thick: false) = if up {
+      arrow(b, a, gap: g, thickness: if thick { 1.2pt } else { 0.5pt })
+    } else {
+      arrow(a, b, gap: g, thickness: if thick { 1.2pt } else { 0.5pt })
+    }
+    ar(top, mid.at(0))
+    ar(top, mid.at(1))
+    ar(mid.at(0), lv.at(0))
+    ar(mid.at(0), lv.at(1))
+    ar(mid.at(1), lv.at(2))
+    ar(mid.at(1), lv.at(3))
+    ar(x, mid.at(0), thick: true)
+    ar(x, lv.at(2), thick: true)
+    square-node(..top, [])
+    square-node(..mid.at(0), [], fill: tint)
+    square-node(..mid.at(1), [])
+    for i in range(4) { node(..lv.at(i), str(i), fill: if i == 2 { tint } else { white }) }
+    node(..x, [$x$])
+  }
+  #canvas(
+    226pt,
+    112pt,
+    tree(0pt, false),
+    tree(114pt, true),
+    tag(84pt, 76pt, [down tree], fill: soft),
+    tag(198pt, 76pt, [up tree], fill: soft),
+    place(dx: 0pt, dy: 86pt, box(width: 226pt, align(center)[
+      The range $[0, 3)$ is the two grey nodes. Left: 2 bold edges
+      give $x -> 0, 1, 2$. Right: they give $0, 1, 2 -> x$. Here
+      the leaves are the vertices themselves.
+    ])),
+  )
+]
 
 #full[
 === More facts
@@ -266,16 +385,18 @@ vertex cover, minimum edge cover.
   An edge is in every MST iff it is strictly lighter than every
   other edge crossing some cut, iff no cycle has it as a weakly
   heaviest edge. Kruskal reconstruction tree: _Tree techniques_.
-- Any pair $u, v$ may be chosen (a complete graph), priced
-  $max(c_u, c_v)$, $c >= 0$, to XOR a label into both (parity
-  fixing; T-joins, edge sets with odd degree exactly on a set $T$;
-  a range flip is two toggles in difference form): some optimum has
-  each vertex paying for at most one pair, with a vertex no dearer.
-  If $v$ pays for $v u$ (label $L_1$) and $v w$ ($L_2$), use $v u$
-  ($L_1 xor L_2$) and $u w$ ($L_2$) instead. So a group whose
-  labels must cancel costs $sum c - min c$ (a chain by decreasing
-  $c$), and the answer is the cheapest split of the vertices with
-  nonzero labels into groups with XOR 0. Not on a sparse graph:
+- Pair operations: one operation picks any two vertices $u, v$
+  and a label $L$, costs $max(c_u, c_v)$ ($c >= 0$) and XORs $L$
+  into the labels of both; all labels must become 0. (Parity fixing
+  and T-joins, edge sets with odd degree exactly on a set $T$, are
+  the 1-bit case; a range flip is two toggles in difference form.)
+  Say the dearer end pays for the pair. Some optimum has every
+  vertex paying for at most one pair: if $v$ pays for $v u$ (label
+  $L_1$) and $v w$ ($L_2$), use $v u$ ($L_1 xor L_2$) and $u w$
+  ($L_2$) instead. So a group whose labels XOR to 0 costs
+  $sum c - min c$ (a chain by decreasing $c$), and the answer is
+  the cheapest split of the vertices with nonzero labels into such
+  groups. This needs every pair to be allowed: on a sparse graph
   $u w$ may be missing.
 - Directed shortest cycle through $s$: shortest $s -> u$ plus an
   edge $u -> s$; over all $s$, $O(n m)$ BFS or $n$ Dijkstras.
@@ -308,6 +429,26 @@ vertex cover, minimum edge cover.
   loses labels only then (same test along the cycle) and rotates
   after, so it can keep many forever: 1, 1, 2, 3 along a 4-cycle
   keeps all three. Turn games on pointers: one round, then jumps.
+  #import "/typst/fig.typ": *
+  #let g = 5.5pt
+  #let xs = range(5).map(i => 24pt + i * 34pt)
+  #canvas(
+    226pt,
+    66pt,
+    ..range(4).map(i => arrow((xs.at(i), 24pt), (xs.at(i + 1), 24pt), gap: g)),
+    edge((xs.at(4), 24pt), (xs.at(4), 8pt)),
+    edge((xs.at(4), 8pt), (xs.at(2), 8pt)),
+    arrow((xs.at(2), 8pt), (xs.at(2), 24pt), gap: g),
+    ..range(5).map(i => node(xs.at(i), 24pt, str((3, 2, 1, 2, 4).at(i)))),
+    ..range(5).map(i => tag(xs.at(i), 38pt, str((2, 2, 2, 4, 2).at(i)))),
+    tag(200pt, 24pt, [$l$], fill: soft),
+    tag(200pt, 38pt, [$l'$], fill: soft),
+    place(dx: 0pt, dy: 46pt, box(width: 226pt, align(center)[
+      Labels before and after round 1. From the first node the path
+      reads 3, 2, 1, 2: the first non-descent is $1 -> 2$, so
+      $l' = 2$. Labels 1 and 3 die.
+    ])),
+  )
 
 === Cues
 - Implicit dense graphs (XOR MST, Manhattan MST, "cheapest

@@ -10,6 +10,18 @@
  *   0-indexed. `ll` must hold $W n m$, where $W$ is the largest
  *   $|w|$.
  * Time: $O(n m)$; stops as soon as a round changes nothing.
+ * Interface:
+ *   `BellmanFord bf(n, edges, s)` runs it from vertex `s` on vertices
+ *     `0..n-1`. `edges` holds tuples `{a, b, w}`: a directed edge `a -> b` of
+ *     weight `w`, any sign. An undirected edge is both directions (and a
+ *     negative cycle if `w < 0`).
+ *   `bf.dist[v]` is the smallest total weight of a walk from `s` to `v`. It
+ *     is `LLONG_MAX` if `s` does not reach `v`, and `LLONG_MIN` if some walk
+ *     from `s` to `v` passes a negative cycle; that includes the cycle's own
+ *     vertices, and `s` if it is on one. Otherwise `dist[s]` is 0.
+ *   `bf.par[v]` is the vertex just before `v` on a shortest path, where
+ *     `dist[v]` is finite; -1 for `s` and for unreachable `v`. Ignore it
+ *     where `dist[v]` is `LLONG_MIN`.
  * Usage:
  *   vector<tuple<int, int, ll>> edges; // a -> b, weight w
  *   BellmanFord bf(n, edges, s);

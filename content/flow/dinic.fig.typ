@@ -1,0 +1,40 @@
+#import "/typst/fig.typ": *
+#import "/typst/notes.typ": cpp, py
+#let g = 5.5pt
+#let cut = 1.1pt
+#canvas(
+  230pt,
+  86pt,
+  region(4pt, 4pt, 84pt, 24pt),
+  arrow((16pt, 16pt), (76pt, 16pt), gap: g),
+  arrow((16pt, 16pt), (46pt, 56pt), gap: g, thickness: cut),
+  arrow((76pt, 16pt), (46pt, 56pt), gap: g, thickness: cut),
+  arrow((76pt, 16pt), (106pt, 56pt), gap: g, thickness: cut),
+  arrow((46pt, 56pt), (106pt, 56pt), gap: g),
+  node(16pt, 16pt, [0]),
+  node(76pt, 16pt, [1]),
+  node(46pt, 56pt, [2]),
+  node(106pt, 56pt, [3]),
+  tag(46pt, 10pt, [3/4]),
+  tag(21pt, 38pt, [2/2]),
+  tag(52pt, 32pt, [1/1]),
+  tag(101pt, 34pt, [2/2]),
+  tag(76pt, 62pt, [3/3]),
+  tag(62pt, 72pt, [`max_flow(0, 3)`: `flow`/`cap` per edge;], width: 130pt, fill: soft),
+  tag(62pt, 80pt, [grey: `source_side`; thick: the cut], width: 130pt, fill: soft),
+  arrow((152pt, 17pt), (208pt, 17pt), gap: g),
+  arrow((208pt, 25pt), (152pt, 25pt), gap: g),
+  node(152pt, 21pt, [`u`]),
+  node(208pt, 21pt, [`v`]),
+  tag(180pt, 10pt, [#cpp[`g[u][i].cap`]#py[`cap[i]`] $= c - f$], width: 90pt),
+  tag(180pt, 32pt, [#cpp[`g[v][j].cap`]#py[`cap[i ^ 1]`] $= r + f$], width: 90pt),
+  tag(180pt, 48pt, [`add_edge(u, v, c, r)` with flow $f$], width: 100pt, fill: soft),
+  tag(
+    180pt,
+    58pt,
+    [#cpp[`g[u][i].rev = j`, `g[v][j].rev = i`]#py[`to[i] = v`, `to[i ^ 1] = u`]],
+    width: 100pt,
+    fill: soft,
+  ),
+  tag(180pt, 68pt, [#cpp[`pos[id] = {u, i}`]#py[`i` is the edge id]], width: 100pt, fill: soft),
+)

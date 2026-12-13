@@ -87,7 +87,7 @@ numbers of Counting formulas.
   tilings: $r$ blocks give $N\/r [x^N] B^r$, as each of them could
   be the first. If $1 - B = product_i (1 - alpha_i x)$ this is
   $sum_i alpha_i^N$; $B = x + x^2$ gives the Lucas numbers 1, 3, 4,
-  7, 11. Inclusion-exclusion over nonempty sets $S$ of forced cut
+  7, 11 for $N = 1..5$. Inclusion-exclusion over nonempty sets $S$ of forced cut
   points, a gap running from a cut point to the next (length
   $>= 1$, OGF $D$), sums $(-1)^(|S| + 1)$ times the product of the
   gap weights to $N [x^N] ln(1 + D)$.
@@ -144,7 +144,7 @@ numbers of Counting formulas.
   in $O(n^2)$.]
 #full[
 - Connected labelled graphs: $"All" = sum_n 2^(binom(n, 2)) x^n\/n!$;
-  $c = 1, 1, 4, 38, 728$.
+  $c = 1, 1, 4, 38, 728$ for $n = 1..5$.
 - Permutations are sets of cycles: $1\/(1 - x) = exp(ln 1\/(1 - x))$;
   set partitions: $exp(e^x - 1)$; functional graphs: sets of
   cycles of rooted trees.

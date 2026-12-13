@@ -13,11 +13,34 @@ Time: $O(log n)$ per operation; $2 dot 10^5$ adds plus
   $2 dot 10^5$ `kth` at $n = 2 dot 10^5$ take about 2 s.
   Memory: each `add` creates at most $ceil(log_2 n) + 1$ nodes, 24
   bytes each in three flat lists.
+Interface:
+  `PersistentSegTree(n)` starts with one version, number 0: an array
+    of `n` zeros. A version is an int (the id of its root node).
+    Store the ones you need, usually in a list; no call ever
+    changes an existing version.
+  `st.add(v, i, delta)` returns a new version: a copy of version `v`
+    with `delta` added at index `i`, `0 <= i < n`. `v` may be any
+    version, not only the newest. `delta` may be negative.
+  `st.prefix(v, r)` returns the sum of the indices `[0, r)` of
+    version `v`: 0 for `r <= 0` and the total for `r >= n`.
+  `st.query(v, l, r)` returns the sum of the indices `[l, r)` of
+    version `v` as `prefix(v, r) - prefix(v, l)`. It needs
+    `l <= r`: with `l > r` the result is minus the sum of `[r, l)`.
+  `st.kth(a, b, k)` lets `c[i]` be the value at index `i` in version
+    `b` minus the value at index `i` in version `a`, reads `c[i]`
+    as the number of copies of `i` in a multiset, and returns the
+    `k`-th smallest element of that multiset, counting from 0:
+    the smallest `i` with `c[0] + ... + c[i] > k`. Needs
+    every `c[i] >= 0` and `0 <= k <` the sum of `c`; a larger `k`
+    returns `n - 1`. `kth(0, b, k)` uses version `b` alone.
+  `st.L[x]`, `st.R[x]` and `st.S[x]` are the child ids (0 for an
+    all-zero subtree) and the sum of node `x`. Descend two or more
+    versions together, as `kth` does, for other walks.
 Usage:
   st = PersistentSegTree(n)
   v1 = st.add(0, i, 5); v2 = st.add(v1, j, 3)
   s = st.query(v1, l, r)  # sum of [l, r) in version v1
-  idx = st.kth(v1, v2, k)  # k-th unit of v2 - v1
+  idx = st.kth(v1, v2, k)  # k-th index, counts v2 - v1
 Tweak: Point set: `add(v, i, x - query(v, i, i + 1))`. Max or
   min: set the new leaf, recompute the copied path from its
   children, and query by combining whole nodes (`add`'s delta and
@@ -27,7 +50,7 @@ Example:
   >>> a = [5, 1, 4, 1, 3, 9]
   >>> vals = sorted(set(a))  # [1, 3, 4, 5, 9]
   >>> st = PersistentSegTree(len(vals))
-  >>> root = [0]  # root[i]: counts of the values in a[:i]
+  >>> root = [0]  # root[j]: counts of the values in a[:j]
   >>> for x in a:
   ...   root.append(st.add(root[-1], bisect_left(vals, x), 1))
   >>> l, r = 1, 5  # a[1:5] = [1, 4, 1, 3]

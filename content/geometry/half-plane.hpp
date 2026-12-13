@@ -11,6 +11,15 @@
  *   closer than `eps` count as parallel. Fine for coordinates up to
  *   about $10^4$.
  * Time: $O(n log n)$.
+ * Interface:
+ *   `half_plane(hs)` takes a `vector<array<P<T>, 2>>` of `{s, e}`; each
+ *     stands for the half-plane on or left of the line directed from
+ *     `s` to `e`. Returns the corners of the region common to all of
+ *     them and the box $[-10^9, 10^9]^2$, counter-clockwise (which
+ *     corner comes first is not fixed). Returns `{}` if the region is
+ *     empty or has zero area. With no half-planes the result is the
+ *     box. `hs` is not changed.
+ *   `half_plane(hs, big)` uses the box $[-"big", "big"]^2$ instead.
  * Usage:
  *   vector<array<P<double>, 2>> hs; // keep left of s -> e
  *   hs.push_back({s, e});

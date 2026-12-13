@@ -6,6 +6,13 @@ Description: The smallest $x >= 0$ with
 Precondition: $m >= 1$; `a` and `b` may be any integers.
 Time: $O(sqrt(m))$ dict operations. PyPy: about 5 ms for
   $m = 10^9$.
+Interface:
+  `discrete_log(a, b, m)` returns the smallest int $x >= 0$ with
+    $a^x equiv b thick (mod m)$, or -1 when no power of `a` is `b`. An
+    answer is always below `m`. `a` and `b` may be any ints, negative
+    too; both are reduced modulo `m` first. `m` need not be prime or
+    coprime to `a`. $a^0$ counts as 1 for every `a`, so $b equiv 1$
+    gives 0, and `m = 1` always gives 0.
 Usage:
   x = discrete_log(3, 13, 17)  # 4: 3^4 = 81 = 13 mod 17
 Tweak: Many queries with one `a` coprime to `m`: map $a^j -> j$
@@ -14,18 +21,24 @@ Tweak: Many queries with one `a` coprime to `m`: map $a^j -> j$
   the map, at most $m\/T$ times. After `i` steps $c = a^j$ and the
   answer is $x = i T + j$.
 Example:
-  >>> discrete_log(2, 0, 8), discrete_log(2, 1, 8)
+  >>> discrete_log(2, 0, 8), discrete_log(2, 1, 8)  # 2^3 = 8 = 0
   (3, 0)
-  >>> discrete_log(2, 3, 8), discrete_log(2, 8, 12)
+  >>> # 2^x mod 12 = 1, 2, 4, 8, 4, 8, ..: 3 never appears
+  >>> discrete_log(2, 3, 12), discrete_log(2, 8, 12)
   (-1, 3)
+  >>> discrete_log(0, 0, 5), discrete_log(-1, 16, 17)  # 0^0 = 1
+  (1, 1)
   >>> a, m = 3, 1000  # order of a, gcd(a, m) = 1
   >>> 1 + discrete_log(a, pow(a, -1, m), m)
   100
-Notes: When $gcd(a, m) = 1$ all solutions are
-  $x + t op("ord")(a)$. Cues: "after how many multiplications by
+Notes: When $gcd(a, m) = 1$ the powers of `a` form one cycle and
+  all solutions are $x + t op("ord")(a)$. Otherwise they first walk
+  a tail of at most $log_2 m$ values that never come back (figure).
+  Cues: "after how many multiplications by
   `a`", or a generator $x_(i + 1) = a x_i + c$ modulo a prime: with
   $d = c\/(a - 1)$ the values $x_i + d = a^i (x_0 + d)$ form a
-  geometric sequence (handle $a = 1$ and $x_0 + d equiv 0$ apart).
+  geometric sequence (treat $a = 1$ and $x_0 + d equiv 0$
+  separately).
   With a primitive root `g` of a prime `p`, logs turn products into
   sums modulo $p - 1$: $x^k equiv b$ becomes the linear congruence
   $k y equiv log_g b$ for $x = g^y$. Modulo $2^k$ with large `k`

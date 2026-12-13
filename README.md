@@ -12,8 +12,8 @@ printed packets are generated from the sources with Typst.
 |---|---|
 | `snowi-icpc-cpp.pdf` | ICPC team reference document, C++ (25 of 25 pages) |
 | `snowi-icpc-py.pdf` | ICPC team reference document, PyPy (25 of 25 pages) |
-| `snowi-full-cpp.pdf` | Everything: all snippets, examples, notes, guides (C++, 52 pages) |
-| `snowi-full-py.pdf` | Everything (PyPy, 55 pages) |
+| `snowi-full-cpp.pdf` | Everything: all snippets, examples, notes, guides (C++, 64 pages) |
+| `snowi-full-py.pdf` | Everything (PyPy, 66 pages) |
 
 The ICPC packets follow the North America / World Finals rules: letter
 paper, single-sided, at most 25 pages, university and team name upper
@@ -28,7 +28,8 @@ compiler and preprocessor for testing and linting.
 
 The ICPC packets hold code and facts only: no table of contents, no
 recognition advice, no worked examples. The full packets add every
-snippet's Example and Notes fields, the full-only notes, the technique
+snippet's Interface (what to pass, what comes back, what each callback
+must do), its figure, Example and Notes, the full-only notes, the technique
 finder and a cue table that maps statement shapes to techniques. An item
 can be in the ICPC packet of one language only (`icpc = ["cpp"]` in
 `section.toml`), since PyPy code is longer.

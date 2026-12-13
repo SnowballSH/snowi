@@ -11,8 +11,17 @@ Precondition: `adj[u]` lists the heads of the edges leaving `u`;
   vertices 0-indexed. Self-loops and parallel edges are fine.
 Time: $O(n + m)$, no recursion; PyPy needs about 1 s for
   $n = m = 5 dot 10^5$.
+Interface:
+  `comp, k = scc(adj)` returns a list and an int. `adj[u]` lists the `v` of
+    the edges `u -> v`, vertices `0..n-1`; it is not changed.
+  `k` is the number of strongly connected components.
+  `comp[v]` in `[0, k)` is the component of `v`: `comp[u] == comp[v]` iff `u`
+    reaches `v` and `v` reaches `u`. Every edge `u -> v` has `comp[u] >=
+    comp[v]`. So no edge leaves component 0, a component is numbered after
+    everything it can reach, and `k-1, ..., 0` is a topological order of the
+    components.
 Usage:
-  comp, k = scc(adj)
+  comp, k = scc(adj)  # comp[v] in range(k)
 Example:
   >>> adj = [[1], [2], [0, 3], [4], [5], [3], []]
   >>> comp, k = scc(adj); comp, k

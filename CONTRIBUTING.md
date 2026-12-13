@@ -93,6 +93,7 @@ Status: stress-tested against brute force
 | Usage | yes | both | Code (verbatim, monospace). The minimal calls. |
 | Tweak | no | both | How to change types, monoids, the modulus. |
 | Uses | no | both | Other items this depends on, e.g. `ds/dsu`. C++ local includes are added automatically. |
+| Interface | no | full | The contract, one entry per thing the reader calls, reads or must supply. See below. |
 | Example | no | full | Code. Write Python examples as doctests. The packet drops the prompts and shows expected results as comments. |
 | Notes | no | full | Pitfalls, recognition cues, variants. |
 | Source | no | full | Where the idea comes from. |
@@ -101,6 +102,28 @@ Status: stress-tested against brute force
 A field starts at a line `Name: text`. Following lines belong to it until the
 next field. In text fields lines are joined with spaces. In code fields
 (Usage, Example) the lines are kept and dedented.
+
+Interface is a list. Each entry starts on its own line with a `` `signature` ``
+as the reader writes it, and deeper-indented lines continue it:
+
+```
+ * Interface:
+ *   `st.query(l, r)` returns `op` over `a[l..r)`, 0-indexed, and
+ *     `e` when `l == r`.
+ *   `T op(T a, T b)` combines a left part with the part right of it.
+```
+
+Cover the constructor, every method and public array, and every callback
+the reader has to write. For each say what to pass (indexing, closed or
+half-open ranges, units), exactly what comes back (a formula where one
+exists, and the value for "none" or an empty range), and whether an
+argument is changed.
+
+An item may also have a figure, `content/<section>/<item>.fig.typ`, printed
+in the full packets after the Interface. Draw it with the helpers in
+`typst/fig.typ` and keep it for what a picture explains better than a
+sentence: which side of an edge a value describes, how positions are laid
+out.
 
 Text fields are plain text with two kinds of markup: `` `code` `` spans and
 `$math$` spans in Typst math syntax (`$O(n log n)$`, `$sum_i a_i$`,

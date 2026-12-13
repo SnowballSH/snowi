@@ -2,6 +2,13 @@
  * Title: Contest template
  * Description: Fast I/O with `cin` and `cout`. A failed read
  *   throws.
+ * Interface:
+ *   `rep(i, a, b)` loops `int i` over `a, a + 1, ..., b - 1`: `b` is
+ *     excluded, and nothing runs if `a >= b`. `b` is evaluated again
+ *     before every iteration.
+ *   `all(x)` is the pair `begin(x), end(x)`: `sort(all(v))`.
+ *   `sz(x)` is `x.size()` as an `int`, so `sz(v) - 1` is -1 for an
+ *     empty `v`.
  * Usage:
  *   int n; cin >> n; vi a(n); for (int& x : a) cin >> x;
  * Notes: Remove `cin.exceptions` when reading until EOF with

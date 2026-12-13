@@ -1,0 +1,26 @@
+#import "/typst/fig.typ": *
+#let g = 5.5pt
+#canvas(
+  214pt,
+  70pt,
+  region(4pt, 4pt, 70pt, 50pt),
+  region(96pt, 4pt, 70pt, 50pt),
+  region(182pt, 4pt, 28pt, 50pt),
+  arrow((20pt, 16pt), (58pt, 16pt), gap: g),
+  arrow((58pt, 16pt), (39pt, 42pt), gap: g),
+  arrow((39pt, 42pt), (20pt, 16pt), gap: g),
+  arrow((39pt, 42pt), (112pt, 42pt), gap: g),
+  arrow((112pt, 42pt), (131pt, 16pt), gap: g),
+  arrow((131pt, 16pt), (150pt, 42pt), gap: g),
+  arrow((150pt, 42pt), (112pt, 42pt), gap: g),
+  node(20pt, 16pt, [0]),
+  node(58pt, 16pt, [1]),
+  node(39pt, 42pt, [2]),
+  node(112pt, 42pt, [3]),
+  node(131pt, 16pt, [4]),
+  node(150pt, 42pt, [5]),
+  node(196pt, 29pt, [6]),
+  tag(39pt, 62pt, [`comp = 1`]),
+  tag(131pt, 62pt, [`comp = 0`]),
+  tag(196pt, 62pt, [`comp = 2`]),
+)

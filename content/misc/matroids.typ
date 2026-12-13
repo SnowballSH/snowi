@@ -88,6 +88,28 @@ $M_1$ and $M_2$ on the same ground set. $S$ grows by one per round:
   sinks: $y$ with $S + y$ independent in $M_2$.
 - Take a *shortest* path from a source to a sink (BFS) and flip
   membership along it. No path means $S$ is maximum.
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  220pt,
+  66pt,
+  arrow((20pt, 26pt), (65pt, 26pt), gap: 6pt),
+  arrow((65pt, 26pt), (110pt, 26pt), gap: 6pt),
+  arrow((110pt, 26pt), (155pt, 26pt), gap: 6pt),
+  arrow((155pt, 26pt), (200pt, 26pt), gap: 6pt),
+  node(20pt, 26pt, [$y_1$]),
+  square-node(65pt, 26pt, [$x_1$], fill: tint),
+  node(110pt, 26pt, [$y_2$]),
+  square-node(155pt, 26pt, [$x_2$], fill: tint),
+  node(200pt, 26pt, [$y_3$]),
+  tag(42pt, 19pt, [$M_2$]), tag(87pt, 19pt, [$M_1$]), tag(132pt, 19pt, [$M_2$]), tag(177pt, 19pt, [$M_1$]),
+  tag(30pt, 8pt, [source: $S + y_1$ in $M_1$], fill: soft, width: 80pt),
+  tag(190pt, 8pt, [sink: $S + y_3$ in $M_2$], fill: soft, width: 80pt),
+  tag(110pt, 41pt, [shaded squares: in $S$. An arc labelled $M_j$ joins $x$ and $y$],  fill: soft, width: 220pt),
+  tag(110pt, 50pt, [(in either direction) when $S - x + y$ is independent in $M_j$.], fill: soft, width: 220pt),
+  tag(110pt, 60pt, [Flipping the path gives $S - x_1 - x_2 + y_1 + y_2 + y_3$, one element larger.], fill: soft, width: 220pt),
+)
+]
 - At most $r + 1$ rounds of $O(r n)$ oracle calls: $O(r^2 n)$ calls
   for $n = |E|$ and answer size $r$.
 - Edmonds: $max |S| = min_(A subset.eq E) (r_1 (A) + r_2 (E without A))$.

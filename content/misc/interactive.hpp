@@ -6,6 +6,20 @@
  *   `reply` turns off the template's `cin.exceptions`.
  * Precondition: Replies are integers separated by any whitespace.
  * Time: $10^5$ queries are fine.
+ * Interface:
+ *   `ll reply()` reads the next whitespace-separated integer from
+ *     `cin` and returns it. It prints nothing. If that integer is
+ *     `-1`, or the read fails (end of input, a token that is not an
+ *     integer or does not fit in `ll`), it calls `exit(0)`.
+ *   `ll ask(xs...)` prints one line, `?` and then each argument after a
+ *     space, flushes, and returns `reply()`. It takes any number of
+ *     arguments of any types `cout <<` prints: `ask(2, 5)` prints
+ *     `? 2 5`, `ask("add", x)` prints `? add 7` for `x = 7`.
+ *   `void answer(xs...)` prints the line `! xs...` in the same way and
+ *     flushes. It reads nothing: if the judge then sends a verdict or
+ *     the next test, read it with `reply()`.
+ *   `void say(char c, xs...)` is the same line with `c` as its first
+ *     character, for protocols with other prefixes: `say('+', x)`.
  * Usage:
  *   ll r = ask(u, k); // prints "? u k", reads one reply
  *   ll a = ask(i), b = reply(); // a reply with two numbers
@@ -16,7 +30,7 @@
  *   const vi&)` printing the elements with spaces before this
  *   snippet: `say` does not see one defined after it. Sorting by
  *   asking: `stable_sort` (about $n log_2 n$ asks, `sort` 25% more);
- *   both can run off the array if one pair gets two answers.
+ *   both can run off the array on inconsistent answers.
  * Example:
  *   // Hidden x in [1, n]; "? y" replies 1 iff x <= y.
  *   int n = reply();
@@ -27,6 +41,7 @@
  *     else lo = mid + 1;
  *   }
  *   answer(lo);
+ *   // n = 4, x = 2: prints "? 2" (reply 1), "? 1" (reply 0), "! 2"
  * Notes: Count first: $N$ hidden possibilities and $k$ possible
  *   replies need $ceil(log_k N)$ queries in the worst case, and
  *   $ceil(log_k (N\/M))$ if each final answer suits at most $M$

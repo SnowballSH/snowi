@@ -9,6 +9,15 @@
  *   parallel edges.
  * Time: $O(m (n + Delta))$ time and $4 n Delta$ bytes, $n$ the
  *   number of vertices.
+ * Interface:
+ *   `edge_colouring(L, R, edges)` returns `col`, a `vi` with `col[e]` the
+ *     colour of edge `edges[e] = {u, v}`. Here `u` is a left vertex in `[0,
+ *     L)` and `v` a right vertex in `[0, R)`: the two sides are numbered
+ *     separately, each from 0. Colours are in `[0, D)`, where `D` is the
+ *     largest degree, and edges that share a vertex get different colours.
+ *   `vizing(n, edges)` returns the same kind of `vi` for an undirected simple
+ *     graph on vertices `0..n-1`, with colours in `[0, D]`. It may use all `D
+ *     + 1` colours even when `D` are enough.
  * Usage:
  *   vi col = edge_colouring(L, R, edges); // in [0, Delta)
  *   vi col2 = vizing(n, edges); // in [0, Delta]

@@ -6,17 +6,34 @@
  *   `plen[c]` is the length of the longest palindrome with center
  *   `c`.
  * Time: $O(n)$.
+ * Interface:
+ *   `vi manacher(s)` takes a `string` or a vector and returns `plen`
+ *     with `2n - 1` entries, none for an empty `s`.
+ *   `plen[2 * i]` is the length of the longest palindrome whose middle
+ *     is character `i`: odd, at least 1.
+ *   `plen[2 * i + 1]` is the length of the longest palindrome whose
+ *     middle is the gap between characters `i` and `i + 1`: even, and
+ *     0 when `s[i] != s[i + 1]`.
+ *   `plen[c]` as a range: the longest palindrome with center `c` is
+ *     `s[l, r)` with `l = (c + 1 - plen[c]) / 2` (the division is
+ *     exact) and `r = l + plen[c]`.
+ *   `plen[l + r - 1] >= r - l` tells whether `s[l, r)` is a
+ *     palindrome, for `0 <= l < r <= n`.
  * Usage:
  *   vi plen = manacher(s); // size 2n - 1
  *   bool pal = plen[l + r - 1] >= r - l; // s[l, r), l < r
  *   int c = max_element(all(plen)) - begin(plen); // n >= 1
  *   string best = s.substr((c + 1 - plen[c]) / 2, plen[c]);
  * Example:
+ *   string s = "abaaba";
+ *   vi plen = manacher(s); // {1, 0, 3, 0, 1, 6, 1, 0, 3, 0, 1}
+ *   plen[1 + 4 - 1] >= 4 - 1; // false: s[1, 4) = "baa"
+ *   plen[0 + 3 - 1] >= 3 - 0; // true: s[0, 3) = "aba"
  *   // Number of palindromic substrings (with repeats):
  *   ll total = 0;
- *   for (int x : plen) total += (x + 1) / 2;
- *   // Longest palindromic prefix of s: largest r with
- *   // plen[r - 1] >= r.
+ *   for (int x : plen) total += (x + 1) / 2; // 11
+ *   // Longest palindromic prefix of s: the largest r with
+ *   // plen[r - 1] >= r; here 6.
  * Notes: The palindromes with center `c` have lengths `p, p - 2,
  *   ...` down to 1 or 2, where `p = plen[c]`. They start at every
  *   position of $[(c + 1 - p)/2, floor(c/2)]$ and end at every

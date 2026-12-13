@@ -1,13 +1,22 @@
 """
 Title: Prefix function (KMP)
 Description: `pi[i]` is the length of the longest proper border
-  of `s[0, i]`.
+  of `s[0..i]`.
   `kmp_match(s, pat)` lists the start of every occurrence of `pat`
   in `s`, overlapping ones included.
 Precondition: `pat` is non-empty. `s` and `pat` have the same type
   (`str`, `bytes` or list): a `str` character never equals a byte.
 Time: $O(n)$; `kmp_match` $O(|s| + |"pat"|)$. PyPy: about 0.1 s for
   $n = 10^6$.
+Interface:
+  `prefix_function(s)` takes a `str`, `bytes` or list and returns the
+    list `pi` of `len(s)` ints. `pi[i]` is the largest `k <= i` with
+    `s[:k] == s[i + 1 - k : i + 1]`: the longest prefix of `s` that
+    also ends at position `i`, not counting all of `s[0..i]`. `pi[0]`
+    is 0, and an empty `s` gives `[]`.
+  `kmp_match(s, pat)` returns the list of every `i` with
+    `s[i : i + len(pat)] == pat`, 0-indexed and increasing; `[]` when
+    `pat` does not occur.
 Usage:
   pi = prefix_function(s)
   per = n - pi[-1]  # smallest period, n >= 1

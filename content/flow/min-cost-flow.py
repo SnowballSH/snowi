@@ -1,13 +1,31 @@
 """
 Title: Min-cost max flow
-Description: Sends as much flow as possible from `s` to `t` (at
-  most `limit`), and among maximum flows one of minimum total cost.
-  Returns `(flow, cost)`. `flow(i)` is the flow on an edge.
+Description: Sends as much flow as possible from `s` to `t`, at
+  most `limit` units, at the least total cost for that amount.
+  Returns `(flow, cost)`. `flow(i)` is the flow on edge `i`.
 Precondition: Vertices 0-indexed, `s != t`, `cap >= 0`. Costs may
   be negative but no cycle of positive capacity may have negative
   total cost, and $8 n max|"cost"| < 2^62$.
 Time: $O(F m log m)$ for $F$ augmenting paths (at most the flow
   value), plus $O(n m)$ when costs are negative.
+Interface:
+  `mcf = MinCostFlow(n)` is a network on vertices `0..n-1` with no
+    edges.
+  `i = mcf.add_edge(u, v, cap, cost)` adds a directed edge `u -> v`
+    that can carry `cap` units, each costing `cost`. Both are ints: a
+    float cost raises `TypeError`. Returns its id, which is even: 0,
+    2, 4, ... in call order. An undirected edge is two calls, one per
+    direction, and needs `cost >= 0`.
+  `mcf.max_flow(s, t, limit=inf)` sends units along cheapest paths
+    until `limit` units are sent or `t` cannot take more. Returns
+    `(f, c)`: `f` is the smaller of `limit` and the maximum flow, and
+    `c` is the least cost of any flow of `f` units, the sum of
+    `flow(i) * cost` over the edges. Each unit costs at least as much
+    as the one before it. A later call with the same `s`, `t`
+    continues and returns only what it added; do not add edges in
+    between (a new edge can close a negative cycle with the flow
+    already sent).
+  `mcf.flow(i)` is the number of units on edge `i`, in `[0, cap]`.
 Usage:
   mcf = MinCostFlow(n)
   i = mcf.add_edge(u, v, cap, cost)
@@ -22,13 +40,15 @@ Tweak: Cheapest flow of any size: put
   super source to a super sink. The heap holds ints `d * n + v`;
   past $2^63$ PyPy switches to slower big ints.
 Example:
-  >>> mcf = MinCostFlow(4)
-  >>> a = mcf.add_edge(0, 1, 2, 1); b = mcf.add_edge(0, 2, 1, 5)
-  >>> c = mcf.add_edge(1, 3, 1, 1); d = mcf.add_edge(1, 2, 1, 1)
-  >>> e = mcf.add_edge(2, 3, 2, 1)
-  >>> mcf.max_flow(0, 3)  # paths 0-1-3, 0-1-2-3, 0-2-3
-  (3, 11)
-  >>> [mcf.flow(i) for i in (a, b, c, d, e)]
+  >>> m = MinCostFlow(4)  # the network in the figure
+  >>> a = m.add_edge(0, 1, 2, 1); b = m.add_edge(0, 2, 1, 5)
+  >>> c = m.add_edge(1, 3, 1, 1); d = m.add_edge(1, 2, 1, 1)
+  >>> e = m.add_edge(2, 3, 2, 1)
+  >>> m.max_flow(0, 3, 2)  # paths 0-1-3 and 0-1-2-3
+  (2, 5)
+  >>> m.max_flow(0, 3)  # one more unit, path 0-2-3
+  (1, 6)
+  >>> [m.flow(i) for i in (a, b, c, d, e)]
   [2, 1, 1, 1, 2]
   >>> m2 = MinCostFlow(3)
   >>> _ = m2.add_edge(0, 1, 5, -2); _ = m2.add_edge(1, 2, 5, 3)

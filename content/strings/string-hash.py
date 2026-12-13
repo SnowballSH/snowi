@@ -10,6 +10,17 @@ Precondition: `s` is a `str`, `bytes` or list of ints in $[0, M)$.
   Compare hashes of equal lengths only.
 Time: $O(n)$ to build, $O(1)$ per `get`. PyPy, $n = 10^6$: build
   0.15 s, $10^6$ calls to `get` 0.3 s.
+Interface:
+  `hs = StrHash(s)` takes a `str` (hashed by `ord`), `bytes` or a
+    list of ints in $[0, M)$; `n = len(s)`.
+  `hs.get(l, r)` returns the hash of `s[l:r]` for `0 <= l <= r <= n`,
+    0-indexed: an int in $[0, M)$, and 0 when `l == r`. Equal strings
+    always have equal hashes, also across different `StrHash` objects.
+  `hs.h[i]` is the hash of the prefix `s[:i]` and `hs.pw[i]` is
+    $B^i mod M$; both have `n + 1` entries.
+  `StrHash.mul(a, b)` returns $a b mod M$ for `0 <= a, b < M`.
+  `StrHash.B` is the base: drawn once when the class is defined, so
+    hashes differ from run to run. `StrHash.M` is the modulus.
 Usage:
   hs = StrHash(s)
   eq = hs.get(a, a + ln) == hs.get(b, b + ln)

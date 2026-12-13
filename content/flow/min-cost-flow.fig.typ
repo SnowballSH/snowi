@@ -1,0 +1,26 @@
+#import "/typst/fig.typ": *
+#let g = 5.5pt
+#canvas(
+  230pt,
+  66pt,
+  arrow((14pt, 30pt), (58pt, 10pt), gap: g),
+  arrow((14pt, 30pt), (58pt, 50pt), gap: g),
+  arrow((58pt, 10pt), (58pt, 50pt), gap: g),
+  arrow((58pt, 10pt), (102pt, 30pt), gap: g),
+  arrow((58pt, 50pt), (102pt, 30pt), gap: g),
+  node(14pt, 30pt, [0]),
+  node(58pt, 10pt, [1]),
+  node(58pt, 50pt, [2]),
+  node(102pt, 30pt, [3]),
+  tag(30pt, 14pt, [2, 1]),
+  tag(30pt, 46pt, [1, 5]),
+  tag(67pt, 30pt, [1, 1]),
+  tag(86pt, 14pt, [1, 1]),
+  tag(86pt, 46pt, [2, 1]),
+  tag(58pt, 62pt, [edge labels: `cap`, `cost`], fill: soft, width: 110pt),
+  tag(172pt, 8pt, [unit 1: 0 1 3, cost 2], width: 110pt),
+  tag(172pt, 18pt, [unit 2: 0 1 2 3, cost 3], width: 110pt),
+  tag(172pt, 28pt, [unit 3: 0 2 3, cost 6], width: 110pt),
+  tag(172pt, 42pt, [`max_flow(0, 3, k)` for $k = 1, 2, 3$:], width: 116pt, fill: soft),
+  tag(172pt, 52pt, [(1, 2), (2, 5), (3, 11)], width: 110pt),
+)

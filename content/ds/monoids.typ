@@ -44,7 +44,7 @@ T op(T a, T b) {
 ]
 #fact[Affine maps][Store $x -> b x + c$ as `(b, c)`. "`f`, then
   `g`" is `(g.b f.b, g.b f.c + g.c)`, identity `(1, 0)`.]
-#fact[Clamped shift][Store $x -> min(h, max(ell, x + a))$ as
+#fact[Clamped shift][Store $x -> min("hi", max("lo", x + a))$ as
   `(a, lo, hi)`: any sequence of "add", "chmin", "chmax".
   "`f`, then `g`" is `(f.a + g.a, g(f.lo), g(f.hi))`, identity
   `(0, -INF, INF)`.]
@@ -78,7 +78,7 @@ T op(T a, T b) {
   max of both `v2` and of each child's `v1` whose colour differs
   from the new `c1`. Answer `c1 != c ? v1 : v2`. Or sort the
   elements by colour and query prefix and suffix structures
-  around the block of `c`.]
+  around `c`'s block.]
 #full[
 #fact[Best in a group][Elements in static groups, with changing
   keys: the largest value in group $g$ among keys $<= x$. Lay each

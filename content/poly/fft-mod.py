@@ -1,21 +1,29 @@
 """
 Title: Convolution modulo any m
-Description: `conv_mod(a, b, m)` multiplies polynomials modulo any
-  `m`, prime or not.
+Description: `conv_mod(a, b, m)` returns
+  $c_k = sum_(i + j = k) a_i b_j$ mod any `m`, prime or not.
 Precondition: $2 <= m < 2^31$, entries in `[0, m)`. Exact for
   result lengths up to $2^20$ when $m < 2^30$ (e.g. $10^9 + 7$),
   up to $2^19$ when $m < 2^31$; random inputs allow more.
-Time: $O(n log n)$. A $2^18 times 2^18$ product takes about 0.4 s.
+Time: $O(n log n)$: $2^18 times 2^18$ takes about 0.4 s.
+Interface:
+  `conv_mod(a, b, m)` returns a new list `c` with
+    $c_k = sum_(i + j = k) a_i b_j$ mod `m`: `len(a) + len(b) - 1`
+    entries in `[0, m)`, or `[]` if `a` or `b` is empty. Entry `i` is
+    the coefficient of $x^i$. The inputs can have any lengths and are
+    not changed; reduce every entry into `[0, m)` before the call.
+    `m` is an argument, independent of the global `MOD`.
 Usage:
   c = conv_mod(a, b, 10**9 + 7)
-Tweak: Three NTT primes with CRT (Polynomial techniques) are about
-  four times slower in PyPy.
+Tweak: Three NTT primes with CRT (Polynomial techniques) are four
+  times slower in PyPy.
 Uses: poly/fft
 Example:
-  >>> conv_mod([10**9, 5], [10**9, 3], 10**9 + 7)
+  >>> M = 10**9 + 7  # 10^9 = -7 mod M
+  >>> conv_mod([M - 7, 5], [M - 7, 3], M)  # 49 - 56x + 15x^2
   [49, 999999951, 15]
-  >>> c = conv_mod([10**9] * 50, [10**9] * 50, 10**9 + 7)
-  >>> c[0], c[49], len(c)  # 10^9 = -7: each product is 49
+  >>> c = conv_mod([M - 7] * 50, [M - 7] * 50, M)
+  >>> c[0], c[49], len(c)  # c[k] = 49 (k + 1) for k <= 49
   (49, 2450, 99)
 Notes: Values are first shifted into $(-m/2, m/2]$ and split into
   balanced digits: low in $[-2^14, 2^14)$, high in $[-2^15, 2^15]$
@@ -25,9 +33,10 @@ Notes: Values are first shifted into $(-m/2, m/2]$ and split into
   small. The worst case is all values near $m/2$. The two packed
   transforms are in bit-reversed order, where frequency $-k$ of
   position `p` sits at `p ^ (t - 1)`, `t` the highest power of two
-  $<= p$. Up to 40 entries it multiplies directly. Cues: an answer
-  modulo $10^9 + 7$ that needs a convolution, or a small modulus
-  like 1009 in a divide-and-conquer product.
+  $<= p$. When the shorter input has at most 40 entries it
+  multiplies directly. Cues: an answer modulo $10^9 + 7$ that needs
+  a convolution, or a small modulus like 1009 in a
+  divide-and-conquer product.
 Source: kactl FastFourierTransformMod (CC0); balanced digits are a
   standard precision trick.
 Status: stress-tested against the schoolbook product

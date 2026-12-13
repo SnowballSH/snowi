@@ -317,6 +317,32 @@ small inputs, $n = 1, 2, 3$ included.
   (mod $2m$), $i = 0, dots, m - 1$. For $K_(2m + 1)$ join one new
   vertex to both ends of each path: $m$ Hamiltonian cycles.]
 #full[
+#import "/typst/fig.typ": *
+#let ring(cx, cy, k, n, r: 20pt) = (
+  cx + r * calc.sin(360deg * k / n),
+  cy - r * calc.cos(360deg * k / n),
+)
+#canvas(
+  220pt,
+  72pt,
+  // round robin, n = 8, round 0
+  edge(ring(52pt, 28pt, 1, 7), ring(52pt, 28pt, 6, 7)),
+  edge(ring(52pt, 28pt, 2, 7), ring(52pt, 28pt, 5, 7)),
+  edge(ring(52pt, 28pt, 3, 7), ring(52pt, 28pt, 4, 7)),
+  edge((52pt, 28pt), ring(52pt, 28pt, 0, 7)),
+  ..range(7).map(k => node(..ring(52pt, 28pt, k, 7), [#k], r: 4.5pt)),
+  node(52pt, 28pt, [7], r: 4.5pt, fill: tint),
+  tag(52pt, 60pt, [Round robin, $n = 8$, round 0;], width: 110pt),
+  tag(52pt, 68pt, [round $r$: turn the chords by $r$ places], fill: soft, width: 110pt),
+  // zigzag Hamiltonian path in K_8
+  ..range(7).map(t => edge(
+    ring(166pt, 28pt, (0, 1, 7, 2, 6, 3, 5, 4).at(t), 8),
+    ring(166pt, 28pt, (0, 1, 7, 2, 6, 3, 5, 4).at(t + 1), 8),
+  )),
+  ..range(8).map(k => node(..ring(166pt, 28pt, k, 8), [#k], r: 4.5pt)),
+  tag(166pt, 60pt, [Zigzag path 0, 1, 7, 2, 6, 3, 5, 4 in $K_8$;], width: 110pt),
+  tag(166pt, 68pt, [path $i$: turn it by $i$ places, $i < 4$], fill: soft, width: 110pt),
+)
 #fact[Tournament scores][Which out-degree lists occur: Landau
   (_Graph theory facts_). To build one, the vertex with the
   smallest score $s$ beats the $s$ next smallest and loses to the

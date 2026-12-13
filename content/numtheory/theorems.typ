@@ -129,6 +129,31 @@ adds $d$ and $sigma$.]
   $phi = mu * op("id")$, $1 * 1 = d$, $op("id") * 1 = sigma$.
   Möbius inversion: $g = f * 1 <=> f = g * mu$; over multiples,
   $g(d) = sum_(d | m) f(m) <=> f(d) = sum_(d | m) mu(m\/d) g(m)$.]
+#full[#fact[Divisor transforms][For an array `a[1..n]`, one pass per
+  prime $p <= n$ (`primes` from `numtheory/sieve`) replaces `a` in
+  place by its sums over divisors, or over multiples up to `n`, in
+  $O(n log log n)$; the loop in the opposite direction with `-=`
+  undoes it (Möbius inversion).
+  gcd convolution $c_g = sum_(gcd(i, j) = g) a_i b_j$: take
+  multiple sums of `a` and `b`, multiply entry by entry, undo. lcm
+  convolution (lcm $<= n$): the same with divisor sums.]
+#lang-code(
+  cpp: "for (int p : primes) { // a[k] = sum of old a[d], d | k
+  rep(i, 1, n / p + 1) a[i * p] += a[i];
+} // undo: for (int i = n / p; i >= 1; i--) a[i * p] -= a[i];
+for (int p : primes) { // a[k] = sum of old a[m], k | m
+  for (int i = n / p; i >= 1; i--) a[i] += a[i * p];
+} // undo: rep(i, 1, n / p + 1) a[i] -= a[i * p];",
+  py: "for p in primes:  # a[k] = sum of old a[d], d | k
+  for i in range(1, n // p + 1):
+    a[i * p] += a[i]
+# undo: for i in range(n // p, 0, -1): a[i * p] -= a[i]
+for p in primes:  # a[k] = sum of old a[m], k | m
+  for i in range(n // p, 0, -1):
+    a[i] += a[i * p]
+# undo: for i in range(1, n // p + 1): a[i] -= a[i * p]",
+)
+]
 #fact[Prefix sums][If $h = f * g$ and the prefix sums of $g$ and
   $h$ are easy, $g(1) S_f (n) = S_h (n) - sum_(d = 2)^n g(d)
   S_f (floor(n\/d))$ over floor blocks, memoised on the values
@@ -153,6 +178,37 @@ adds $d$ and $sigma$.]
 #fact[Floor blocks][$floor(floor(n\/a)\/b) = floor(n\/(a b))$, so
   recursions on $floor(n\/i)$ stay inside its at most $2 sqrt(n)$
   values.]
+#full[
+#fact[Block loop][$floor(n\/i)$ is constant for `i` in $[l, r]$ with
+  $r = floor(n\/floor(n\/l))$, so a sum of $f(i) g(floor(n\/i))$
+  needs one term per block and prefix sums of $f$:]
+#lang-code(
+  cpp: "for (ll l = 1, r; l <= n; l = r + 1) {
+  r = n / (n / l); // n / i == n / l for all i in [l, r]
+  ans += (F(r) - F(l - 1)) * g(n / l); // F: prefix sums of f
+}",
+  py: "l = 1
+while l <= n:
+  r = n // (n // l)  # n // i == n // l for all i in [l, r]
+  ans += (F(r) - F(l - 1)) * g(n // l)  # F: prefix sums of f
+  l = r + 1",
+)
+#{
+  import "/typst/fig.typ": *
+  let w = 10.4pt
+  let x0 = 4pt
+  let vals = (20, 10, 6, 5, 4, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+  let marks = (0, 2, 4, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19).map(i => (str(i), tint)).to-dict()
+  canvas(
+    216pt,
+    42pt,
+    cells(x0, 8pt, vals.map(str), w: w, marks: marks, first: 1),
+    span(x0 + 6 * w + 1pt, x0 + 10 * w - 1pt, 23pt, [7..10]),
+    span(x0 + 10 * w + 1pt, x0 + 20 * w - 1pt, 23pt, [`l` = 11, `r` = $floor(20\/floor(20\/11))$ = 20]),
+    tag(108pt, 38pt, [$floor(20\/i)$ for `i` = 1..20: 8 blocks, one per distinct value.], width: 216pt),
+  )
+}
+]
 
 === Primes
 #fact[Near powers of ten][The largest prime below $10^k$ is
@@ -217,7 +273,8 @@ adds $d$ and $sigma$.]
   $M = 0$ all are 0, else with $f', g', h'$ of
   $(c, c - b - 1, a, M - 1)$: $f = n M - f'$,
   $g = (M n (n + 1) - h' - f')\/2$, $h = n M (M + 1) - 2 g' -
-  2 f' - f$. Depth $O(log)$ like Euclid#cpp[; use `__int128`].]
+  2 f' - f$. Depth $O(log)$ like Euclid#cpp[; use `__int128`].#full[ Here `i`
+  runs up to `n` inclusive, one term more than `numtheory/floor-sum`.]]
 #full[
 #fact[Universal Euclid][For $p >= 0$ and $0 <= r < q$ let
   $W(p, q, r, ell, U, R) = U^(c_1) R U^(c_2) R dots U^(c_ell) R$
@@ -234,6 +291,34 @@ adds $d$ and $sigma$.]
   and running sums, merged like a segment-tree node, gives sums of
   $x^a y_x^b$ with $y_x = floor((p x + r)\/q)$; matrices give
   products along the line.]
+#{
+  import "/typst/fig.typ": *
+  let ux = 40pt
+  let uy = 20pt
+  let ox = 30pt
+  let oy = 72pt
+  let pt(x, y) = (ox + x * ux, oy - y * uy)
+  let letter(x, body) = tag(ox + x * ux, oy + 17pt, body)
+  canvas(
+    216pt,
+    114pt,
+    ..range(1, 4).map(y => edge(pt(0, y), pt(4.2, y), stroke: 0.4pt + soft)),
+    ..range(1, 5).map(x => edge(pt(x, 0), pt(x, 3.3), stroke: 0.4pt + soft)),
+    edge(pt(0, 0), pt(4.2, 0), stroke: 0.5pt + ink),
+    edge(pt(0, 0), pt(0, 3.3), stroke: 0.5pt + ink),
+    edge(pt(0, 1 / 3), pt(4.2, 9.4 / 3), stroke: 0.8pt + ink),
+    ..range(5).map(x => tag(ox + x * ux, oy + 6pt, str(x), fill: soft)),
+    ..range(1, 4).map(y => tag(ox - 7pt, oy - y * uy, str(y), fill: soft)),
+    tag(ox - 14pt, oy + 6pt, [$x$ =], fill: soft),
+    letter(1, [$U R$]),
+    letter(2, [$R$]),
+    letter(2.5, [$U$]),
+    letter(3, [$R$]),
+    letter(4, [$U R$]),
+    tag(108pt, oy + 28pt, [$W(2, 3, 1, 4, U, R) = U R R U R U R$ along $y = (2 x + 1)\/3$,], width: 216pt),
+    tag(108pt, oy + 38pt, [$x$ from 1 to 4: $U$ when $y$ reaches an integer, $R$ at each integer $x$.], width: 216pt),
+  )
+}
 #fact[Zeckendorf][Every $n >= 1$ is uniquely a sum of
   non-consecutive Fibonacci numbers $1, 2, 3, 5, 8, dots$; take the
   largest one $<= n$ greedily.]

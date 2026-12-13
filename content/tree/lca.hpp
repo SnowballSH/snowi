@@ -8,6 +8,29 @@
  *   a tree on vertices `0..n-1`, $n >= 1$. `k >= 0`.
  * Time: $O(n log n)$ time and memory to build (iterative), then
  *   $O(log n)$ per query.
+ * Interface:
+ *   `LCA lc(adj, root)` roots the tree at `root` (0 if left out).
+ *     `adj[v]` lists the neighbours of `v`; vertices are `0..n-1`.
+ *   `lc.lca(u, v)` returns the deepest vertex that is an ancestor
+ *     of both, where a vertex is its own ancestor: `u` if `u == v`
+ *     or `u` is an ancestor of `v`.
+ *   `lc.dist(u, v)` returns the number of edges on the path from
+ *     `u` to `v`, 0 if `u == v`.
+ *   `lc.kth_ancestor(u, k)` returns the vertex `k` edges above
+ *     `u`: `u` for `k = 0`, its parent for `k = 1`, the root for
+ *     `k = depth[u]`, and -1 if `k > depth[u]`.
+ *   `lc.jump(u, v, k)` returns $p_k$ on the path $u = p_0, p_1,
+ *     ..., p_d = v$ with `d = dist(u, v)`: `u` for `k = 0`, `v`
+ *     for `k = d`, and -1 if `k > d`.
+ *   `lc.depth[v]` is the number of edges from the root to `v`.
+ *   `lc.up[j][v]` is the ancestor $2^j$ edges above `v`, and the
+ *     root if `depth[v]` $< 2^j$. So `up[0][v]` is the parent of
+ *     `v`, and the root for the root itself. There are `sz(lc.up)`
+ *     $= max(1, ceil(log_2 n))$ rows.
+ *   `lc.tin[v]` is the index of `v` in a DFS preorder (the root
+ *     has 0), and `lc.order[i]` is the vertex with index `i`. The
+ *     subtree of `v` is `order[tin[v] .. tin[v] + size)` for its
+ *     `size` vertices; its proper ancestors have smaller `tin`.
  * Usage:
  *   LCA lc(adj); // rooted at 0; LCA lc(adj, root) otherwise
  *   lc.lca(u, v); lc.dist(u, v); lc.depth[v];

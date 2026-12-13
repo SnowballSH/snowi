@@ -5,7 +5,6 @@ from __future__ import annotations
 import re
 import tomllib
 from dataclasses import dataclass, field
-from doctest import DocTestParser
 from pathlib import Path
 from textwrap import dedent
 
@@ -29,11 +28,14 @@ TEXT_FIELDS = (
     "Status",
 )
 CODE_FIELDS = ("Usage", "Example")
-FIELDS = TEXT_FIELDS + CODE_FIELDS
+LIST_FIELDS = ("Interface",)
+FIELDS = TEXT_FIELDS + CODE_FIELDS + LIST_FIELDS
+FIGURE_SUFFIX = ".fig.typ"
 REQUIRED = ("Title", "Description", "Usage", "Status")
 
 FIELD_RE = re.compile(rf"^({'|'.join(FIELDS)}):(?: (.*))?$")
 INCLUDE_RE = re.compile(r'^#include "([^"]+)"\s*$')
+PROMPT_RE = re.compile(r"^(?:>>>|\.\.\.)(?: (.*))?$")
 NOQA_RE = re.compile(r"\s*(# noqa\b.*|// NOLINT\b.*)$", re.M)
 
 
@@ -64,6 +66,7 @@ class Entry:
     langs: tuple[str, ...] = LANGS
     snippets: dict[str, Snippet] = field(default_factory=dict)
     note_path: Path | None = None
+    figure_path: Path | None = None
 
     @property
     def id(self) -> str:
@@ -116,12 +119,29 @@ def parse_fields(inner: list[str], path: Path) -> dict[str, str]:
             first, rest = chunk[0], dedent("\n".join(chunk[1:])).split("\n")
             body = ([first] if first.strip() else []) + rest
             fields[name] = "\n".join(body).strip("\n")
+        elif name in LIST_FIELDS:
+            fields[name] = "\n".join(_list_entries(chunk, path, name))
         else:
             fields[name] = " ".join(s.strip() for s in chunk if s.strip())
     missing = [f for f in REQUIRED if not fields.get(f)]
     if missing:
         raise ContentError(f"{path}: missing fields {', '.join(missing)}")
     return fields
+
+
+def _list_entries(chunk: list[str], path: Path, name: str) -> list[str]:
+    """One entry per least-indented line; deeper lines continue the entry."""
+    if chunk[0].strip():
+        raise ContentError(f"{path}: {name} entries start on the line after '{name}:'")
+    entries: list[str] = []
+    for line in dedent("\n".join(chunk[1:])).split("\n"):
+        if not line.strip():
+            continue
+        if line[0].isspace() and entries:
+            entries[-1] += " " + line.strip()
+        else:
+            entries.append(line.strip())
+    return entries
 
 
 def _resolve_include(path: Path, target: str) -> str:
@@ -167,15 +187,27 @@ def printable(code: str) -> str:
 
 
 def printable_example(source: str) -> str:
-    """Show Python doctests as pasteable code with expected output in comments."""
-    parts = []
-    for part in DocTestParser().parse(source):
-        if isinstance(part, str):
-            parts.append(part)
+    """Show Python doctests as pasteable code with expected output in comments.
+
+    Comment-only prompt lines (`>>> # ...`) are kept: doctest's own parser
+    drops them, and they are the captions of a multi-part example.
+    """
+    out: list[str] = []
+    in_example = False
+    for line in source.split("\n"):
+        stripped = line.strip()
+        prompt = PROMPT_RE.match(stripped)
+        if prompt:
+            out.append(prompt.group(1) or "")
+            in_example = True
+        elif not stripped:
+            out.append("")
+            in_example = False
+        elif in_example:
+            out.append(f"# {stripped}")
         else:
-            parts.append(part.source)
-            parts.extend(f"# {line}\n" for line in part.want.splitlines())
-    return "".join(parts).rstrip("\n")
+            out.append(line)
+    return "\n".join(out).strip("\n")
 
 
 def _snippet_path(section: str, name: str, lang: str) -> Path | None:
@@ -219,6 +251,8 @@ def _load_entry(section: str, raw: dict, toml_path: Path) -> Entry:
     name = raw["item"]
     langs = tuple(raw.get("langs", LANGS))
     entry = Entry(section, name, "item", icpc, raw.get("title", name), langs)
+    figure = CONTENT / section / f"{name}{FIGURE_SUFFIX}"
+    entry.figure_path = figure if figure.exists() else None
     for lang in langs:
         path = _snippet_path(section, name, lang)
         if path is not None:

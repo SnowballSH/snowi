@@ -8,6 +8,40 @@
  *   = op(mapping(f, a), mapping(f, b))` and `mapping(id, s) = s`.
  *   `pred(e)` is true and `pred` is monotone.
  * Time: $O(n)$ build, $O(log n)$ per operation.
+ * Interface:
+ *   `LazySegTree st(a)` builds from `vector<S> a` with leaf `i` =
+ *     `a[i]`, $n >= 0$. `S`, `F`, `e`, `id`, `op`, `mapping` and
+ *     `composition` are members you edit; as printed, `S = F = ll`.
+ *   `S op(S a, S b)` takes the summary `a` of a range and `b` of the
+ *     range just right of it, and returns the summary of both.
+ *     Associative, with `op(a, e) = op(e, a) = a`.
+ *   `S mapping(F f, S s)` takes the summary `s` of a range and
+ *     returns the summary after `f` is applied to every element of
+ *     that range. It sees only `f` and `s`: whatever else it needs
+ *     (the length for a sum, the first index for "add `c + d i`")
+ *     must be a field of `S`. It is also called with `f = id`.
+ *   `F composition(F f, F g)` takes the tag `g` already waiting on a
+ *     node and a newer update `f`, and returns one tag that does `g`
+ *     first, then `f`: `mapping(composition(f, g), s) =
+ *     mapping(f, mapping(g, s))`.
+ *   `id` is the tag that changes nothing: `mapping(id, s) = s` and
+ *     `composition(f, id) = composition(id, f) = f`.
+ *   `st.apply(l, r, f)` applies `f` to `a[i]` for every `l <= i < r`,
+ *     `0 <= l <= r <= n`; nothing happens when `l == r`.
+ *     `st.apply(i, f)` is `apply(i, i + 1, f)`.
+ *   `st.query(l, r)` returns `op(a[l], ..., a[r-1])`, combined from
+ *     left to right, for `0 <= l <= r <= n`; `e` when `l == r`.
+ *     `st.query_all()` is `query(0, n)`.
+ *   `st.set(i, v)` assigns `a[i] = v`, where `v` is a node value.
+ *     `st.get(i)` returns the current `a[i]`.
+ *   `st.max_right(l, pred)` returns the largest `r` in `[l, n]` with
+ *     `pred(query(l, r))` true; `st.min_left(r, pred)` the smallest
+ *     `l` in `[0, r]`. `pred` takes a node value, must be true for
+ *     `e`, and once false must stay false as the range grows.
+ *   `st.d[v]` is the summary of node `v`'s range with `lz[v]` already
+ *     applied but not the tags waiting on `v`'s ancestors. `st.lz[v]`
+ *     still has to be applied to both children. Root 1, children
+ *     `2v` and `2v + 1`, leaf `i` at `st.size + i`.
  * Usage:
  *   LazySegTree st(a); // vector<ll> a(n)
  *   st.apply(l, r, 5); st.apply(i, -1); st.query(l, r);
@@ -19,6 +53,32 @@
  *   `composition` returns `f == id ? g : f` and `mapping` returns
  *   `f == id ? s : f` (`push` also passes `id`).
  * Example:
+ *   // As printed (range add, range min):
+ *   LazySegTree st(vector<ll>{5, 3, 8, 6, 2, 7});
+ *   st.apply(1, 4, 5); // a = {5, 8, 13, 11, 2, 7}
+ *   st.query(0, 3);    // 5; st.query(2, 2) is e
+ *   // first i >= 1 with a[i] <= 6:
+ *   st.max_right(1, [](ll v) { return v > 6; }); // 4
+ *   // Range add, range sum: replace the seven member lines.
+ *   struct S { ll sum, len; };
+ *   typedef ll F;
+ *   static constexpr S e{0, 0};
+ *   static constexpr F id = 0;
+ *   S op(S a, S b) { return {a.sum + b.sum, a.len + b.len}; }
+ *   S mapping(F f, S s) { return {s.sum + f * s.len, s.len}; }
+ *   F composition(F f, F g) { return f + g; }
+ *   // Leaves {3, 1}, {1, 1}, {4, 1}: after apply(0, 2, 10),
+ *   // query(0, 3).sum is 28.
+ *   // Range assign, range max; id means "no assignment":
+ *   typedef ll S;
+ *   typedef ll F;
+ *   static constexpr S e = LLONG_MIN;
+ *   static constexpr F id = LLONG_MAX;
+ *   S op(S a, S b) { return max(a, b); }
+ *   S mapping(F f, S s) { return f == id ? s : f; }
+ *   F composition(F f, F g) { return f == id ? g : f; }
+ *   // a = {3, 1, 4, 1, 5}: after apply(1, 4, 2), query(0, 4)
+ *   // is 3 and query(1, 4) is 2.
  *   // Range affine a_i = b a_i + c, range sum, mod MOD:
  *   struct S { ll sum, len; };
  *   struct F { ll b, c; };
@@ -34,7 +94,9 @@
  *     return {f.b * g.b % MOD, (f.b * g.c + f.c) % MOD};
  *   }
  *   // Build from {a_i, 1}; st.apply(l, r, {b, c});
- *   // st.query(l, r).sum
+ *   // st.query(l, r).sum. From a = {1, 2, 3, 4},
+ *   // apply(1, 4, {2, 1}) then apply(0, 2, {1, 10}) gives
+ *   // {11, 15, 7, 9}.
  * Notes: Check the three laws on paper before coding: tags compose,
  *   act on a whole node in $O(1)$, and distribute over `op`. Sums
  *   need `len`; composed tags must stay in one small family. The

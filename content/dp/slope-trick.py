@@ -1,15 +1,40 @@
 """
 Title: Slope trick
-Description: A convex piecewise-linear function $f$ with
-  integer slopes, stored as its minimum `min_f` and its
-  breakpoints: `L` (max-heap) left of the minimum, where the
-  slope drops by 1 per point going left, and `R` (min-heap)
-  right of it. The minimum is reached on `[top_l(), top_r()]`
+Description: A convex piecewise-linear $f$ with integer
+  slopes, kept as $f(x) = "min_f" + sum_(l in L) max(0, l - x)
+  + sum_(r in R) max(0, x - r)$: `L` (max-heap) holds the
+  breakpoints left of the minimum, `R` (min-heap) those right
+  of it. $f$ is `min_f` on `[top_l(), top_r()]`
   (infinite means unbounded). Shifts are lazy.
 Precondition: `slide` needs `a <= b`. Keep values below
   $2^63$ for speed.
 Time: $O(log n)$ per hinge, $O(1)$ for the rest (clearing is
   amortised), $O(n)$ for `eval`.
+Interface:
+  `st = SlopeTrick()` starts as $f(x) = 0$ for every `x`. Arguments
+    are ints; `x` ranges over all integers (or reals).
+  `st.min_f` is the minimum of $f$.
+  `st.top_l()`, `st.top_r()` are the ends of the closed range of `x`
+    where $f(x)$ equals `min_f`. An end is `-float("inf")` or
+    `float("inf")` when $f$ stays flat forever on that side, and an
+    int otherwise.
+  `st.add_const(c)` adds `c` to $f$.
+  `st.add_x_minus_a(a)` adds $max(0, x - a)$, a hinge rising to the
+    right of `a`.
+  `st.add_a_minus_x(a)` adds $max(0, a - x)$, a hinge rising to the
+    left of `a`.
+  `st.add_abs(a)` adds $|x - a|$, both hinges.
+  `st.prefix_min()` replaces $f(x)$ by $min_(y <= x) f(y)$: $f$ becomes
+    flat right of its minimum.
+  `st.suffix_min()` replaces $f(x)$ by $min_(y >= x) f(y)$.
+  `st.slide(a, b)` replaces $f(x)$ by the minimum of $f(y)$ over
+    $x - b <= y <= x - a$, for `a <= b` of any sign: the part left of
+    the minimum moves by `a`, the part right of it by `b`.
+    `slide(a, a)` shifts the graph right by `a`.
+  `st.eval(x)` returns $f(x)$ and changes nothing.
+  `st.L`, `st.R` are `heapq` lists with each breakpoint once per unit
+    of slope change: `L` stores `add_l - point` and `R` stores
+    `point - add_r`. Insert only through the `add_` methods.
 Usage:
   st = SlopeTrick()  # f = 0
   st.add_abs(a)  # f += |x - a|; also add_x_minus_a,
@@ -37,6 +62,13 @@ Example:
   >>> st.slide(-2, 3)  # x may move 2 left or 3 right
   >>> st.top_l(), st.top_r(), st.eval(0)
   (2, 7, 7)
+  >>> g = SlopeTrick()  # st += g, where g(x) = |x - 9|
+  >>> g.add_abs(9)
+  >>> st.add_const(g.min_f)
+  >>> for v in g.L: st.add_a_minus_x(g.add_l - v)
+  >>> for v in g.R: st.add_x_minus_a(v + g.add_r)
+  >>> st.min_f, st.top_l(), st.top_r(), st.eval(0)
+  (7, 7, 9, 16)
 Notes: Think of it when a DP has one numeric state `x` (a
   value, position or time) and costs like $|x - a|$ or
   $max(0, x - a)$, with transitions "min over $y <= x$", "min
@@ -48,9 +80,11 @@ Notes: Think of it when a DP has one numeric state `x` (a
   `prefix_min()`, rising by 0 to `d`: `slide(0, d)`), move at
   speed at most 1 and pay distances at given times
   (`slide(-t, t)`), equalise root-to-leaf path lengths on a tree
-  (merge children's heaps small-to-large). Adding a right hinge
-  pays `top_l - a` if `a` is left of the minimum, then moves the
-  new largest left point to `R`; the left hinge mirrors it.
+  (add the children's functions small-to-large, as at the end of
+  the Example). `add_x_minus_a(a)` raises `min_f` by
+  `top_l() - a` if `a` is left of the minimum, pushes `a` into
+  `L` and moves the largest point of `L` to `R`; `add_a_minus_x`
+  mirrors it.
   `min` of two different convex functions or a concave term
   break convexity. Track `min_f`; `eval` is for the final answer
   only. A concave function of a count works the same way with

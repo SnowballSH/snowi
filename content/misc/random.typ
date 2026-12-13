@@ -63,6 +63,19 @@ for i, v in enumerate(a):
   h[i] = random.getrandbits(62) if left[v] else acc[v]
   acc[v] ^= h[i]",
 )
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  214pt,
+  50pt,
+  tag(34pt, 13pt, [`a`]),
+  cells(46pt, 8pt, ([1], [2], [1], [3], [2], [1]), w: 26pt),
+  tag(34pt, 23pt, [`h`]),
+  cells(46pt, 18pt, ([$x$], [$y$], [$z$], [0], [$y$], [$x xor z$]), w: 26pt, index: false, marks: ("3": tint, "4": tint, "5": tint)),
+  tag(107pt, 34pt, [$x, y, z$ random; shaded: last occurrences. `pre[i]` $=$ XOR of `h[0..i)`.], fill: soft, width: 214pt),
+  tag(107pt, 43pt, [`pre[1]` $= x$, `pre[5]` $= x xor z$: `a[1..5)` holds one of the three 1s, not good.], fill: soft, width: 214pt),
+)
+]
 #fact[Counts divisible by $k$][Choose a random subset of values
   and count the range's elements in it. If every count is
   divisible by $k$, so is this number; otherwise it is not with

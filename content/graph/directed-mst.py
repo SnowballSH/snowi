@@ -8,10 +8,21 @@ Precondition: Vertices are 0-indexed, edges `a -> b` with integer
   `not par`. Self-loops and parallel edges are fine.
 Time: $O(m log m)$; PyPy needs about 1 s for $n = 2 dot 10^5$,
   $m = 5 dot 10^5$.
+Interface:
+  `g = DirectedMST(n)` starts with vertices `0..n-1` and no edges.
+  `g.add_edge(a, b, w)` adds the one-way edge `a -> b` of weight `w` (an int,
+    any sign).
+  `g.solve(root)` picks $n - 1$ edges of least total weight such that every
+    vertex except `root` has exactly one picked edge entering it and is
+    reachable from `root` along picked edges. It returns the tuple `(cost,
+    par)`: `cost` is that total and `par[v]` is the tail of the edge picked
+    into `v`, so the edge is `par[v] -> v`; `par[root]` is -1. If `root` does
+    not reach every vertex it returns `(-1, [])`. It can be called again, for
+    another root or after adding edges.
 Usage:
   g = DirectedMST(n)
   g.add_edge(a, b, w)  # a -> b
-  cost, par = g.solve(root)
+  cost, par = g.solve(root)  # par == []: impossible
 Tweak: Free root: add a vertex `n` with edges `n -> v` of weight
   $B = 1 + sum |w|$ and solve `DirectedMST(n + 1)` from `n`. One
   root suffices iff exactly one `v` has `par[v] == n`; that `v` is

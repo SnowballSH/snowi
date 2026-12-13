@@ -9,6 +9,22 @@
  *   `kth` needs `0 <= k < r - l`; any `ll` `x` is fine elsewhere.
  * Time: $O(n log V)$ build and $O(log V)$ per query, where $V$ is
  *   the largest value plus one. Memory: $(3/16) n log V$ bytes.
+ * Interface:
+ *   `WaveletMatrix wm(a)` copies `vector<ll> a` of any length `n >= 0`
+ *     with $0 <= a_i < 2^62$. The array is fixed from then on. Every
+ *     range below is positions `[l, r)` with `0 <= l <= r <= n`.
+ *   `wm.kth(l, r, k)` returns the value at index `k` of the sorted
+ *     copy of `a[l..r)`: the minimum for `k = 0`, the maximum for
+ *     `k = r - l - 1`. Needs `0 <= k < r - l`. The result is a
+ *     value of the array, not a position.
+ *   `wm.count_less(l, r, x)` returns the number of `i` in `[l, r)`
+ *     with `a[i] < x`. Any `ll` is allowed as `x`: the result is 0
+ *     for `x <= 0` and `r - l` for `x` above the maximum.
+ *   `wm.count(l, r, lo, hi)` returns the number of `i` in `[l, r)`
+ *     with `lo <= a[i] < hi`, and 0 when `lo >= hi`.
+ *   `wm.rank(x, r)` returns the number of `i` in `[0, r)` with
+ *     `a[i] == x`, and 0 for an `x` that never occurs. The copies
+ *     of `x` in `[l, r)` are `rank(x, r) - rank(x, l)`.
  * Usage:
  *   WaveletMatrix wm(a); // vector<ll> a
  *   ll v = wm.kth(l, r, k); // k-th smallest of a[l, r)
@@ -24,16 +40,17 @@
  * Example:
  *   WaveletMatrix wm({5, 1, 4, 1, 3, 9});
  *   wm.kth(1, 5, 2);        // 3: index 2 in sorted [1, 1, 3, 4]
- *   wm.count_less(1, 5, 4); // 3
+ *   wm.count_less(1, 5, 4); // 3: the values 1, 1, 3
  *   wm.count(0, 6, 3, 6);   // 3: the values 5, 4, 3
- *   wm.rank(1, 4);          // 2
+ *   wm.rank(1, 4);          // 2: a[1] and a[3]
+ *   // Nearest values around x in a[l, r):
  *   int l = 0, r = 6;
  *   ll x = 5;
- *   int c = wm.count_less(l, r, x);
- *   if (c > 0) cout << wm.kth(l, r, c - 1) << '\n'; // 4
- *   if (c < r - l) cout << wm.kth(l, r, c) << '\n';  // 5
+ *   int c = wm.count_less(l, r, x); // 4
+ *   if (c > 0) wm.kth(l, r, c - 1); // 4: largest value < x
+ *   if (c < r - l) wm.kth(l, r, c); // 5: smallest value >= x
  *   // Upper median of [l, r), assuming l < r:
- *   wm.kth(l, r, (r - l) / 2);
+ *   wm.kth(l, r, (r - l) / 2); // 4: index 3 of 1 1 3 4 5 9
  * Notes: Think of it for static "k-th smallest in a range",
  *   "median of a subarray", "how many values in `[x, y)` lie in
  *   `a[l, r)`" and "closest value to `x` in a range", online and

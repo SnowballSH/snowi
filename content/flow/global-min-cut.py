@@ -7,6 +7,15 @@ Precondition: Adjacency matrix with `w[u][v] = w[v][u] >= 0` (sum
   parallel edges; the diagonal is ignored), $n >= 2$. `w` is not
   modified.
 Time: $O(n^3)$; PyPy needs about 0.4 s for $n = 500$.
+Interface:
+  `global_min_cut(w)` takes the `n x n` matrix `w` as a list of lists
+    (ints or floats); `w[u][v]` is the total weight of the edges
+    between `u` and `v`, 0 for none. Returns `(cut, side)`: `side`
+    lists the vertices of a set $S$, in no particular order, with
+    `1 <= len(side) <= n - 1`, and `cut` is the sum of `w[u][v]` over
+    `u` in $S$ and `v` outside it, the smallest over all such sets.
+    `cut` is 0 when the graph is not connected. `n <= 1` gives
+    `(0, [])`.
 Usage:
   w = [[0] * n for _ in range(n)]
   w[u][v] += c; w[v][u] += c
@@ -14,6 +23,7 @@ Usage:
 Tweak: Sparse graphs: adjacency dicts and a max-heap of `key`
   (lazy deletion) give $O(n m log n)$.
 Example:
+  >>> # The figure: two triangles joined by an edge of weight 1.
   >>> w = [[0] * 6 for _ in range(6)]
   >>> for u, v, c in [(0, 1, 3), (1, 2, 3), (2, 0, 3), (2, 3, 1),
   ...                 (3, 4, 2), (4, 5, 2), (5, 3, 2)]:

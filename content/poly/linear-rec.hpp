@@ -2,15 +2,31 @@
  * Title: Linear recurrences
  * Description: `berlekamp_massey(s)` returns the shortest `c` with
  *   $s_i = sum_(j = 1)^L c_j s_(i - j)$ for every $i >= L$, as
- *   `c[j - 1]` $= c_j$. `linear_rec(s, c, k)` returns $s_k$ from the
- *   first $L$ terms, via $x^k$ modulo the characteristic polynomial.
+ *   `c[j - 1]` $= c_j$ (`c[0]` multiplies the previous term).
+ *   `linear_rec(s, c, k)` returns $s_k$, 0-indexed, from the
+ *   first $L$ terms.
  * Precondition: Work modulo the prime `MOD`. For `linear_rec`,
  *   pass at least `sz(c)` initial terms and $k >= 0$. Entries of
  *   `s` and `c` may be negative if their absolute value is below
  *   `MOD`. To recover a recurrence of order $L$, give
  *   `berlekamp_massey` at least $2L$ terms.
  * Time: $O(n^2)$ for $n$ terms; $O(L^2 log k)$ for `linear_rec`.
- *   About 0.4 s for $L = 1000$ and $k = 10^18$, 0.3 s for $n = 10^4$.
+ *   0.4 s for $L = 1000$ and $k = 10^18$, 0.3 s for $n = 10^4$.
+ * Interface:
+ *   `vl berlekamp_massey(const vl& s)` returns `c` of the smallest
+ *     length `L` with `s[i]` $= sum_(j = 1)^L$ `c[j - 1] s[i - j]`
+ *     mod `MOD` for all `L <= i < sz(s)`; entries in `[0, MOD)`. It
+ *     is `{}` when `s` is empty or all zero. If the sequence obeys a
+ *     recurrence of order `L` and `sz(s) >= 2 * L`, the result is
+ *     that recurrence; a result longer than `sz(s) / 2` means too few
+ *     terms were given.
+ *   `ll linear_rec(const vl& s, const vl& c, ll k)` returns $s_k$
+ *     in `[0, MOD)` for the sequence that starts with `s[0..L)`,
+ *     `L = sz(c)`, and continues by the recurrence above. `k`
+ *     counts from 0: `k = 0` returns `s[0]`. Only the first `L`
+ *     entries of `s` are read; `k` may be anything up to
+ *     $9 dot 10^18$. With `c = {}` it returns 0.
+ *   `vl` is `vector<ll>`. Neither function changes its arguments.
  * Usage:
  *   vl c = berlekamp_massey({1, 1, 3, 5, 11, 21}); // {1, 2}
  *   ll x = linear_rec({1, 1}, c, 6); // 43 (zero-indexed)
@@ -24,8 +40,13 @@
  *   multiplication and division (or use Bostan-Mori).
  * Example:
  *   vl s{0, 1, 1, 2, 3, 5, 8, 13};
- *   vl fib = berlekamp_massey(s); // {1, 1}
+ *   vl fib = berlekamp_massey(s); // {1, 1}: s[i] = s[i-1] + s[i-2]
  *   ll f40 = linear_rec(s, fib, 40); // 102334155
+ *   // s[i] = 3 s[i-1] - s[i-2]: a minus sign comes back as MOD - 1
+ *   vl c = berlekamp_massey({0, 1, 3, 8, 21, 55}); // {3, MOD - 1}
+ *   // squares: s[i] = 3 s[i-1] - 3 s[i-2] + s[i-3]
+ *   vl q = berlekamp_massey({0, 1, 4, 9, 16, 25, 36, 49});
+ *   // q = {3, MOD - 3, 1}
  * Notes: The order bounds follow from Cayley-Hamilton; a
  *   polynomial of degree $d$ in $k$ has order $d + 1$. Cues: "a
  *   fixed transition repeated $k <= 10^18$ times", a DP over a small
@@ -33,10 +54,11 @@
  *   matrix is awkward to write. Bound the hidden state size $m$,
  *   compute $2m + 10$ terms, run `berlekamp_massey` and check that
  *   $L$ is well below half the terms. This method works over a field;
- *   for a composite modulus see Tweak.
- *   `mul` works modulo $x P(x)$, where
- *   $P(x) = x^L - sum_j c_j x^(L - j)$, so that $x$ itself needs no
- *   reduction even when $L = 1$.
+ *   for a composite modulus see Tweak. `linear_rec` computes $x^k$
+ *   modulo the characteristic polynomial
+ *   $P(x) = x^L - sum_j c_j x^(L - j)$ and combines its coefficients
+ *   with the first $L$ terms. `mul` works modulo $x P(x)$, so that
+ *   $x$ itself needs no reduction even when $L = 1$.
  * Source: kactl BerlekampMassey and LinearRecurrence (CC0).
  * Status: stress-tested against Gaussian elimination and matrix power
  */

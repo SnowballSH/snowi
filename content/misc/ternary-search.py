@@ -1,17 +1,34 @@
 """
 Title: Ternary search
-Description: `ternary(lo, hi, f)` returns the smallest `x` in
-  `[lo, hi]` that minimises an integer function `f`, by binary
-  search for the first `x` with `f(x) <= f(x + 1)`.
-  `golden(a, b, f)` returns a minimiser of a real function on
-  `[a, b]` by golden-section search.
+Description: `ternary(lo, hi, f)` returns the smallest integer `x`
+  in `[lo, hi]` that minimises `f`, by binary search for the
+  first `x` with `f(x) <= f(x + 1)`. `golden(a, b, f)` returns a
+  real `x` in `[a, b]` that minimises `f`, by golden-section
+  search. Both return the position `x`, not the value `f(x)`.
 Precondition: `ternary`: `lo <= hi`; `f` strictly decreases up to
   its first minimum and never decreases after it. Every convex
   `f` qualifies (a flat bottom is fine); a flat stretch before
-  the minimum breaks it. `golden`: `f` strictly decreases, then
-  strictly increases, except on a flat bottom.
+  the minimum breaks it. `golden`: `a <= b`; `f` strictly
+  decreases, then strictly increases, except on a flat bottom.
 Time: `ternary`: $2 ceil(log_2 n)$ calls of `f` for $n$ values.
   `golden`: 102 calls; each shrinks the interval by 0.618.
+Interface:
+  `ternary(lo, hi, f)` searches the integers `lo, ..., hi`, both ends
+    included. It returns the first `x` in `[lo, hi)` with
+    `f(x) <= f(x + 1)`, and `hi` if there is none; under the
+    precondition that is the smallest minimiser. `f` is called only on
+    `[lo, hi]`, and not at all when `lo == hi`.
+  `golden(a, b, f)` searches the reals in `[a, b]` and returns a float:
+    the middle of the final interval, whose width is `b - a` times
+    $0.618^100 approx 10^(-21)$. On a flat bottom it returns some point
+    of it; equal values move the search right, so a constant `f` gives
+    `b`.
+  `f(x)` is the function to minimise; `x` is an int for `ternary` and a
+    float for `golden`. It may return anything comparable with `<` and
+    `<=`, and must return the same value whenever it is called with
+    the same `x`.
+  `ternary(lo, hi, lambda x: -f(x))` returns the smallest maximiser of
+    `f`; negate inside `golden` in the same way.
 Usage:
   x = ternary(0, n - 1, cost)
   t = golden(0, 1e9, g)
@@ -19,6 +36,7 @@ Tweak: `f` may return anything comparable (ints, floats, tuples).
 Example:
   >>> ternary(-10, 10, lambda x: (x - 3) ** 2)
   3
+  >>> # |x - 4| + |x - 7| is 3 on all of 4..7: the smallest is 4
   >>> ternary(0, 10, lambda x: abs(x - 4) + abs(x - 7))
   4
   >>> # Points move along a line, x_i(t) = p[i] + v[i] t. The

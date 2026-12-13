@@ -6,15 +6,23 @@ Description: Minimum-cost assignment of the `n` rows of `a` to
 Precondition: `n <= m` for an `n x m` matrix (transpose if not).
   Costs may be negative, with $|a_(i j)| < 2^60$.
 Time: $O(n^2 m)$.
+Interface:
+  `hungarian(a)` takes a list `a` of `n` rows of the same length
+    `m >= n`, where `a[i][j]` is the cost (int or float) of giving row
+    `i` column `j`; `a` is not changed. Returns `(cost, match)`: every
+    row `i` gets its own column `match[i]` in `[0, m)`, no column is
+    used twice, and `cost` is the sum of `a[i][match[i]]`, the smallest
+    possible. The `m - n` unused columns are not reported. `n = 0`
+    gives `(0, [])`. With `n > m` the call never returns.
 Usage:
   cost, match = hungarian(a)  # a: list of n rows of length m
 Tweak: Rows that may stay unassigned: add $n$ dummy columns of
   cost 0. Float costs work unchanged.
 Example:
-  >>> hungarian([[4, 1, 3], [2, 0, 5], [3, 2, 2]])
-  (5, [1, 0, 2])
-  >>> hungarian([[7, 3, 9, 1], [8, 2, 6, 5]])  # n < m
+  >>> hungarian([[7, 3, 9, 1], [8, 2, 6, 5]])  # 1 + 2, n < m
   (3, [3, 1])
+  >>> hungarian([[4, 1, 3], [2, 0, 5], [3, 2, 2]])  # 1 + 2 + 2
+  (5, [1, 0, 2])
   >>> c, match = hungarian([[-5, -2], [-1, -4]])  # maximize
   >>> -c, match  # scores 5 + 4
   (9, [0, 1])
@@ -24,7 +32,11 @@ Notes: This is successive shortest paths on the complete bipartite
   $a_(i j) - u_i - v_j >= 0$, with equality on the matched pairs.
   Think of it for "assign workers to jobs", "match $n$ points to
   $n$ targets with minimum total distance", or a permutation
-  minimizing $sum_i a_(i, p(i))$. In PyPy $n = m = 300$ takes
+  minimizing $sum_i a_(i, p(i))$. Forbidden pairs: with allowed
+  costs in $[-C, C]$ give them a cost above $2 n C$ (below
+  $2^60$); the result uses one, because none can be avoided, iff
+  its cost exceeds $n C$. With dummy columns (`m` real ones), row
+  `i` stayed unassigned iff `match[i] >= m`. In PyPy $n = m = 300$ takes
   about a second ($2.7 dot 10^7$ inner steps). Sparse or
   capacitated variants fit min-cost flow better.
 Source: e-maxx (cp-algorithms) Hungarian with potentials; kactl

@@ -8,6 +8,22 @@ Precondition: `xs` is sorted and non-empty; `query(x)` needs `x`
   in `xs`; `l` and `r` may be any values. Values $k x + m$ stay
   below `INF` $= 2^63 - 1$ (raise `INF` for larger ones).
 Time: $O(log n)$ per line or query, $O(log^2 n)$ per segment.
+Interface:
+  `lc = LiChao(xs)` takes every `x` that will be queried, as a
+    sorted, non-empty list; duplicates are fine. There are no
+    lines yet.
+  `lc.add_line(k, m)` adds the line $y = k x + m$ for every `x`.
+  `lc.add_segment(k, m, l, r)` adds $y = k x + m$ for `l <= x < r`
+    only. `l` and `r` are `x` values, not indices, and need not be
+    in `xs`. Nothing is added if no point of `xs` is in `[l, r)`.
+  `lc.query(x)` returns the minimum of $k x + m$ over the added
+    lines that exist at `x`, and `LiChao.INF` ($2^63 - 1$) if there
+    is none. `x` must be an element of `xs`.
+  `-lc.query(x)` is the maximum of the lines at `x` if each was
+    added negated, as `add_line(-k, -m)`.
+  `lc.K[v]`, `lc.M[v]` are the slope and intercept kept at node `v`:
+    root 1, children `2v` and `2v + 1`, the leaf of `xs[i]` at
+    `lc.size + i`.
 Usage:
   lc = LiChao(xs)  # the query points
   lc.add_line(k, m); lc.add_segment(k, m, l, r)

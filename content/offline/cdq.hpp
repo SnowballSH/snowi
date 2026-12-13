@@ -5,6 +5,18 @@
  *   $c_j <= c_i$; equal points count each other.
  * Precondition: Any `int` coordinates; `c` is compressed inside.
  * Time: $O(n log^2 n)$.
+ * Interface:
+ *   `vi dominance(const vector<array<int, 3>>& p)` takes the points
+ *     `p[i] = {a, b, c}` and returns `cnt` with `sz(p)` entries:
+ *     `cnt[i]` is the number of `j != i` with `p[j][0] <= p[i][0]`,
+ *     `p[j][1] <= p[i][1]` and `p[j][2] <= p[i][2]`. All three
+ *     comparisons are non-strict, so two equal points count each
+ *     other. `p` is not changed; an empty `p` gives an empty result.
+ *   Inside, the points are sorted by `(a, b, c)`, which settles the
+ *     first condition: only an earlier point can count for a later
+ *     one. `rec(l, r)` solves both halves of `idx[l, r)`, then counts
+ *     the left half into the right half with a sweep over `b` and a
+ *     Fenwick tree over `c` (the figure).
  * Usage:
  *   vi cnt = dominance(pts); // pts: vector<array<int, 3>>
  * Tweak: Strict in `b`: `<` in the sweep; in `c`:
@@ -16,6 +28,11 @@
  *   left, do the cross step, then recurse right, sorting copies of
  *   both halves by `b` instead of merging.
  * Example:
+ *   vi cnt = dominance({{1, 3, 2}, {2, 1, 1}, {3, 2, 3},
+ *                       {4, 4, 2}});
+ *   // {0, 0, 1, 2}: (4, 4, 2) covers (1, 3, 2) and (2, 1, 1)
+ *   cnt = dominance({{1, 1, 1}, {2, 2, 2}, {1, 1, 1}, {0, 5, 0}});
+ *   // {1, 2, 1, 0}: the two copies of (1, 1, 1) count each other
  *   // Cross step for CDQ on time. Start idx in operation
  *   // order and merge by Y. Operation t adds (X[t], Y[t]) or,
  *   // if ask[t], counts prior points with both coordinates

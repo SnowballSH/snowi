@@ -7,6 +7,18 @@
  * Precondition: Not all points coplanar; duplicates are fine. Exact
  *   for `P3<ll>` with $|x|, |y|, |z| <= 5 dot 10^5$.
  * Time: $O(n^2)$ time and $n^2$ bytes.
+ * Interface:
+ *   `P3<T>{x, y, z}` is a point or vector in space with `-`, `cross`
+ *     and `dot`; use `T = ll`.
+ *   `hull3d(p)` takes at least four points, not all in one plane, and
+ *     returns the triangles that tile the surface of their convex hull.
+ *     Each is `{a, b, c}`, three 0-based indices into `p`, listed
+ *     counter-clockwise as seen from outside the hull. Every edge is
+ *     shared by exactly two triangles, once in each direction, so if
+ *     $V$ different points appear there are $2V - 4$ triangles. Of
+ *     several equal points at most one appears. Points inside the hull
+ *     or in the middle of a face or an edge may be left out. `p` is not
+ *     changed.
  * Usage:
  *   vector<array<int, 3>> fs = hull3d(pts); // vector<P3<ll>>
  *   ll vol6 = 0; // 6 times the volume

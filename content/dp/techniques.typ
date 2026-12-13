@@ -18,7 +18,24 @@ first.]
   non-decreasing (so $f(S_r - S_l)$, or distances between two
   sorted point sets), and for sums over the pairs inside `[l, r)`
   of weights $>= 0$; it survives sums and adding $g(l) + h(r)$.
-  Everywhere (any two rows and columns) it is a *Monge* matrix.]
+  Required of any two rows and columns: a *Monge* matrix.]
+#full[
+#import "/typst/fig.typ": *
+#let qi(x0, top, bottom) = {
+  let xs = (x0, x0 + 26pt, x0 + 54pt, x0 + 80pt)
+  for (x, name) in xs.zip(($a$, $b$, $c$, $d$)) { tag(x, 5pt, name) }
+  span(xs.at(top.at(0)), xs.at(top.at(1)), 15pt, top.at(2))
+  span(xs.at(bottom.at(0)), xs.at(bottom.at(1)), 29pt, bottom.at(2))
+}
+#canvas(
+  224pt,
+  50pt,
+  qi(14pt, (0, 2, [$w(a, c)$]), (1, 3, [$w(b, d)$])),
+  tag(112pt, 22pt, [$<=$]),
+  qi(130pt, (0, 3, [$w(a, d)$]), (1, 2, [$w(b, c)$])),
+  tag(112pt, 45pt, width: 224pt, [The crossing pair (left) costs at most the nested pair (right).]),
+)
+]
 #fact[Monotone `opt`][If `dp` depends on itself,
   $"dp"[i] = min_(j < i) "dp"[j] + w(j, i)$ with the inequality:
   keep a deque of (candidate $j$, first $i$ where $j$ is best); a
@@ -46,6 +63,22 @@ first.]
   in sorted order, $O(n + m)$, and $c$ is convex. Only $b$ convex:
   the smallest optimal $i$ never decreases in $k$ (`dp/dc-opt`,
   SMAWK). Concave sequences under (max, +): the same.]
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  224pt,
+  62pt,
+  tag(20pt, 13pt, [$a$]),
+  cells(34pt, 8pt, ([0], [1], [3], [6]), w: 16pt),
+  tag(120pt, 13pt, [$b$]),
+  cells(134pt, 8pt, ([0], [2], [5]), w: 16pt),
+  tag(20pt, 35pt, [$c$]),
+  cells(34pt, 30pt, ([0], [1], [3], [5], [8], [11]), w: 16pt),
+  tag(178pt, 35pt, width: 90pt, [steps 1, 2, 2, 3, 3]),
+  tag(112pt, 48pt, width: 224pt, [Both convex: the differences 1, 2, 3 of $a$ and 2, 3 of $b$, merged in]),
+  tag(112pt, 56pt, width: 224pt, [sorted order, are the differences of $c$, starting from $a_0 + b_0$.]),
+)
+]
 #fact[Exactly $k$][Convex (minimum) or concave (maximum) in $k$,
   so `dp/wqs` applies, for: min-cost flow in the amount ($k$
   disjoint subarrays, $k$ buy-sell trades), matroids, partitions

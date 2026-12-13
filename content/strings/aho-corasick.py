@@ -1,14 +1,39 @@
 """
 Title: Aho-Corasick
-Description: Find overlapping occurrences of multiple patterns
-  in a text. `nxt[26 * v + c]` follows letter `c` from state `v`.
-  `link[v]` points to the longest proper suffix of `v`'s prefix
-  in the trie. `words[v]` counts the patterns that end in `v`.
-Precondition: The text and patterns use `'a'` to `'z'`. Patterns
-  must be nonempty. Duplicate patterns count separately.
-Time: $O(26 L)$ to build, $L$ the total pattern length; $O(|t| + L)$
-  for `count(t)`. PyPy, 26 letters: about 0.5 s and 95 MB for $L =
-  |t| = 2 dot 10^5$, 3 s and 255 MB for $L = |t| = 10^6$.
+Description: All occurrences of many patterns in a text.
+  States are the pattern prefixes, 0 the empty one.
+  `nxt[26 * v + c]` follows letter `c` from state `v`. `link[v]` is
+  the longest proper suffix of `v` that is a state. In state `v`,
+  `words[v]` patterns end at the current text position.
+Precondition: Letters `'a'` to `'z'`. Non-empty patterns;
+  duplicates count separately.
+Time: $O(26 L)$ to build, $L$: total pattern length; $O(|t| + L)$
+  for `count(t)`. PyPy: about 0.5 s and 95 MB for $L = |t| = 2 dot
+  10^5$, 3 s and 255 MB for $L = |t| = 10^6$.
+Interface:
+  `ac = AhoCorasick(pats)` takes a list of `str`. Every distinct
+    prefix of a pattern is one state; states are numbered from 0 to
+    `len(ac.link) - 1` in order of insertion, and state 0 is the empty
+    prefix.
+  `ac.nxt[26 * v + c]`, `c` in $[0, 26)$, is the state after reading
+    the letter `c` in state `v`: the longest suffix of `v`'s string
+    plus `c` that is a state. It is defined for every `v` and `c`; 0
+    means nothing matches. Starting from `v = 0` and stepping once per
+    text letter, `v` is the longest pattern prefix that ends at the
+    current letter.
+  `ac.link[v]` is the state of the longest proper suffix of `v`'s
+    string that is a state; 0 for the root and its children.
+  `ac.words[v]` is the number of patterns that are suffixes of `v`'s
+    string, `v` itself included, duplicates counted: the patterns at
+    `v` plus `words[link[v]]`.
+  `ac.node[i]` is the state whose string is `pats[i]`; equal patterns
+    share a state.
+  `ac.q` lists all states in BFS order from `q[0] = 0`: `link[v]`
+    always comes before `v`.
+  `ac.count(t)` returns the list `occ` of `len(pats)` ints: `occ[i]`
+    is the number of positions where `pats[i]` occurs in the lowercase
+    text `t`, overlapping ones included. It may be called for any
+    number of texts.
 Usage:
   ac = AhoCorasick(pats)  # list of str
   occ = ac.count(t)  # occ[i]: occurrences of pats[i]
@@ -20,6 +45,8 @@ Example:
   >>> ac = AhoCorasick(["he", "she", "his", "hers", "he"])
   >>> ac.count("ushers")
   [1, 1, 0, 1, 1]
+  >>> ac.node, ac.link[5], ac.words[5]  # state 5 is "she"
+  ([2, 5, 7, 9, 2], 2, 3)
   >>> m = len(ac.link)  # every (pattern, end position) match
   >>> pid, out = [-1] * m, [-1] * m
   >>> for i, u in enumerate(ac.node): pid[u] = i

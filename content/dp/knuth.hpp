@@ -11,6 +11,22 @@
  *   interval, with values $>= 0$, satisfy both.
  * Time: $O(n^2)$ time and memory (12 bytes per pair: 300 MB at
  *   $n = 5000$).
+ * Interface:
+ *   `vector<vector<ll>> knuth(int n, W w)` returns the table `dp`, of
+ *     size `(n + 1) x (n + 1)`, for `n >= 0` items numbered `0..n-1`.
+ *   `dp[l][r]`, for `0 <= l < r <= n`, is the least cost of the items
+ *     `l..r-1`: the half-open range `[l, r)` between boundaries `l` and
+ *     `r`. A split `k` cuts it into `[l, k)` and `[k, r)`, both
+ *     non-empty. `dp[i][i + 1] = 0` for a single item, and `dp[0][n]`
+ *     is the answer. Entries with `l >= r` are 0 and mean nothing.
+ *   `ll w(int l, int r)` is the cost paid once when the items
+ *     `l..r-1` become one piece (a merge) or stop being one (a cut).
+ *     It is called once for every `0 <= l`, `r <= n` with
+ *     `r - l >= 2`, never for a single item. It must satisfy
+ *     `w(a, c) + w(b, d) <= w(a, d) + w(b, c)` and `w(b, c) <= w(a, d)`
+ *     for all `a <= b <= c <= d`.
+ *   `opt[l][r]` is the smallest best `k` for `[l, r)`. It is local to
+ *     the function: return it too when the merge order is needed.
  * Usage:
  *   // merge adjacent piles; a merge costs the sum of both
  *   auto dp = knuth(n, [&](int l, int r) {
@@ -20,6 +36,8 @@
  * Tweak: Leaf values: set `dp[i][i + 1]` before the loops; they
  *   do not change `opt`.
  * Example:
+ *   // Piles 3 1 4 1 5, pre = {0, 3, 4, 8, 9, 14}: the Usage
+ *   // call with n = 5 gives dp[0][5] = 32 and dp[1][5] = 22.
  *   // Optimal binary search tree on keys 0..n-1 searched f[i]
  *   // times; cost = sum of f[i] * depth (root depth 1). Root k
  *   // splits keys [l, k) and [k + 1, r); to fit the form, let
@@ -27,7 +45,7 @@
  *   auto dp = knuth(n + 1, [&](int l, int r) {
  *     return pre[r - 1] - pre[l]; // pre: prefix sums of f
  *   });
- *   ll ans = dp[0][n + 1];
+ *   ll ans = dp[0][n + 1]; // f = {4, 2, 6, 3}: 26
  * Notes: Signals: merging neighbours where a merge costs the
  *   total size (slimes, file merging, optimal alphabetic code),
  *   cutting a stick or string where a cut costs the current

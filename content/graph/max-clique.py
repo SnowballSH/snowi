@@ -6,6 +6,12 @@ Precondition: `adj[u]` is an int bitmask of the neighbours of `u`,
 Time: Exponential. Random graphs with edge probability 0.9: PyPy
   needs about 0.2 s for $n = 100$ and 1 s for $n = 128$; sparser or
   smaller ones are far faster.
+Interface:
+  `max_clique(adj)` returns a list of vertices, increasing, every two of them
+    joined by an edge, and as many as possible; any one such set if there are
+    several. `adj` has one int per vertex `0..n-1`: bit `v` of `adj[u]` is 1
+    iff `u` and `v` are joined by an edge. `adj` is not changed. For $n >= 1$
+    the result has at least one vertex; for $n = 0$ it is `[]`.
 Usage:
   adj = [0] * n
   adj[u] |= 1 << v; adj[v] |= 1 << u

@@ -11,6 +11,15 @@ Precondition: `s != e` in each half-plane; results are floats.
   closer than `eps` count as parallel. Fine for coordinates up to
   about $10^4$.
 Time: $O(n log n)$; about a second for $2 dot 10^5$ half-planes.
+Interface:
+  `half_plane(hs)` takes a list of pairs `(s, e)` of points; each
+    stands for the half-plane on or left of the line directed from
+    `s` to `e`. Returns the corners of the region common to all of
+    them and the box $[-10^9, 10^9]^2$, counter-clockwise (which
+    corner comes first is not fixed), as pairs of floats. Returns
+    `[]` if the region is empty or has zero area. With no
+    half-planes the result is the box. `hs` is not changed.
+  `half_plane(hs, big)` uses the box $[-"big", "big"]^2$ instead.
 Usage:
   hs = [(s, e), ...]  # keep left of s -> e
   poly = half_plane(hs)  # [] if empty

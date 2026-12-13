@@ -19,9 +19,45 @@
  *   `mec`: at least one point. `circle_poly`: no two consecutive
  *   vertices equal.
  * Time: $O(1)$; `mec` expected $O(n)$, `circle_poly` $O(n)$.
+ * Interface:
+ *   `circle_line(c, r, a, b)` returns the points where the circle with
+ *     center `c` and radius `r` meets the infinite line through `a` and
+ *     `b`: `{}` if the line misses it; one point if it is tangent; else
+ *     two points, in the order a traveller going from `a` towards `b`
+ *     passes them.
+ *   `circle_inter(a, r1, b, r2)` returns the points on both circles
+ *     (centers `a`, `b`): `{}` if they are apart, one is inside the
+ *     other, or `a == b`; one point if they touch from outside or
+ *     inside; else two points, first the one left of the line directed
+ *     from `a` to `b`, then the one right of it.
+ *   `tangents(c1, r1, c2, r2)` returns a vector of pairs `{p1, p2}`,
+ *     one per tangent line: it touches circle 1 at `p1` and circle 2 at
+ *     `p2`. The first pair has `p1` right of the line directed from
+ *     `c1` to `c2`, the second has it left. Which tangents depends on
+ *     `r2`:
+ *   `tangents(c1, r1, c2, r2)` with `r2 > 0` gives the outer tangents
+ *     (both circles on the same side). Two pairs; one pair with `p1 ==
+ *     p2` if the circles touch from inside; none if one is strictly
+ *     inside the other.
+ *   `tangents(c1, r1, c2, -r2)` gives the inner tangents (they cross
+ *     between the circles). Two pairs; one pair with `p1 == p2` if the
+ *     circles touch from outside; none if they cross or one is inside
+ *     the other.
+ *   `tangents(c1, r1, c2, 0.0)` gives the tangents from the point `c2`,
+ *     with `p2 == c2`. Two pairs; one if `c2` is on the circle; none if
+ *     it is inside.
+ *   `circumcircle(a, b, c)` returns `{center, radius}` of the circle
+ *     through the three points.
+ *   `mec(pts)` returns `{center, radius}` of the smallest circle with
+ *     every point inside or on it. Radius 0 for one point; equal points
+ *     are fine. `pts` is not changed.
+ *   `circle_poly(c, r, poly)` returns the area common to the disk and
+ *     the polygon `poly` (vertices in order, first not repeated), as a
+ *     positive number if `poly` is counter-clockwise and a negative one
+ *     if clockwise. 0 if they do not overlap.
  * Usage:
- *   vector<P<double>> v = circle_line(c, r, a, b);
- *   vector<P<double>> w = circle_inter(c1, r1, c2, r2);
+ *   vector<P<double>> v = circle_line(c, r, a, b); // 0 to 2 points
+ *   vector<P<double>> w = circle_inter(c1, r1, c2, r2); // same
  *   auto t = tangents(c1, r1, c2, r2); // t[i].first on circle 1
  *   auto [o, rad] = circumcircle(a, b, c);
  *   auto [center, radius] = mec(pts);

@@ -1,13 +1,37 @@
 /**
  * Title: Mo's algorithm
- * Description: Offline subarray queries `[l, r)`: `add(i)` /
- *   `remove(i)` move `a[i]` into or out of the window; `answer(q)`
- *   runs when it equals `qs[q]`.
- * Precondition: $0 <= l <= r <= n < 2^21$. `add` and `remove` are
- *   called at both ends. The window grows before it
- *   shrinks, so its left end never passes its right end.
+ * Description: Offline queries on subarrays `a[l, r)` with one
+ *   sliding window: calls `add(i)` / `remove(i)` when index `i`
+ *   enters / leaves it and `answer(q)` when it equals `qs[q]`.
+ * Precondition: $0 <= l <= r <= n < 2^21$. `add` and `remove` happen
+ *   at both ends, adds first, so the window never has negative
+ *   length.
  * Time: $O(n sqrt(q))$ calls of `add` and `remove` with block size
  *   $n / sqrt(q)$, plus $O(q log q)$ to sort.
+ * Interface:
+ *   `void mo(int n, const vector<pii>& qs, add, remove, answer,
+ *     bool hil = false)` takes the array length `n` and the queries
+ *     `qs[q] = {l, r}`, meaning the indices `l, ..., r - 1`
+ *     (0-indexed, `l == r` is an empty range). It returns nothing:
+ *     the results leave through `answer`. It never looks at the array,
+ *     only your callbacks do.
+ *   `void add(int i)`: index `i`, which is not in the window, joins
+ *     it at its left or right end. Update your state to include
+ *     `a[i]`.
+ *   `void remove(int i)`: index `i`, the first or last index of the
+ *     window, leaves it. Undo what `add(i)` did.
+ *   `void answer(int q)` is called exactly once for each `q` in
+ *     `0..sz(qs)-1`, in Mo's order and not in input order, when the
+ *     window is exactly `qs[q]`. Store the answer of the current
+ *     state, typically `res[q] = cur`.
+ *   The window starts as the empty range `[0, 0)`, so reaching the
+ *     first query adds and removes everything left of it. To move to
+ *     `{l, r}` the calls are, in this order: `add` for the new indices
+ *     on the left (going left), `add` on the right, `remove` on the
+ *     left, `remove` on the right. After `mo` returns the window is
+ *     the last query answered, not empty.
+ *   `hil = true` orders the queries along a Hilbert curve instead of
+ *     by blocks; the answers are the same.
  * Usage:
  *   vi cnt(V), res(sz(qs)); // qs: vector<pii> of [l, r)
  *   int distinct = 0;
@@ -30,12 +54,15 @@
  *   `[l, block end)` per query, answer, undo; brute-force queries
  *   inside one block.
  * Example:
- *   // Sum over values of cnt[v]^2 in each a[l, r):
- *   vector<ll> cnt(V), res(sz(qs));
+ *   vi a = {1, 2, 1, 3, 2, 1};
+ *   vector<pii> qs = {{0, 3}, {1, 6}, {2, 2}};
+ *   // Sum over values v of cnt[v]^2 in each a[l, r):
+ *   vector<ll> cnt(4), res(sz(qs));
  *   ll cur = 0;
- *   mo(n, qs, [&](int i) { cur += 2 * cnt[a[i]]++ + 1; },
+ *   mo(sz(a), qs, [&](int i) { cur += 2 * cnt[a[i]]++ + 1; },
  *      [&](int i) { cur -= 2 * --cnt[a[i]] + 1; },
  *      [&](int q) { res[q] = cur; });
+ *   // res = {5, 9, 0}: {1, 2, 1} has counts 2, 1 -> 4 + 1
  * Notes: Think of it when queries are offline, the answer does not
  *   merge from two halves (distinct values, mode, pairs of equal
  *   values, "values that occur exactly k times") and moving the

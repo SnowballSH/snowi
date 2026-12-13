@@ -73,6 +73,8 @@ def check_content(selector: str | None) -> list[str]:
             for lang in entry.langs:
                 snippet = entry.snippets.get(lang)
                 if not matches(entry.id, selector):
+                    if entry.figure_path:
+                        listed.add(entry.figure_path)
                     if snippet:
                         listed.add(snippet.path)
                     continue
@@ -80,6 +82,8 @@ def check_content(selector: str | None) -> list[str]:
                     problems.append(f"{entry.id}: missing {lang} source")
                     continue
                 listed.add(snippet.path)
+                if entry.figure_path:
+                    listed.add(entry.figure_path)
                 check_lines(snippet.rel, snippet.code, problems)
                 for name in CODE_FIELDS:
                     if name in snippet.fields:

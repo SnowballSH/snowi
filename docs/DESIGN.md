@@ -10,8 +10,9 @@ and hands Typst a manifest (`build/manifest.json`) with the fields, the
 printable code and a typing hash.
 
 `section.toml` fixes the order and whether an entry is in the 25-page
-ICPC packet. The full packet prints everything, plus the `Example`,
-`Notes` and `Source` fields.
+ICPC packet. The full packet prints everything, plus the `Interface`,
+`Example`, `Notes` and `Source` fields and each item's figure
+(`<item>.fig.typ`, drawn with `typst/fig.typ`).
 
 ## Typst
 

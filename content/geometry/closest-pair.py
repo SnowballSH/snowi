@@ -5,6 +5,12 @@ Precondition: At least two points, tuples `(x, y, ...)`; extra
   fields ride along, so `(x, y, i)` gives the indices. Equal points
   are allowed (distance 0). Exact for integers.
 Time: $O(n log n)$; under a second for $2 dot 10^5$ points.
+Interface:
+  `closest_pair(pts)` returns `(a, b)`: two tuples taken from
+    different positions of the list `pts` whose Euclidean distance
+    is the smallest. Ties between pairs, and the order of `a` and
+    `b`, are resolved arbitrarily. Coordinates may be ints or
+    floats; only fields 0 and 1 are compared. `pts` is not changed.
 Usage:
   a, b = closest_pair(pts); d2 = dist2(a, b)
 Example:

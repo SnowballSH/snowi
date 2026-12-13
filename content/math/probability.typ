@@ -43,20 +43,28 @@
   probability $lambda_i\/sum lambda_i$.
 
 === Markov chains
-- Solving $E_s = c_s + sum_t P_(s t) E_t$: DAG order; tree walk,
-  write $E_v = A_v E_"par" + B_v$ bottom-up; everything jumps back to the start, write
-  $E_i = a_i E_0 + b_i$ and solve one equation; states on a line
-  (or one level at a time) give tridiagonal systems, solved in
-  $O(S)$ (_Linear algebra facts_); otherwise Gaussian
-  elimination in $O(S^3)$ (`linalg/gauss-mod`).
+- Solving $E_s = c_s + sum_t P_(s t) E_t$. Acyclic: DAG order.
+  Tree walk: $E_v = A_v E_"par" + B_v$ bottom-up. Every state can
+  fall back to the start: $E_i = a_i E_0 + b_i$, then solve one
+  equation. States on a line (or one level at a time): a
+  tridiagonal system, $O(S)$ (_Linear algebra facts_). Otherwise
+  Gaussian elimination, $O(S^3)$ (`linalg/gauss-mod`).
 - Stationary: $pi P = pi$, $sum pi = 1$ (replace one equation);
   unique for an irreducible chain; expected return time to $s$ is
   $1\/pi_s$. Random walk on an undirected graph: $pi_v = deg v\/(2m)$.
   If the columns of $P$ also sum to 1 (doubly stochastic: every
   state entered by $d$ arcs and left along one of its $d$ arcs
   uniformly), a uniform distribution stays uniform.
-- Tree walk from $v$ to its parent: $2 |"subtree"(v)| - 1$ steps on
-  average.
+- Random walk on a tree from $v$ to its parent:
+  $2 |"subtree"(v)| - 1$ steps on average.
+#full[
+- Absorbing chain, with $Q$ the transitions among transient states
+  and $R$ those from transient to absorbing states: entry $(s, t)$
+  of $(I - Q)^(-1)$ is the expected number of visits to $t$ from
+  $s$, its row sums are the expected steps until absorption, and
+  $(I - Q)^(-1) R$ holds the absorption probabilities.
+- Distribution after $t$ steps: $pi_0 P^t$ by matrix power.
+]
 
 === Classics
 - Coupon collector, unequal $p_i$: min-max inclusion-exclusion
@@ -164,10 +172,6 @@ $2^(-60)$.
   for Green's theorem, Geometry facts), with
   $E_1 (x) = integral_x^infinity e^(-u)\/u dif u$#cpp[
   (`-expint(-x)`)].
-- Absorbing chain with transient part $Q$ and $R$ to absorbing
-  states: $(I - Q)^(-1)$ holds expected visits, its row sums the
-  expected steps, $(I - Q)^(-1) R$ the absorption probabilities.
-- Distribution after $t$ steps: $pi_0 P^t$ by matrix power.
 
 === Recognition
 - A uniformly random process often hides a uniform permutation:

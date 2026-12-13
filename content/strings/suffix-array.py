@@ -9,6 +9,21 @@ Precondition: `s` is a `str`, `bytes` or list of hashable, mutually
   comparable values (ints, tuples, not lists); they are compressed
   first.
 Time: $O(n log n)$. PyPy: about 0.3 s for $n = 2 dot 10^5$.
+Interface:
+  `S = SuffixArray(s)` takes a `str`, `bytes` or list, `n = len(s)`.
+    Values are ordered by Python's `<`; any value may occur (the end
+    marker is added after compression). `n = 0` gives three empty
+    lists.
+  `S.sa[i]`, `i` in $[0, n)$, is the start of the `i`-th smallest
+    suffix: `s[sa[0]:] < s[sa[1]:] < ...`. Only the `n` non-empty
+    suffixes are listed, and a suffix that is a prefix of another
+    comes before it.
+  `S.rank[p]` is the position of the suffix `s[p:]` in `sa`:
+    `sa[rank[p]] == p`.
+  `S.lcp[i]`, `i` in $[0, n - 1)$, is the number of leading characters
+    shared by the suffixes at `sa[i]` and `sa[i + 1]`; `n - 1`
+    entries. For suffixes at `a != b` with ranks `i < j` the shared
+    length is `min(lcp[i:j])`; for `a == b` it is `n - a`.
 Usage:
   S = SuffixArray(s)
   d = n * (n + 1) // 2 - sum(S.lcp)  # distinct substrings

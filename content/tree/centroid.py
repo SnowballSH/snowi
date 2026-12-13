@@ -1,14 +1,38 @@
 """
 Title: Centroid decomposition
 Description: `par[v]` is the parent of `v` in the centroid tree
-  (-1 for the first centroid), `level[v]` its depth there,
-  and `dist[k][v]` the distance in the tree from `v` to its
-  centroid ancestor at level `k` (for `k <= level[v]`).
+  (-1 for the first centroid), `level[v]` its depth, and
+  `dist[k][v]`, `k <= level[v]`, the tree distance from `v` to its
+  centroid ancestor at level `k`. `c`'s piece: its centroid
+  subtree.
 Precondition: `adj` holds both directions of the $n - 1$ edges of
   a tree on vertices `0..n-1`, $n >= 1$.
-Time: $O(n log n)$ time and memory, iterative; at most
+Time: $O(n log n)$ time and memory (iterative); at most
   $floor(log_2 n) + 1$ levels. PyPy: about 1 s for
   $n = 2 dot 10^5$.
+Interface:
+  `cd = Centroid(adj)` builds the centroid tree. Its root is a
+    centroid of the whole tree; the children of `c` are the
+    centroids of the parts that are left of `c`'s piece when `c`
+    is removed. `adj[v]` lists the neighbours of `v`; vertices
+    are `0..n-1`.
+  `cd.par[v]` is the parent of `v` in the centroid tree, and -1
+    for its root. The piece of `c` is `c` with its descendants in
+    the centroid tree. It is connected in the original tree, has
+    at most $n \/ 2^k$ vertices for `k = level[c]`, and removing
+    `c` cuts it into parts of at most half its size. The pieces
+    that contain `v` are those of `v, par[v], par[par[v]], ...`.
+    The path between `u` and `v` passes through their lowest
+    common ancestor in the centroid tree and stays in its piece.
+  `cd.level[v]` is the depth of `v` in the centroid tree, 0 for
+    its root.
+  `cd.dist[k][v]`, for `0 <= k <= level[v]`, is the number of
+    edges in the original tree between `v` and the centroid `c`
+    at level `k` among `v, par[v], par[par[v]], ...`; it is 0 for
+    `k = level[v]`, where `c = v`. So on the way up from `v` the
+    distance to `c` is `cd.dist[cd.level[c]][v]`. Entries with
+    `k > level[v]` mean nothing. `len(cd.dist)` is the number of
+    levels.
 Usage:
   cd = Centroid(adj)  # nearest marked vertex, O(log n) per call:
   INF = 1 << 30
@@ -29,12 +53,11 @@ Tweak: Weighted edges: keep `adj` as plain vertex lists and pass
   set `gw = [wt[u] for u in order]` next to `g`, and in the piece
   BFS loop over `zip(g[u], gw[u])` with `d[v] = d[u] + w`.
   Sum of distances from `v` to a changing marked set: per
-  centroid `c` keep `cnt[c]` and `sum[c]`, the number and
-  distance sum (to `c`) of marked vertices in its piece, and
-  `sub[c]`, their distance sum to `par[c]`; walking up from `v`
-  with `ch` the previous centroid, add `sum[c] - sub[ch] +
-  (cnt[c] - cnt[ch]) * d(v, c)` (without the `ch` terms at `c =
-  v`).
+  centroid `c` keep `cnt[c]`, `sum[c]` and `sub[c]`: the number of
+  marked vertices in its piece and their distance sums to `c` and
+  to `par[c]`; walking up from `v` with `ch` the previous
+  centroid, add `sum[c] - sub[ch] + (cnt[c] - cnt[ch]) * d(v, c)`
+  (no `ch` terms at `c = v`).
 Example:
   >>> adj = [[1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5]]
   >>> cd = Centroid(adj)  # the path 0-1-2-3-4-5-6

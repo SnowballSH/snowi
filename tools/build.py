@@ -60,6 +60,8 @@ def entry_json(entry: Entry, allow_missing: bool) -> dict | None:
         }
     if not code:
         return None
+    if entry.figure_path is not None:
+        base["figure"] = "/" + entry.figure_path.relative_to(ROOT).as_posix()
     return base | {"code": code}
 
 
@@ -114,7 +116,9 @@ def compile_bundle(typst: str, out: Path) -> None:
         shutil.copy2(pdf, out / "pdf" / pdf.name)
 
 
-def compile_single(typst: str, out: Path, variant: str, lang: str, png: bool = False) -> None:
+def compile_single(
+    typst: str, out: Path, variant: str, lang: str, png: bool = False, ppi: int = 110
+) -> None:
     (out / "pdf").mkdir(parents=True, exist_ok=True)
     name = f"snowi-{variant}-{lang}" + ("-{p}.png" if png else ".pdf")
     target = out / ("png" if png else "pdf") / name
@@ -122,7 +126,7 @@ def compile_single(typst: str, out: Path, variant: str, lang: str, png: bool = F
     cmd = (
         typst_base(typst)
         + manifest_input(out)
-        + (["--ppi", "110"] if png else [])
+        + (["--ppi", str(ppi)] if png else [])
         + [
             "--input",
             f"variant={variant}",
@@ -194,6 +198,7 @@ def main() -> None:
     parser.add_argument(
         "--png", metavar="VARIANT-LANG", help="render PNG pages of one packet, e.g. full-cpp"
     )
+    parser.add_argument("--ppi", type=int, default=110, help="resolution of --png pages")
     parser.add_argument(
         "--report", metavar="VARIANT-LANG", help="columns used per entry, e.g. icpc-py"
     )
@@ -217,7 +222,7 @@ def main() -> None:
         return
     if args.png:
         variant, lang = args.png.split("-")
-        compile_single(typst, out, variant, lang, png=True)
+        compile_single(typst, out, variant, lang, png=True, ppi=args.ppi)
         for page in sorted((out / "png").glob(f"snowi-{args.png}-*.png")):
             print(page.relative_to(ROOT))
         return

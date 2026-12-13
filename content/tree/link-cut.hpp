@@ -1,9 +1,9 @@
 /**
  * Title: Link-cut tree
  * Description: A forest under edge insertions and deletions, with
- *   path queries, point updates. Each tree has a root, and
- *   `make_root(v)` moves it to `v` (evert). `link(u, v)` adds the
- *   edge `u - v` with `u` as a child of `v`; the root of `v`'s tree
+ *   path queries and point updates. Each tree has a root, and
+ *   `make_root(v)` moves it to `v`. `link(u, v)` adds the edge
+ *   `u - v` with `u` as a child of `v`; the root of `v`'s tree
  *   stays the root. `cut(u)` removes the edge from `u` to its parent
  *   (nothing at a root); `cut(u, v)` removes the edge `u - v` and
  *   leaves `v` as the root. `query(u, v)` folds the values on the
@@ -15,6 +15,43 @@
  *   connected. `op` is associative and commutative (paths get
  *   reversed) with identity `e`.
  * Time: Amortised $O(log n)$ per operation.
+ * Interface:
+ *   `LinkCut lc(a)` makes `sz(a)` one-vertex trees; vertex `v` holds
+ *     the value `a[v]` from the `vector<T> a`. `T`, `e` and `op` are
+ *     members of the struct: edit them there.
+ *   `T op(T a, T b)` combines two values. Associative and commutative,
+ *     and `op(e, a) = a`.
+ *   `lc.link(u, v)` adds the edge `u - v`; `u` and `v` must be in
+ *     different trees. `u`'s tree is first re-rooted at `u`, then
+ *     `u` becomes a child of `v`. The root of `v`'s tree is the
+ *     root of the joined tree.
+ *   `lc.cut(u)` removes the edge between `u` and its parent. `u`
+ *     becomes the root of the part cut off, which is its subtree;
+ *     the other part keeps its root. If `u` is a root, nothing
+ *     happens.
+ *   `lc.cut(u, v)` removes the edge `u - v`, which must exist; the
+ *     order of `u` and `v` does not matter for that. Afterwards
+ *     `v` is the root of its part and `u` the root of the other.
+ *   `lc.connected(u, v)` returns whether `u` and `v` are in the same
+ *     tree (`true` for `u == v`). No root changes.
+ *   `lc.find_root(v)` returns the root of `v`'s tree.
+ *   `lc.make_root(v)` makes `v` the root of its tree: the parent
+ *     links on the path from `v` to the old root turn around.
+ *   `lc.query(u, v)` returns `op` over the values of all vertices on
+ *     the path from `u` to `v`, both ends included; the value of
+ *     `u` if `u == v`. `u` and `v` must be connected. It also makes
+ *     `u` the root of the tree.
+ *   `lc.set(v, x)` changes the value of `v` to `x`. No root changes.
+ *   `lc.lca(u, v)` returns the lowest common ancestor under the
+ *     current root of their tree; `u` if `u == v`. `u` and `v` must
+ *     be connected. No root changes.
+ *   `lc.access(v)` changes no root and no value. Until the next
+ *     call of any method, `lc.t[v].agg` is `op` over the values
+ *     on the path from the root to `v`, both ends included. If
+ *     the call just before was `access(u)` with `u` in the same
+ *     tree, it returns `lca(u, v)`; ignore the result otherwise.
+ *   `lc.t[v].val` is the current value of `v`. Read it only; write
+ *     with `set`.
  * Usage:
  *   LinkCut lc(a); // vertex values a[v], no edges
  *   lc.link(u, v); lc.cut(u, v); lc.connected(u, v);

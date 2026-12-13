@@ -1,17 +1,30 @@
 /**
  * Title: Line container
- * Description: Upper envelope of lines $k x + m$ added in any order;
- *   `query(x)` returns the maximum value at `x`.
+ * Description: Lines $k x + m$ added in any order; `query(x)`
+ *   returns the maximum value at `x`.
  * Precondition: `query` needs at least one line. $|k|, |m| < 2^62$
  *   and every queried value $k x + m$ fits in `ll`.
  * Time: $O(log n)$ amortized per operation.
+ * Interface:
+ *   `LineContainer lc` starts with no lines.
+ *   `lc.add(k, m)` adds the line $y = k x + m$.
+ *   `lc.query(x)` returns the maximum of $k x + m$ over all added
+ *     lines, for any `ll x`. It must not be called before the first
+ *     `add`.
+ *   `-lc.query(x)` is the minimum of the lines at `x` if each was
+ *     added negated, as `add(-k, -m)`.
+ *   `lc.size()` is the number of lines on the envelope, not the
+ *     number added; `lc.empty()` is true until the first `add`.
  * Usage:
  *   LineContainer lc;
  *   lc.add(k, m); ll y = lc.query(x); // max of k x + m
- * Tweak: For real values, use `double` in place of `ll`, set
- *   `inf = HUGE_VAL`, divide directly, and drop the `__int128`
- *   cast in `query`.
+ * Tweak: Min: `add(-k, -m)`, `-query(x)`. Reals: `double` for
+ *   `ll`, `inf = HUGE_VAL`, divide directly, and drop the
+ *   `__int128` cast in `query`.
  * Example:
+ *   LineContainer h;
+ *   h.add(1, 0); h.add(-1, 5); // max(x, 5 - x)
+ *   h.query(0); h.query(2); h.query(10); // 5, 3, 10
  *   // dp[j] = max over i < j of dp[i] + a[i] * b[j], with a[i]
  *   // and b[j] in any order (a monotone hull needs sorted a).
  *   LineContainer lc;

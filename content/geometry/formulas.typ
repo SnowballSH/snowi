@@ -141,6 +141,28 @@ a line through it whose direction turns with the vertex.
   where $sigma_i$ reflects in $ell_i$. Check that the segment
   crosses the unfolded mirrors $sigma_1 ... sigma_(i - 1)(ell_i)$
   in this order, each within the mirror's extent.]
+#full[
+  #import "/typst/fig.typ": *
+  #let dot(p, r: 1.4pt) = place(dx: p.at(0) - r, dy: p.at(1) - r, circle(radius: r, fill: ink))
+  #let dash = (paint: soft, thickness: 0.5pt, dash: "dashed")
+  #canvas(
+    225pt,
+    62pt,
+    edge((10pt, 34pt), (215pt, 34pt), stroke: 1pt + soft),
+    edge((40pt, 8pt), (160pt, 56pt), stroke: dash),
+    edge((160pt, 12pt), (160pt, 56pt), stroke: dash),
+    arrow((40pt, 8pt), (105pt, 34pt)),
+    arrow((105pt, 34pt), (160pt, 12pt)),
+    dot((40pt, 8pt)),
+    dot((160pt, 12pt)),
+    dot((160pt, 56pt)),
+    tag(33pt, 8pt, [$p$]),
+    tag(167pt, 10pt, [$q$]),
+    tag(175pt, 56pt, [$sigma_1 (q)$]),
+    tag(205pt, 28pt, [$ell_1$], fill: soft),
+    tag(100pt, 52pt, [the path, unfolded], fill: soft),
+  )
+]
 
 #full[
 === Cues
@@ -171,6 +193,43 @@ a line through it whose direction turns with the vertex.
   tangent, arc, tangent:
   $sqrt(R_1^2 - r^2) + sqrt(R_2^2 - r^2) + r(Delta - alpha_1 -
   alpha_2)$. With $R_2 = r$ it is convex in $Delta$.]
+#{
+  import "/typst/fig.typ": *
+  let dot(p, r: 1.4pt) = place(dx: p.at(0) - r, dy: p.at(1) - r, circle(radius: r, fill: ink))
+  let dash = (paint: soft, thickness: 0.5pt, dash: "dashed")
+  let on(deg, r) = (112pt + r * calc.cos(deg * 1deg), 52pt - r * calc.sin(deg * 1deg))
+  let arc(from, to, r, stroke) = range(0, 8).map(i => edge(
+    on(from + (to - from) * i / 8, r),
+    on(from + (to - from) * (i + 1) / 8, r),
+    stroke: stroke,
+  ))
+  let (o, a, b) = (on(0, 0pt), on(180, 96pt), on(0, 84pt))
+  // tangent points: alpha_1 = acos(24 / 96), alpha_2 = acos(24 / 84)
+  let (t1, t2) = (on(104.48, 24pt), on(73.4, 24pt))
+  canvas(
+    225pt,
+    80pt,
+    place(dx: 88pt, dy: 28pt, circle(radius: 24pt, fill: tint, stroke: 0.5pt + ink)),
+    edge(a, b, stroke: dash),
+    edge(o, t1, stroke: 0.5pt + soft),
+    edge(o, t2, stroke: 0.5pt + soft),
+    edge(a, t1, stroke: 1pt + ink),
+    ..arc(73.4, 104.48, 24pt, 1pt + ink),
+    edge(t2, b, stroke: 1pt + ink),
+    ..arc(104.48, 180, 8pt, 0.5pt + ink),
+    ..arc(0, 73.4, 8pt, 0.5pt + ink),
+    dot(o),
+    dot(a),
+    dot(b),
+    tag(..on(140, 14pt), [$alpha_1$]),
+    tag(..on(36, 14pt), [$alpha_2$]),
+    tag(60pt, 57pt, [$R_1$], fill: soft),
+    tag(160pt, 57pt, [$R_2$], fill: soft),
+    tag(..on(90, 13pt), [$r$], fill: soft),
+    tag(112pt, 20pt, [arc $r (Delta - alpha_1 - alpha_2)$], fill: soft),
+    tag(170pt, 12pt, [here $Delta = pi$], fill: soft),
+  )
+}
 #fact[Primitive vectors][Sort by angle the primitive vectors
   ($gcd(x, y) = 1$) in a convex region symmetric about 0 that holds
   $(1, 0)$ and $(0, 1)$. Consecutive ones $e, e'$ have

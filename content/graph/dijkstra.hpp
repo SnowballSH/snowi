@@ -9,6 +9,18 @@
  *   `(v, w)` for outgoing edges with nonnegative `ll` weights.
  *   Finite shortest distances must be below `LLONG_MAX`.
  * Time: $O(n + (m + s) log(m + s + 1))$ for $s$ source entries.
+ * Interface:
+ *   `Dijkstra dj(adj, srcs)` runs it. `adj[u]` is any container of `{v, w}`
+ *     pairs, one per edge `u -> v` of weight `w >= 0`; add both directions
+ *     for an undirected edge. `srcs` is a `vi` of start vertices, all at
+ *     distance 0 (repeats are fine).
+ *   `dj.dist[v]` is the smallest total weight of a path from any source to
+ *     `v`: 0 for a source, `LLONG_MAX` if no source reaches `v`.
+ *   `dj.par[v]` is the vertex just before `v` on one such path, and -1 if `v`
+ *     is a source or unreachable.
+ *   `dj.path(t)` returns the vertices of that path in order, from its source
+ *     to `t` inclusive: `{t}` if `t` is a source, an empty `vi` if `t` is
+ *     unreachable.
  * Usage:
  *   vector<vector<pair<int, ll>>> adj(n);
  *   adj[u].push_back({v, w});

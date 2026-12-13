@@ -18,6 +18,22 @@
   changes one component, has $g = g_1 xor dots xor g_k$, and the
   player to move loses iff $g = 0$. To win, move in a component
   with $g_i xor g < g_i$ to a position of value $g_i xor g$.]
+#import "/typst/fig.typ": *
+#canvas(
+  214pt,
+  70pt,
+  tag(62pt, 5pt, [pile], fill: soft),
+  tag(98pt, 5pt, [$g_i$], fill: soft),
+  tag(140pt, 5pt, [$g_i xor g$], fill: soft),
+  tag(62pt, 15pt, [1]), tag(98pt, 15pt, [`001`]), tag(140pt, 15pt, [`010` $= 2$]),
+  tag(62pt, 24pt, [4]), tag(98pt, 24pt, [`100`]), tag(140pt, 24pt, [`111` $= 7$]),
+  region(48pt, 28.5pt, 120pt, 9pt),
+  tag(62pt, 33pt, [6]), tag(98pt, 33pt, [`110`]), tag(140pt, 33pt, [`101` $= 5 < 6$]),
+  edge((48pt, 39pt), (168pt, 39pt), stroke: 0.4pt + soft),
+  tag(62pt, 45pt, [$g$]), tag(98pt, 45pt, [`011`]),
+  tag(107pt, 56pt, [Nim: $g_i$ is the pile size. Here $g = 3 != 0$, so the mover wins:], fill: soft, width: 214pt),
+  tag(107pt, 65pt, [take 1 from the pile of 6, leaving 1, 4, 5 with XOR 0.], fill: soft, width: 214pt),
+)
 - A move that splits a component into independent parts leads to
   the XOR of their values.
 - Different moves for the two players (partizan games): no
@@ -43,6 +59,19 @@
 #fact[Staircase Nim][Coins on steps $0, 1, dots$; a move shifts
   coins from step $i > 0$ to step $i - 1$. It is Nim on the odd
   steps: moves from even steps are undone by the opponent.]
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  214pt,
+  42pt,
+  tag(38pt, 13pt, [coins]),
+  tag(38pt, 3pt, [step], fill: soft),
+  cells(56pt, 8pt, ([2], [3], [0], [1], [4], [2]), w: 18pt, marks: ("1": tint, "3": tint, "5": tint)),
+  arrow((137pt, 22pt), (119pt, 22pt)),
+  tag(178pt, 22pt, [a move], fill: soft, width: 40pt),
+  tag(107pt, 35pt, [Nim on the shaded odd steps: $3 xor 1 xor 2 = 0$, the mover loses], fill: soft, width: 214pt),
+)
+]
 #fact[Moore's Nim][Up to $k$ piles may be reduced in one move. The
   mover loses iff for every bit, the number of piles with that bit
   set is divisible by $k + 1$.]
@@ -58,6 +87,31 @@
   path of $n$ edges is worth $n$. With cycles, first contract each
   2-edge-connected part to one vertex; its $E$ edges become loops,
   together worth $E mod 2$ (fusion principle).]
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  214pt,
+  62pt,
+  edge((50pt, 54pt), (28pt, 36pt)),
+  edge((50pt, 54pt), (72pt, 36pt)),
+  edge((28pt, 36pt), (16pt, 18pt)),
+  edge((28pt, 36pt), (40pt, 18pt)),
+  edge((72pt, 36pt), (72pt, 20pt)),
+  edge((72pt, 20pt), (72pt, 6pt)),
+  node(50pt, 54pt, [2], fill: tint),
+  node(28pt, 36pt, [0]),
+  node(72pt, 36pt, [2]),
+  node(16pt, 18pt, [0]),
+  node(40pt, 18pt, [0]),
+  node(72pt, 20pt, [1]),
+  node(72pt, 6pt, [0]),
+  tag(152pt, 12pt, [each vertex shows $g$ of its subtree;], fill: soft, width: 124pt),
+  tag(152pt, 21pt, [the root is shaded], fill: soft, width: 124pt),
+  tag(152pt, 33pt, [root: $(0 + 1) xor (2 + 1) = 2$], width: 124pt),
+  tag(152pt, 45pt, [the mover wins by cutting the middle], fill: soft, width: 124pt),
+  tag(152pt, 54pt, [edge of the right path: $1 xor 1 = 0$], fill: soft, width: 124pt),
+)
+]
 #fact[Lasker's Nim][Take any amount, or split a pile into two
   nonempty piles: $g(4 i + 1) = 4 i + 1$, $g(4 i + 2) = 4 i + 2$,
   $g(4 i + 3) = 4 i + 4$, $g(4 i + 4) = 4 i + 3$.]

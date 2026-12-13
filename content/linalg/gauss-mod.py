@@ -1,14 +1,32 @@
 """
 Title: Gaussian elimination mod p
-Description: `gauss(a, m)`: reduced row echelon form in place,
-  pivots from the first `m` columns (later columns ride along);
-  returns the pivot columns and, if `a` is square and `m = n`, the
-  determinant.
-Precondition: `MOD` prime, entries in $[0, "MOD")$. `a` is
-  `n x m` with any `n`, `m`.
+Description: Systems `a * x = b`, determinant, inverse and rank
+  modulo a prime. `gauss(a, m)` reduces `a` to reduced row echelon
+  form in place, with pivots only in the first `m` columns; later
+  columns (`b`, `I`) ride along.
+Precondition: `MOD` prime, entries in $[0, "MOD")$. Any `n x m`.
 Time: $O(n m min(n, m))$. In PyPy `solve_linear` takes about
   0.3 s for $n = m = 300$ and 1.4 s for $n = m = 500$; `mat_inv`
   works on $n times 2n$ and takes 0.9 s and 4 s.
+Interface:
+  `gauss(a, m)` reduces `a`, a list of `n` rows (lists) with at least
+    `m` entries each, in place and returns `(piv, d)`. `piv` lists the
+    pivot columns in increasing order and `r = len(piv)` is the rank
+    of the first `m` columns. Afterwards row `i < r` has a 1 in column
+    `piv[i]`, which is 0 in every other row, and rows `r..n-1` are 0
+    in the first `m` columns. `d` is 0 if `r < n`; for a square `a`
+    with `m = n` it is $det a$ in `[0, MOD)`.
+  `det(a)` returns $det a$ in `[0, MOD)` for a square `a` (1 for
+    `[]`). `a` is not changed.
+  `solve_linear(a, b, m)` solves the `n = len(a)` equations
+    `a * x = b` in `m` unknowns; row `i` of `a` holds the `m`
+    coefficients of equation `i`. No solution: returns `(-1, None)`.
+    Otherwise returns `(r, x)`: the rank `r` and one solution `x`, a
+    list of `m` values with every free (non-pivot) unknown set to 0;
+    it is the only solution iff `r == m`. `a` and `b` are not
+    changed.
+  `mat_inv(a)` returns the inverse of a square `a` as a new list of
+    rows, or `None` if `a` is singular.
 Usage:
   r, x = solve_linear(a, b, m)  # r = -1, x = None: no solution
   d = det(a)
@@ -19,10 +37,21 @@ Tweak: Over $FF_2$ store each row as one int (bit `j` = column
   $2000 times 2000$ takes about 1.2 s.
 Uses: numtheory/modpow
 Example:
-  >>> a = [[1, 2, 3], [2, 4, 6]]  # rank 1
-  >>> piv, d = gauss(a, 3)
-  >>> piv, a[0]
-  ([0], [1, 2, 3])
+  >>> # x + 2y + z = 4, 2x + 4y + 3z = 9, 3x + 6y + 4z = 13
+  >>> a = [[1, 2, 1], [2, 4, 3], [3, 6, 4]]
+  >>> solve_linear(a, [4, 9, 13], 3)  # rank 2, y is free
+  (2, [3, 0, 1])
+  >>> solve_linear(a, [4, 9, 14], 3)
+  (-1, None)
+  >>> det(a), det([[0, 1], [1, 0]]) == MOD - 1
+  (0, True)
+  >>> mat_inv([[1, 1], [0, 1]]) == [[1, MOD - 1], [0, 1]]
+  True
+  >>> mat_inv([[1, 1], [1, 1]]) is None
+  True
+  >>> piv, d = gauss(a, 3)  # a is now its RREF
+  >>> piv, a
+  ([0, 2], [[1, 2, 0], [0, 0, 1], [0, 0, 0]])
   >>> # kernel: one vector per free column f
   >>> ker = []
   >>> for f in range(3):
@@ -32,24 +61,17 @@ Example:
   ...     for i, c in enumerate(piv):
   ...       v[c] = -a[i][f] % MOD
   ...     ker.append(v)
-  >>> ker == [[MOD - 2, 1, 0], [MOD - 3, 0, 1]]
+  >>> ker == [[MOD - 2, 1, 0]]
   True
-  >>> # x + y = 3, x - y = 1
-  >>> solve_linear([[1, 1], [1, MOD - 1]], [3, 1], 2)
-  (2, [2, 1])
-  >>> solve_linear([[1, 1], [2, 2]], [1, 3], 2)  # inconsistent
-  (-1, None)
-  >>> det([[2, 1], [1, 3]]), mat_inv([[1, 1], [1, 1]])
-  (5, None)
 Notes: When consistent, $A x = b$ has $"MOD"^(m - r)$ solutions:
-  the one returned (free variables 0) plus any kernel vector. Rank
-  and solvability depend on the field: a matrix can be singular
-  mod $p$ but not over the rationals. Cues: "count assignments
-  satisfying linear conditions mod p" ($p^(m - r)$), "determinant
-  / number of spanning trees mod p" (matrix-tree), random-weight
-  rank tests (Schwartz-Zippel). With a composite modulus, pivots
-  may have no inverse: for a determinant, clear each column with
-  Euclid-style row subtractions in $O(n^3 log "MOD")$.
+  the one returned plus any kernel vector. Rank and solvability
+  depend on the field: a matrix can be singular mod $p$ but not
+  over the rationals. Cues: "count assignments satisfying linear
+  conditions mod p" ($p^(m - r)$), "determinant / number of
+  spanning trees mod p" (matrix-tree), random-weight rank tests
+  (Schwartz-Zippel). With a composite modulus, pivots may have no
+  inverse: for a determinant, clear each column with Euclid-style
+  row subtractions in $O(n^3 log "MOD")$.
 Source: Standard Gauss-Jordan; kactl MatrixInverse-mod (CC0).
 Status: stress-tested against permutation determinants and minor
   ranks

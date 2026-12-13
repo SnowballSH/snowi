@@ -9,6 +9,16 @@ Precondition: Integer tuples `(x, y, z, ...)`, not all coplanar;
   fast, for $|x|, |y|, |z| <= 5 dot 10^5$.
 Time: $O(n^2)$ time and $n^2$ bytes; 1 s for 2000 points on a
   sphere.
+Interface:
+  `hull3d(p)` takes a list of at least four integer points `(x, y, z)`,
+    not all in one plane, and returns the triangles that tile the
+    surface of their convex hull. Each is `(a, b, c)`, three 0-based
+    indices into `p`, listed counter-clockwise as seen from outside the
+    hull. Every edge is shared by exactly two triangles, once in each
+    direction, so if $V$ different points appear there are $2V - 4$
+    triangles. Of several equal points at most one appears. Points
+    inside the hull or in the middle of a face or an edge may be left
+    out. `p` is not changed.
 Usage:
   faces = hull3d(pts)
 Tweak: Delaunay triangulation of points in the plane, not all on

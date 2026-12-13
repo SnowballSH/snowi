@@ -4,6 +4,11 @@
  * Precondition: `p` prime, $p < 2^63$.
  * Time: One `factor(p - 1)` plus $O(g log p)$ per prime factor;
  *   the smallest root is at most 113 for $p < 10^8$.
+ * Interface:
+ *   `ll primitive_root(ll p)` returns the smallest $g >= 1$ whose powers
+ *     $g^0, g^1, dots, g^(p - 2)$ modulo `p` are all of $1, dots, p - 1$,
+ *     each once: `g` has order $p - 1$. `p` must be prime; `p = 2` gives
+ *     1. Nothing is checked: a composite `p` gives a meaningless result.
  * Usage:
  *   ll g = primitive_root(998244353); // 3
  * Uses: numtheory/factor

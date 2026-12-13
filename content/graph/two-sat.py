@@ -8,6 +8,24 @@ Precondition: Literals use variables below `n` (or ones made by
   `add_var`).
 Time: $O(n + m)$ for $m$ clauses; `at_most_one` of $k$ literals
   adds $k - 2$ variables and $3k - 5$ clauses.
+Interface:
+  `ts = TwoSat(n)` starts with variables `0..n-1` and no clauses.
+  `x` and `~x` are the two literals of variable `x`, both ints: `x` says "`x`
+    is true" and `~x` ($= -x - 1$, so negative) says "`x` is false". `~`
+    negates any literal: `~~x == x`.
+  `ts.add_clause(a, b)` requires literal `a` or literal `b` to hold (or both).
+    `add_clause(a, a)` forces `a`.
+  `ts.implies(a, b)` requires `b` whenever `a` holds; it is `add_clause(~a,
+    b)`. `a == b`: `implies(a, b)` and `implies(b, a)`. `a != b`:
+    `add_clause(a, b)` and `add_clause(~a, ~b)`.
+  `ts.at_most_one(lits)` lets at most one literal of the list `lits` hold; a
+    literal listed twice is forced false. It adds helper variables numbered
+    from `ts.n` up, so `ts.n` grows.
+  `x = ts.add_var()` adds one variable and returns its number, the old `ts.n`.
+  `ts.solve()` returns `None` if the clauses cannot all hold. Otherwise it
+    returns a list `val` of `ts.n` bools (helper variables included, after the
+    first `n`) with `val[x]` the value of variable `x` in one satisfying
+    assignment. Clauses may be added afterwards and `solve()` called again.
 Usage:
   ts = TwoSat(n)
   ts.add_clause(a, ~b)  # a or not b

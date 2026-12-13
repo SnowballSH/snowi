@@ -12,6 +12,24 @@ Precondition: Vertices are tuples in order, either orientation,
   final division. Self-intersecting polygons: `in_polygon` uses the
   even-odd rule.
 Time: $O(n)$.
+Interface:
+  `v` is a polygon: a list of the vertices `(x, y)` in order around
+    the boundary, clockwise or counter-clockwise. The edge from
+    `v[-1]` to `v[0]` is implied; do not repeat `v[0]` at the end.
+  `area2(v)` returns $sum_i v_i times v_(i+1)$ (indices mod $n$):
+    twice the area, positive if `v` is counter-clockwise and
+    negative if clockwise. 0 for fewer than 3 vertices.
+  `centroid(v)` returns the center of mass `(x, y)` of the region
+    inside `v` (not the average of the vertices), as floats. Needs
+    nonzero area.
+  `in_polygon(v, p)` returns 1 if `p` is strictly inside, 0 if it is
+    on an edge or a vertex, -1 if outside (also for an empty `v`).
+    Either orientation; the polygon need not be convex.
+  `polygon_cut(v, s, e)` returns the part of `v` on or left of the
+    line directed from `s` to `e`: the vertices of `v` on that side
+    (the input tuples), in the order of `v`, plus a new vertex (a
+    pair of floats) where an edge crosses the line. `[]` if `v` is
+    strictly right of the line; 1 or 2 points if `v` only touches it.
 Usage:
   a2 = area2(poly)  # area = abs(a2) / 2
   where = in_polygon(poly, p)  # 1 in, 0 edge, -1 out

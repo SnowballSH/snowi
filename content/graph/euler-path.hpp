@@ -9,6 +9,21 @@
  *   or undirected; vertices 0-indexed. Self-loops and parallel
  *   edges are fine; isolated vertices are ignored.
  * Time: $O(n + m)$, iterative.
+ * Interface:
+ *   `euler_path(n, edges, directed, src)` returns two `vi`s as a pair
+ *     `{vs, es}`, both empty if no walk from `src` uses every edge
+ *     exactly once. Edge `e` is `edges[e] = {u, v}` on vertices `0..n-1`:
+ *     one-way `u -> v` if `directed` is true, usable in either direction if
+ *     false.
+ *   `vs` holds the $m + 1$ vertices of the walk in order, with `vs[0] ==
+ *     src`. The walk is a circuit iff `vs.back() == src`.
+ *   `es` holds the $m$ edge ids in the order they are used; the walk goes
+ *     from `vs[i]` to `vs[i + 1]` along edge `es[i]`. With no edges the
+ *     result is `vs = {src}` and empty `es`.
+ *   `src` must be chosen by the caller. Undirected: a vertex of odd degree if
+ *     there is one, else any vertex with an edge. Directed: the vertex with
+ *     out-degree = in-degree + 1 if there is one, else any vertex with an
+ *     edge.
  * Usage:
  *   auto [vs, es] = euler_path(n, edges, directed, src);
  *   if (vs.empty()) ... // impossible from src

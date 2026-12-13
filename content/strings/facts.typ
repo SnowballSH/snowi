@@ -1,6 +1,24 @@
 #import "/typst/notes.typ": *
 
 === Borders and periods
+#full[
+  #import "/typst/fig.typ": *
+  #let w = 18pt
+  #let s = ("a", "b", "a", "a", "b", "a", "a", "b").map(c => raw(c))
+  #let same = ("3": tint, "4": tint, "5": tint, "6": tint, "7": tint)
+  #let head = ("0": tint, "1": tint, "2": tint, "3": tint, "4": tint)
+  #canvas(
+    216pt,
+    66pt,
+    cells(9pt, 8pt, s, w: w, marks: same),
+    cells(9pt + 3 * w, 20pt, s, w: w, index: false, marks: head),
+    span(10pt, 8pt + 3 * w, 36pt, [$p = 3$]),
+    place(dx: 0pt, dy: 50pt, box(width: 216pt, align(center)[
+      A border of length $b$ is a period $p = n - b$: `s` matches itself
+      shifted by $p$. Here $n = 8$, $b = 5$.
+    ])),
+  )
+]
 #fact[Powers][`s` is a power iff its smallest period
   $p < n$ divides $n$ ("abaab" has period 3 but is not a power).
   Rotation by $k$ leaves `s` unchanged exactly when `s` repeats
@@ -30,6 +48,31 @@
   `pi[a - 1]` and `pi[b - 1]`. While matching a text, the
   prefixes of `s` ending at the current position are the current
   state and its ancestors.]
+#full[
+  #import "/typst/fig.typ": *
+  #let p = (
+    (30pt, 28pt),
+    (70pt, 15pt),
+    (70pt, 43pt),
+    (110pt, 7pt),
+    (110pt, 23pt),
+    (110pt, 43pt),
+    (150pt, 7pt),
+    (150pt, 23pt),
+    (150pt, 43pt),
+  )
+  #let par = (0, 0, 0, 1, 1, 2, 3, 4, 5)
+  #canvas(
+    216pt,
+    70pt,
+    ..range(1, 9).map(v => edge(p.at(v), p.at(par.at(v)))),
+    ..range(9).map(v => node(..p.at(v), str(v), fill: if v in (0, 2, 5, 8) { tint } else { white })),
+    place(dx: 0pt, dy: 54pt, box(width: 216pt, align(center)[
+      `s = abaabaab`, `pi = {0, 0, 1, 1, 2, 3, 4, 5}`, root 0 on the left.
+      Grey: the whole string (8) and its borders 5, 2, 0.
+    ])),
+  )
+]
 
 === Palindromes
 #fact[Count][With repeats: the sum of $floor((p + 1)\/2)$ over

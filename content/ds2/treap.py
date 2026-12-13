@@ -9,6 +9,36 @@ Precondition: 0-indexed positions, half-open ranges `[l, r)`,
 Time: $O(log n)$ expected per operation, no recursion. At
   $n = 10^5$: $10^5$ inserts 0.6 s, $10^5$ reversals 1.5 s,
   $10^5$ range sums 0.4 s.
+Interface:
+  `Treap()` is an empty sequence of numbers. A tree is named by the
+    int id of its root node, and id 0 is the empty sequence.
+    `tr.root` names the whole sequence; the methods without a tree
+    argument work on it. Below, `n = tr.size()` is its length.
+  `tr.insert(i, v)` puts `v` at position `i`, `0 <= i <= n`. The
+    elements that were at positions `>= i` move one to the right;
+    `insert(n, v)` appends.
+  `tr.erase(i)` removes the element at position `i`, `0 <= i < n`;
+    the later elements move one to the left.
+  `tr.get(i)` returns the element at position `i`, `0 <= i < n`.
+  `tr.reverse(l, r)` reverses the order of the elements at positions
+    `[l, r)`, `0 <= l <= r <= n`.
+  `tr.prefix(k)` returns the sum of the first `k` elements: 0 for
+    `k <= 0` and the total for `k >= n`.
+  `tr.query(l, r)` returns the sum of the elements at positions
+    `[l, r)` as `prefix(r) - prefix(l)`, so it needs `l <= r`.
+  `tr.to_list()` returns all elements as a list, first to last.
+  `tr.split(x, k)` cuts tree `x` and returns `(a, b)`: `a` holds its
+    first `k` elements and `b` all the others, both in their old
+    order. `a = 0` when `k <= 0`, and `b = 0` when `k` is at least
+    the length. Tree `x` no longer exists afterwards. After
+    splitting `tr.root`, set `tr.root` again before any other
+    call.
+  `tr.merge(a, b)` returns the tree of `a`'s elements followed by
+    `b`'s. `a` and `b` no longer exist afterwards; they must be two
+    different trees (or 0), not the same id twice.
+  `tr.cnt[x]` and `tr.sm[x]` are the length and the sum of a tree
+    with root `x`. `tr.val[x]` is the element stored in that one
+    node, not the first element.
 Usage:
   tr = Treap()
   tr.insert(i, v); x = tr.get(i); tr.erase(i)
@@ -32,7 +62,9 @@ Example:
   >>> tr.query(1, 4), tr.prefix(2), tr.get(2), tr.size()
   (15, 7, 10, 5)
   >>> a, bc = tr.split(tr.root, 1)  # cut [1, 3), paste at the end
-  >>> b, c = tr.split(bc, 2)
+  >>> b, c = tr.split(bc, 2)  # a = [4], b = [3, 10], c = [2, 5]
+  >>> tr.cnt[b], tr.sm[b]
+  (2, 13)
   >>> tr.root = tr.merge(tr.merge(a, c), b); tr.to_list()
   [4, 2, 5, 3, 10]
 Notes: Think of it when a sequence is edited in the middle: block

@@ -3,6 +3,12 @@ Title: Z-function
 Description: `z[i]` is the length of the longest common prefix of
   `s` and its suffix `s[i, n)`. By convention `z[0] = n`.
 Time: $O(n)$. PyPy: about 0.1 s for $n = 10^6$.
+Interface:
+  `z_function(s)` takes a `str`, `bytes` or list and returns the list
+    `z` of `len(s)` ints. `z[i]` is the largest `k` with
+    `s[:k] == s[i : i + k]`, so `0 <= z[i] <= n - i`; the two pieces
+    may overlap. `z[0] = n` (some libraries store 0 there). An empty
+    `s` gives `[]`.
 Usage:
   z = z_function(s)
   # pat occurs at i in s iff zt[m + 1 + i] == m, m = len(pat):

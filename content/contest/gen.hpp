@@ -11,6 +11,43 @@
  *   true)`: `hi - lo + 1 >= n`. `graph`, `dag`: `m <= n(n-1)/2`,
  *   and `m >= n - 1` if connected.
  * Time: $O((n + m) log n)$.
+ * Interface:
+ *   `Gen g(seed)` seeds the generator with an `ll`. The same seed and
+ *     the same calls give the same output.
+ *   `ll g.rnd(lo, hi)` is uniform in `[lo, hi]`, both ends included,
+ *     for any `ll` values `lo <= hi`.
+ *   `vector<ll> g.array(n, lo, hi, distinct = false)` returns `n` values
+ *     in `[lo, hi]`, both ends included. With `distinct` they are `n`
+ *     different values in random order.
+ *   `vi g.perm(n)` is a random permutation of `0..n-1`; add 1 when
+ *     printing a 1-indexed one.
+ *   `string g.str(n, alphabet = "ab")` returns `n` characters, each a
+ *     uniformly random character of `alphabet`.
+ *   `vector<pii> g.tree(n, shape = UNIFORM)` returns the `n - 1` edges
+ *     `{u, v}` of a tree on vertices `0..n-1` (none for `n = 1`), each
+ *     edge once with its ends in either order.
+ *   `vector<pii> g.graph(n, m, connected = true, shape = UNIFORM)`
+ *     returns exactly `m` edges of an undirected graph on `0..n-1`
+ *     without loops or repeated edges, each edge once with its ends in
+ *     either order. If `connected`, the graph is connected: it is
+ *     `tree(n, shape)` plus `m - n + 1` random other edges. If not, it
+ *     is a random set of `m` pairs and may be disconnected.
+ *   `vector<pii> g.dag(n, m)` returns `m` directed edges `{u, v}`, from
+ *     `u` to `v`, with no directed cycle and at most one edge between
+ *     two vertices. The DAG may be disconnected.
+ *   `vector<pii> g.mix(e, n, acyclic = false)` returns a copy of the
+ *     edge list `e` on `0..n-1` with the vertices renamed by a random
+ *     permutation, the ends of each edge swapped with probability
+ *     $1\/2$ and the edges shuffled; `e` itself is not changed. With
+ *     `acyclic`, every edge instead points from its smaller old label
+ *     to its larger one, so the result has no directed cycle.
+ *   `Gen::UNIFORM`, `PARENT`, `PATH`, `STAR`, `CATERPILLAR` are the
+ *     values of `shape` (figure). `UNIFORM`: all $n^(n-2)$ labelled
+ *     trees are equally likely. `CATERPILLAR`: the path has a random
+ *     number of vertices in `[1, n]`, and every other vertex is a leaf
+ *     on a random path vertex. `PARENT`: before the final `mix`, vertex
+ *     `i > 0` is joined to a random `j < i`. The labels of every shape
+ *     are random in the end.
  * Usage:
  *   int main(int argc, char** argv) {
  *     Gen g(argc > 1 ? atoll(argv[1]) : 1);

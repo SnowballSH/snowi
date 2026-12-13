@@ -5,6 +5,11 @@ Precondition: `p` prime.
 Time: One `factor(p - 1)` plus $O(g log p)$ per prime factor; the
   smallest root is at most 113 for $p < 10^8$. PyPy: about 2 ms for
   a random $p < 2^63$.
+Interface:
+  `primitive_root(p)` returns the smallest $g >= 1$ whose powers
+    $g^0, g^1, dots, g^(p - 2)$ modulo `p` are all of $1, dots, p - 1$,
+    each once: `g` has order $p - 1$. `p` must be prime; `p = 2` gives
+    1. Nothing is checked: a composite `p` gives a meaningless result.
 Usage:
   g = primitive_root(998244353)  # 3
 Uses: numtheory/factor

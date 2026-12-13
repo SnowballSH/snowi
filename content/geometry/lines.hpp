@@ -16,9 +16,32 @@
  *   need floating `T`; `P<long double>` keeps those cases exact for
  *   such integer input (it holds integers below $2^64$).
  * Time: $O(1)$.
+ * Interface:
+ *   `side_of(s, e, p)` returns the sign of `s.cross(e, p)`: 1 if `p` is
+ *     left of the line directed from `s` to `e`, -1 if right of it, 0
+ *     if anywhere on the infinite line.
+ *   `on_segment(s, e, p)` is true iff `p` lies on the segment from `s`
+ *     to `e`, ends included. `s == e` (a single point) is allowed.
+ *   `line_inter(s1, e1, s2, e2)` intersects the infinite lines through
+ *     `s1, e1` and through `s2, e2`. Returns `{1, x}` if they meet in
+ *     the one point `x`, `{0, (0, 0)}` if they are parallel and
+ *     distinct, `{-1, (0, 0)}` if they are the same line.
+ *   `seg_inter(a, b, c, d)` returns the points shared by the closed
+ *     segments `ab` and `cd`: `{}` if none; one point if they cross or
+ *     touch; if they overlap along a segment, its two ends, the smaller
+ *     first (by `x`, then `y`). Segments may be single points.
+ *   `line_dist(a, b, p)` returns `a.cross(b, p) / |b - a|`: the distance
+ *     from `p` to the infinite line, positive if `p` is left of
+ *     `a -> b` and negative if right. Floating even for `P<ll>`.
+ *   `seg_dist(a, b, p)` returns the distance ($>= 0$) from `p` to the
+ *     nearest point of segment `ab`. `a == b` is allowed.
+ *   `line_proj(a, b, p)` returns the point of the infinite line `ab`
+ *     nearest to `p` (the foot of the perpendicular).
+ *     `line_proj(a, b, p, true)` returns the mirror image of `p` across
+ *     the line.
  * Usage:
  *   int s = side_of(a, b, p); bool on = on_segment(a, b, p);
- *   auto [kind, x] = line_inter(a, b, c, d);
+ *   auto [kind, x] = line_inter(a, b, c, d); // x iff kind == 1
  *   vector<P<double>> v = seg_inter(a, b, c, d); // sz(v) <= 2
  *   double d1 = seg_dist(a, b, p), d2 = line_dist(a, b, p);
  *   P<double> q = line_proj(a, b, p), r = line_proj(a, b, p, 1);

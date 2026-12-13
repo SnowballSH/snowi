@@ -9,8 +9,17 @@ Precondition: `adj[u]` lists the heads of the edges leaving `u`;
   vertices 0-indexed. Self-loops and parallel edges are fine.
 Time: $O((n + m) log n)$, no recursion; PyPy needs about 1 s for
   $n = 2 dot 10^5$, $m = 6 dot 10^5$.
+Interface:
+  `dominator_tree(adj, s)` returns `idom`, a list of $n$ entries. `adj[u]`
+    lists the `v` of the edges `u -> v`, vertices `0..n-1`; `s` is the start
+    vertex. `adj` is not changed.
+  `idom[v]`, for `v != s` reachable from `s`, is the last vertex other than
+    `v` that every path from `s` to `v` passes. `idom[s]` is `s`, and
+    `idom[v]` is -1 if `s` does not reach `v`.
+  `v, idom[v], idom[idom[v]], ..., s` are exactly the vertices that lie on
+    every path from `s` to `v`, listed from `v` back to `s`.
 Usage:
-  idom = dominator_tree(adj, s)
+  idom = dominator_tree(adj, s)  # -1: s cannot reach v
 Tweak: Paths into a sink `t` instead (post-dominators): run it on
   the reversed graph from `t`. A DAG needs no code: in topological
   order, `idom[v]` is the LCA of the predecessors of `v` that are

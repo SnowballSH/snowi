@@ -77,6 +77,18 @@ for r in range(n + 1):
     last[a[r]] = r
     fw.add(r, 1)",
 )
+#import "/typst/fig.typ": *
+#canvas(
+  220pt,
+  52pt,
+  tag(68pt, 13pt, [`a`]),
+  cells(78pt, 8pt, ([3], [1], [3], [2], [1]), marks: ("2": tint, "3": tint, "4": tint)),
+  span(91pt, 143pt, 23pt, [`[1, 5)`: 3 marks]),
+  place(dx: 0pt, dy: 34pt, box(width: 220pt, align(center)[
+    After `r = 5` the marks (shaded) are the last 3, 2 and 1: `a[1, 5)` has 3
+    distinct values.
+  ])),
+)
 #fact[Reverse time][Only deletions (cut edges, remove vertices,
   block cells): apply all of them, then walk backwards so that
   each deletion becomes an insertion into a DSU or a growing set,
@@ -160,6 +172,26 @@ for r in range(n + 1):
   prefix of `[m, hi)`. Each level extends $O(n)$ tables by one
   element: $O(n log n)$ extensions plus one combination per
   query.]
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  220pt,
+  56pt,
+  cells(
+    45pt,
+    8pt,
+    range(10).map(i => []),
+    marks: ("2": tint, "3": tint, "4": tint, "5": tint, "6": tint, "7": tint),
+  ),
+  edge((110pt, 5pt), (110pt, 21pt), stroke: 1.2pt + ink),
+  span(71pt, 109pt, 24pt, [suffix `[l, m)`]),
+  span(111pt, 149pt, 24pt, [prefix `[m, r)`]),
+  place(dx: 0pt, dy: 36pt, box(width: 220pt, align(center)[
+    `[lo, hi) = [0, 10)`, `m = 5`: the query `[2, 8)` joins the table of
+    `[2, 5)`, grown leftwards from `m`, with that of `[5, 8)`, grown rightwards.
+  ])),
+)
+]
 #fact[Requests per segment-tree node][A range query splits into
   $O(log n)$ canonical nodes; when a node's part of the answer
   depends on values from the query (the maximum left of the node),

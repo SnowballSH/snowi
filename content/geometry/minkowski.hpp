@@ -9,8 +9,16 @@
  *   with at most $n + m$ vertices. Exact for `P<ll>` with
  *   $|x|, |y| <= 10^9$; the sum's coordinates reach $2 dot 10^9$.
  * Time: $O(n + m)$.
+ * Interface:
+ *   `minkowski(a, b)` returns the polygon of all sums `p + q` with `p`
+ *     in polygon `a` and `q` in polygon `b` (insides included). Each of
+ *     `a`, `b` lists the corners of a convex polygon counter-clockwise,
+ *     starting anywhere, first not repeated; a single point or the two
+ *     ends of a segment also work. The result has the same form and
+ *     starts at its smallest corner (by `x`, then `y`): no repeated
+ *     point, no three collinear. `a` and `b` are not changed.
  * Usage:
- *   vector<P<ll>> s = minkowski(a, b);
+ *   vector<P<ll>> s = minkowski(a, b); // counter-clockwise
  * Tweak: $A - B$: negate the points of `b` first (`p * -1`, a half
  *   turn keeps the order counter-clockwise). Sum of $k$ polygons:
  *   sum them in pairs, or merge all edges by angle at once.

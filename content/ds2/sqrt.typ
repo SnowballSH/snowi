@@ -21,6 +21,17 @@ time) are in _Offline techniques_.
   also tabulate its effect for each of the $O(B^2)$ contiguous
   ranges of its own elements or operations, when a query always
   uses such a range.]
+#import "/typst/fig.typ": *
+#canvas(
+  224pt,
+  47pt,
+  cells(8pt, 10pt, range(12).map(i => []), w: 16pt, marks: ("4": tint, "5": tint, "6": tint, "7": tint)),
+  ..(4, 8).map(i => edge((8pt + i * 16pt, 6pt), (8pt + i * 16pt, 24pt), stroke: 1.2pt + ink)),
+  span(41pt, 71pt, 27pt, [one by one]),
+  span(73pt, 135pt, 27pt, [whole block: tag]),
+  span(137pt, 183pt, 27pt, [one by one]),
+  tag(112pt, 40pt, width: 224pt, [$n = 12$, $B = 4$, an operation on positions 2 to 10: blocks 0 and 2 are rebuilt.]),
+)
 ]
 #fact[Sorted blocks][Range add and "count values `>= x` in
   `[l, r)`": each block keeps a sorted copy and an add tag; a whole
@@ -96,14 +107,25 @@ for i, x in enumerate(a):
   them (sums, the longest gap) in $O(log n)$. Prefix minima use
   "next smaller"; cyclic arrays use the doubled array; tree paths:
   Records in _Tree techniques_.]
+#import "/typst/fig.typ": *
+#canvas(
+  224pt,
+  52pt,
+  tag(52pt, 15pt, [`a`]),
+  cells(64pt, 10pt, ([3], [1], [4], [1], [5], [2]), w: 16pt, marks: ("0": tint, "2": tint, "4": tint)),
+  tag(52pt, 29pt, [`nxt`]),
+  cells(64pt, 24pt, ([2], [2], [4], [4], [6], [6]), w: 16pt, index: false),
+  tag(112pt, 38pt, width: 224pt, [From `s = 0` the chain is 0, `nxt[0]` = 2, `nxt[2]` = 4, then 6 = `n`:]),
+  tag(112pt, 46pt, width: 224pt, [the prefix maxima 3, 4, 5 of the whole array (shaded).]),
+)
 ]
-#fact[Two smallest][In a permutation, let $a$ and $b$ hold the
-  smallest and second smallest values of `[l, r]`. Then $a$ is
+#fact[Two smallest][In a permutation `p`, let positions $a$, $b$
+  hold the smallest and second smallest values of `[l, r]`. $a$ is
   the nearest position left or right of $b$ with a value below
   $p_b$, so at most $2 n$ pairs $(a, b)$ occur. With $L$ and $R$
   the nearest positions outside $[min(a, b), max(a, b)]$ with
-  values below $p_b$, exactly $(min(a, b) - L)(R - max(a, b))$
-  intervals have this pair.]
+  values below $p_b$ (else $-1$, $n$),
+  $(min(a, b) - L)(R - max(a, b))$ intervals have this pair.]
 #fact[Queue of any monoid][For gcd, matrix products or other
   folds without a deque trick, use two stacks. Push onto the back
   stack, which keeps the fold of all its elements. Pop from the
@@ -114,6 +136,21 @@ for i, x in enumerate(a):
   operation. With two pointers this finds, for every `l`, the
   largest `r` whose fold still satisfies a monotone condition.]
 #full[
+#import "/typst/fig.typ": *
+#canvas(
+  224pt,
+  55pt,
+  cells(40pt, 10pt, ([$x_0$], [$x_1$], [$x_2$], [$x_3$], [$x_4$], [$x_5$]), w: 24pt, marks: ("0": tint, "1": tint, "2": tint)),
+  edge((112pt, 6pt), (112pt, 24pt), stroke: 1.2pt + ink),
+  tag(22pt, 15pt, [pop]),
+  arrow((38pt, 15pt), (30pt, 15pt)),
+  tag(204pt, 15pt, [push]),
+  arrow((196pt, 15pt), (186pt, 15pt)),
+  span(41pt, 111pt, 27pt, [front stack, top $x_0$]),
+  span(113pt, 183pt, 27pt, [back stack, top $x_5$]),
+  tag(112pt, 40pt, width: 224pt, [The front entry of $x_i$ stores `op(`$x_i, ..., x_2$`)`; the back stack keeps]),
+  tag(112pt, 48pt, width: 224pt, [one fold `op(`$x_3, x_4, x_5$`)`. Window: `op(`front top, back fold`)`.]),
+)
 #fact[Sliding window minimum][A deque of indices with increasing
   values: pop the back while it is not smaller than the new value,
   pop the front once it leaves the window. $O(n)$ for all windows;
@@ -172,7 +209,7 @@ for x, c in b.items():  # sets: a |= b
 ]
 #fact[Shorter side][For each `s`, the subarrays where `a[s]` is
   the maximum are `l` in `(L_s, s]`, `r` in `[s, R_s)`.
-  Enumerating only the shorter of the two sides for every `s` costs
+  Enumerating only the shorter side for every `s` costs
   $O(n log n)$ in total (small to large on the Cartesian tree):
   one counting query per enumerated end.]
 
@@ -211,7 +248,7 @@ for x, c in b.items():  # sets: a |= b
 ]
 
 === Bitsets and their costs
-#fact[Word parallelism][One shift-or of $10^6$ bits takes about
+#fact[Word parallelism][One shift-or of $10^6$ bits takes
   #cpp[0.05 ms (`bitset`)]#py[0.2 ms (a big int)].#full[ DAG
   reachability: OR the successors' sets in reverse topological
   order, $O(n m / 64)$. Typical uses: subset sums (_DP

@@ -1,18 +1,38 @@
 """
 Title: Rerooting
-Description: A tree DP for every root at once. Rooted anywhere, the
-  value of the subtree of `v` is `fin(acc, v)`, where `acc` merges
-  `lift(x, c, v)` over the children `c` of `v` (`x` is the value of
-  the subtree of `c`), starting from `e`. `dp[v]` is the value of
-  the whole tree rooted at `v`. The values on directed edges come
-  too: with `par` from root 0 and `p = par[v]`, `dn[v]` is
-  `lift(x, v, p)` for `v`'s side of the edge and `up[v]` is
-  `lift(y, p, v)` for `p`'s side (`e` at vertex 0).
+Description: A tree DP for every root at once. For any root, the
+  value of `v`'s subtree is `fin(acc, v)`, where `acc` merges
+  `lift(x, c, v)` over the children `c` of `v` (`x`: the value of
+  `c`'s subtree) from `e`. `dp[v]` is the value of
+  the whole tree rooted at `v`. With `p = par[v]` from root 0,
+  `dn[v]` is `v`'s side of edge `v`-`p` lifted into `p` and
+  `up[v]` is `p`'s side lifted into `v`; both are `e` at vertex 0.
 Precondition: `adj` holds both directions of the $n - 1$ edges of
   a tree on vertices `0..n-1`, $n >= 1$. `merge` is associative
   and commutative with identity `e`; it needs no inverse.
 Time: $O(n)$ calls of `merge`, `lift` and `fin`; iterative. PyPy,
   $n = 2 dot 10^5$: about 0.3 s with int values, 0.5 s with tuples.
+Interface:
+  `rr = Reroot(adj, e, merge, lift, fin)` runs the whole DP; read the
+    results from the four arrays below. `e` is the value of "no children
+    yet".
+  `merge(a, b)` combines what two neighbours contribute to the same
+    vertex. Associative and commutative, `merge(e, a) = a`.
+  `lift(x, u, v)` crosses the edge from `u` to `v`: `x` is the finished
+    value of the part of the tree on `u`'s side, and the result is what
+    that part contributes to `v` (a depth grows by 1, an edge weight is
+    added). Called once per directed edge.
+  `fin(acc, v)` adds the vertex itself: `acc` is the merge of everything
+    lifted into `v`, and the result is the finished value of `v` with
+    those parts hanging below it (count `v`, add its weight).
+  `rr.dp[v]` is `fin(acc, v)` with `acc` merged over all neighbours `u`
+    of `v` of `lift(`value of `u`'s side`, u, v)`.
+  `rr.par[v]` is the parent of `v` in the tree rooted at 0, and -1 for
+    vertex 0.
+  `rr.dn[v]` is `lift(x, v, p)` with `p = par[v]` and `x` the value of
+    `v`'s subtree in the tree rooted at 0.
+  `rr.up[v]` is `lift(y, p, v)`, where `y` is the value of the rest of
+    the tree (everything outside `v`'s subtree) rooted at `p`.
 Usage:
   # eccentricity: the largest distance from each vertex
   rr = Reroot(adj, 0, max, lambda x, u, v: x + 1,

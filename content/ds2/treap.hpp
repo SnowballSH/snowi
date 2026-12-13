@@ -1,13 +1,47 @@
 /**
  * Title: Implicit treap
- * Description: A sequence with insert and erase at any position,
- *   range reverse, range sum and access by index. `split(x, k)`
- *   returns the first `k` elements and the rest; `merge(a, b)`
- *   concatenates. Node 0 is the empty tree.
- * Precondition: 0-indexed positions, half-open ranges `[l, r)`,
+ * Description: A sequence of `ll` with insert and erase at any
+ *   position, range reverse, range sum and access by index.
+ *   `split(x, k)` returns the first `k` elements and the rest;
+ *   `merge(a, b)` concatenates. Node 0 is the empty tree.
+ * Precondition: 0-indexed, half-open ranges `[l, r)`,
  *   `0 <= i <= size()` for `insert`, `i < size()` otherwise.
  * Time: $O(log n)$ expected per operation. Recursion depth is the
- *   tree height, $O(log n)$ expected (about 60 for $n = 10^6$).
+ *   tree height, $O(log n)$ expected (about 50 for $n = 10^6$).
+ * Interface:
+ *   `Treap tr` is an empty sequence. A tree is named by the `int` id
+ *     of its root node, and id 0 is the empty sequence. `tr.root`
+ *     names the whole sequence; the methods without a tree argument
+ *     work on it. Below, `n = tr.size()` is its length.
+ *   `tr.insert(i, v)` puts `v` at position `i`, `0 <= i <= n`. The
+ *     elements that were at positions `>= i` move one to the right;
+ *     `insert(n, v)` appends.
+ *   `tr.erase(i)` removes the element at position `i`, `0 <= i < n`;
+ *     the later elements move one to the left.
+ *   `tr.get(i)` returns the element at position `i`, `0 <= i < n`.
+ *   `tr.reverse(l, r)` reverses the order of the elements at positions
+ *     `[l, r)`. All ranges need `0 <= l <= r <= n`.
+ *   `tr.query(l, r)` returns the sum of the elements at positions
+ *     `[l, r)`, and 0 when `l == r`.
+ *   `tr.split(x, k)` cuts tree `x` and returns `{a, b}`: `a` holds its
+ *     first `k` elements and `b` all the others, both in their old
+ *     order. `a = 0` when `k <= 0`, and `b = 0` when `k` is at least
+ *     the length. Tree `x` no longer exists afterwards. After
+ *     splitting `tr.root`, set `tr.root` again before any other
+ *     call.
+ *   `tr.merge(a, b)` returns the tree of `a`'s elements followed by
+ *     `b`'s. `a` and `b` no longer exist afterwards; they must be
+ *     two different trees (or 0), not the same id twice.
+ *   `tr.on(l, r, f)` calls `f(b)` once with `int& b`, a tree that
+ *     holds exactly the positions `[l, r)` (0 if `l == r`), and then
+ *     puts `b` back in the same place. `f` can read `tr.t[b].sum`
+ *     and `tr.t[b].cnt`, toggle a lazy tag on `b`, or assign `b`
+ *     another tree, which then replaces the range.
+ *   `tr.collect(x, out)` appends the elements of tree `x` to
+ *     `vector<ll> out`, first to last. Use `tr.root` for everything.
+ *   `tr.t[x]` is node `x`. For the root of a tree, `.cnt` is the
+ *     length and `.sum` the sum of the whole tree; `.val` is the
+ *     element stored in that one node, not the first element.
  * Usage:
  *   Treap tr;
  *   tr.insert(i, v); ll x = tr.get(i); tr.erase(i);
@@ -25,12 +59,15 @@
  *   for (ll v : {1, 2, 3, 4, 5}) tr.insert(tr.size(), v);
  *   // Cut [l, r) and paste it before index p of the rest.
  *   int l = 1, r = 3, p = 2;
- *   auto [a, bc] = tr.split(tr.root, l);
- *   auto [b, c] = tr.split(bc, r - l);
- *   auto [x, y] = tr.split(tr.merge(a, c), p);
+ *   auto [a, bc] = tr.split(tr.root, l);     // {1}, {2,3,4,5}
+ *   auto [b, c] = tr.split(bc, r - l);       // {2,3}, {4,5}
+ *   auto [x, y] = tr.split(tr.merge(a, c), p); // {1,4}, {5}
  *   tr.root = tr.merge(tr.merge(x, b), y);
  *   vector<ll> out;
  *   tr.collect(tr.root, out); // {1, 4, 2, 3, 5}
+ *   ll s = 0; // on: read the sum of [0, 2), then erase [1, 3)
+ *   tr.on(0, 2, [&](int& sub) { s = tr.t[sub].sum; }); // 5
+ *   tr.on(1, 3, [](int& sub) { sub = 0; }); // {1, 3, 5}
  * Notes: Think of it when a sequence is edited in the middle:
  *   block moves, reversals, "insert after the k-th", rope-like
  *   strings. `on(l, r, f)` splits out `[l, r)`, lets `f` read or

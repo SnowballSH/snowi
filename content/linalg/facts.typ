@@ -41,6 +41,33 @@ matrix can have different ranks over $FF_2$ and over $RR$.
   known only up to sign (unsigned areas that are linear in the
   unknowns): try every sign pattern, keep the smallest residual.
 ]
+#full[
+#import "/typst/fig.typ": *
+#let blk(x, y, body, fill: white) = {
+  place(dx: x, dy: y, rect(width: 30pt, height: 11pt, fill: fill, stroke: 0.5pt + ink))
+  tag(x + 15pt, y + 5.5pt, body)
+}
+#canvas(
+  220pt,
+  56pt,
+  blk(24pt, 3pt, [$U$]),
+  blk(54pt, 3pt, [$U$]),
+  blk(24pt, 14pt, [$W$]),
+  blk(54pt, 14pt, [0]),
+  arrow((92pt, 14pt), (126pt, 14pt)),
+  tag(109pt, 8pt, [eliminate]),
+  blk(134pt, 3pt, [echelon]),
+  blk(164pt, 3pt, [$*$]),
+  blk(134pt, 14pt, [0]),
+  blk(164pt, 14pt, [$U inter W$], fill: tint),
+  blk(134pt, 25pt, [0]),
+  blk(164pt, 25pt, [0]),
+  place(dx: 0pt, dy: 39pt, box(width: 220pt, align(center)[
+    Zassenhaus: the rows that become 0 in the left half hold a basis
+    of $U inter W$ in the right half.
+  ])),
+)
+]
 #fact[Tridiagonal][$a_i x_(i - 1) + b_i x_i + c_i x_(i + 1) = d_i$
   in $O(n)$ (Thomas): forwards
   $c'_i = c_i \/ (b_i - a_i c'_(i - 1))$ and

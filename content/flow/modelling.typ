@@ -48,6 +48,21 @@
   forces $v$ there too". Make it larger than every finite cut.
 - "Each item usable $k$ times", "at most $k$ per group": a
   capacity-$k$ edge, through a group vertex if needed.
+#import "/typst/fig.typ": *
+#canvas(
+  200pt,
+  30pt,
+  arrow((14pt, 4pt), (50pt, 13pt), gap: 7.5pt),
+  arrow((14pt, 22pt), (50pt, 13pt), gap: 7.5pt),
+  arrow((50pt, 13pt), (110pt, 13pt), gap: 8.5pt),
+  arrow((110pt, 13pt), (146pt, 4pt)),
+  arrow((110pt, 13pt), (146pt, 22pt)),
+  node(50pt, 13pt, [$v_"in"$], r: 7.5pt),
+  node(110pt, 13pt, [$v_"out"$], r: 8.5pt),
+  tag(80pt, 7pt, [$c$]),
+  tag(80pt, 26pt, [vertex $v$ with capacity $c$], fill: soft, width: 120pt),
+  tag(176pt, 13pt, [edges keep their own capacities], fill: soft, width: 56pt),
+)
 ]
 - Huge counts of few kinds: one vertex per kind with summed
   capacities; binary search an answer $K$ outside the flow.
@@ -60,6 +75,41 @@
   $a -> b + 1$ with capacity 1. A unit of flow is one machine's
   sequence of disjoint jobs; with cost $-w$ per job and $k$ units,
   the heaviest job set covering each point at most $k$ times.
+#full[
+  #import "/typst/fig.typ": *
+  #let g = 5.5pt
+  #canvas(
+    220pt,
+    50pt,
+    arrow((20pt, 30pt), (60pt, 30pt), gap: g),
+    arrow((60pt, 30pt), (100pt, 30pt), gap: g),
+    arrow((100pt, 30pt), (140pt, 30pt), gap: g),
+    arrow((140pt, 30pt), (180pt, 30pt), gap: g),
+    edge((20pt, 30pt), (28pt, 12pt)),
+    edge((28pt, 12pt), (92pt, 12pt)),
+    arrow((92pt, 12pt), (100pt, 30pt), gap: g),
+    edge((100pt, 30pt), (108pt, 12pt)),
+    edge((108pt, 12pt), (132pt, 12pt)),
+    arrow((132pt, 12pt), (140pt, 30pt), gap: g),
+    edge((60pt, 30pt), (68pt, 46pt)),
+    edge((68pt, 46pt), (172pt, 46pt)),
+    arrow((172pt, 46pt), (180pt, 30pt), gap: g),
+    node(20pt, 30pt, [0]),
+    node(60pt, 30pt, [1]),
+    node(100pt, 30pt, [2]),
+    node(140pt, 30pt, [3]),
+    node(180pt, 30pt, [4]),
+    tag(40pt, 25pt, [$k$], fill: soft),
+    tag(80pt, 25pt, [$k$], fill: soft),
+    tag(120pt, 25pt, [$k$], fill: soft),
+    tag(160pt, 35pt, [$k$], fill: soft),
+    tag(60pt, 7pt, [job $[0, 1]$]),
+    tag(120pt, 7pt, [job $[2, 2]$]),
+    tag(120pt, 41pt, [job $[1, 3]$]),
+    tag(194pt, 6pt, [job arcs: cap 1,], fill: soft, width: 52pt),
+    tag(194pt, 14pt, [cost $-w$], fill: soft, width: 52pt),
+  )
+]
 
 === Lower bounds
 Edge $u -> v$ must carry between $l$ and $c$: add it with capacity
@@ -73,6 +123,34 @@ it, then zero both capacities of `ts`. For the largest value add
 `max_flow(s, t)` to it; for the smallest subtract
 `max_flow(t, s)`. If the solution requires nonnegative flow,
 clamp the minimum to zero. An edge carries $l$ plus its flow.
+#full[
+  #import "/typst/fig.typ": *
+  #let g = 5.5pt
+  #canvas(
+    226pt,
+    62pt,
+    arrow((14pt, 30pt), (64pt, 30pt), gap: g),
+    node(14pt, 30pt, [$u$]),
+    node(64pt, 30pt, [$v$]),
+    tag(39pt, 24pt, [$[l, c]$]),
+    tag(39pt, 44pt, [must carry $l..c$], fill: soft),
+    tag(88pt, 30pt, [becomes], fill: soft),
+    arrow((124pt, 30pt), (184pt, 30pt), gap: g),
+    arrow((184pt, 8pt), (184pt, 30pt), gap: g),
+    arrow((124pt, 30pt), (124pt, 52pt), gap: g),
+    node(124pt, 30pt, [$u$]),
+    node(184pt, 30pt, [$v$]),
+    square-node(184pt, 8pt, [$S$]),
+    square-node(124pt, 52pt, [$T$]),
+    tag(154pt, 24pt, [$c - l$]),
+    tag(190pt, 19pt, [$l$]),
+    tag(118pt, 41pt, [$l$]),
+    tag(180pt, 46pt, [$S$ hands $v$ the $l$ units that], fill: soft, width: 100pt),
+    tag(180pt, 54pt, [$u$ gives away to $T$], fill: soft, width: 100pt),
+  )
+  The edge flows always belong to the last `max_flow` call: read
+  them after `max_flow(s, t)` for a flow of the largest value.
+]
 
 === Choices as cuts
 #fact[Project selection][Item $i$ has weight $w_i$ (profit if
@@ -90,6 +168,28 @@ clamp the minimum to zero. An edge carries $l$ plus its flow.
   $u -> v$ with $p$ (both directions for a penalty whenever the
   labels differ). To penalize equal labels on a bipartite grid,
   flip the labels of one color class first.]
+#full[
+  #import "/typst/fig.typ": *
+  #let g = 5.5pt
+  #canvas(
+    226pt,
+    58pt,
+    region(2pt, 4pt, 100pt, 40pt),
+    arrow((14pt, 24pt), (136pt, 34pt), gap: g, thickness: 1.1pt),
+    arrow((80pt, 12pt), (136pt, 34pt), gap: g, thickness: 1.1pt),
+    arrow((136pt, 34pt), (210pt, 24pt), gap: g),
+    arrow((80pt, 12pt), (210pt, 24pt), gap: g, thickness: 1.1pt),
+    node(14pt, 24pt, [$s$]),
+    node(80pt, 12pt, [$u$]),
+    node(136pt, 34pt, [$v$]),
+    node(210pt, 24pt, [$t$]),
+    tag(60pt, 33pt, [$a_v$]),
+    tag(112pt, 19pt, [$p$]),
+    tag(176pt, 34pt, [$b_v$]),
+    tag(150pt, 12pt, [$b_u$]),
+    tag(113pt, 53pt, [grey: source side, $x_u = 0$, $x_v = 1$; the cut pays $a_v + p + b_u$], fill: soft, width: 220pt),
+  )
+]
 
 #full[
 === Bipartite matching (`flow/hopcroft-karp`)
@@ -120,6 +220,46 @@ clamp the minimum to zero. An edge carries $l$ plus its flow.
 needs T2; P3 (+2) needs T3 (-3). Profits total 13. The minimum
 cut is 9: $s -> "P3"$ (2), $"T1" -> t$ (3), $"T2" -> t$ (4). Best
 total $13 - 9 = 4$, from the source side {P1, P2, T1, T2}.
+#{
+  import "/typst/fig.typ": *
+  let g = 7pt
+  let big = 7pt
+  let inf = $infinity$
+  canvas(
+    226pt,
+    92pt,
+    region(2pt, 3pt, 166pt, 56pt),
+    arrow((12pt, 44pt), (70pt, 14pt), gap: g),
+    arrow((12pt, 44pt), (70pt, 44pt), gap: g),
+    arrow((12pt, 44pt), (70pt, 76pt), gap: g, thickness: 1.1pt),
+    arrow((70pt, 14pt), (150pt, 14pt), gap: g),
+    arrow((70pt, 14pt), (150pt, 44pt), gap: g),
+    arrow((70pt, 44pt), (150pt, 44pt), gap: g),
+    arrow((70pt, 76pt), (150pt, 76pt), gap: g),
+    arrow((150pt, 14pt), (212pt, 44pt), gap: 5.5pt, thickness: 1.1pt),
+    arrow((150pt, 44pt), (212pt, 44pt), gap: 5.5pt, thickness: 1.1pt),
+    arrow((150pt, 76pt), (212pt, 44pt), gap: 5.5pt),
+    node(12pt, 44pt, [$s$]),
+    node(70pt, 14pt, [P1], r: big),
+    node(70pt, 44pt, [P2], r: big),
+    node(70pt, 76pt, [P3], r: big),
+    node(150pt, 14pt, [T1], r: big),
+    node(150pt, 44pt, [T2], r: big),
+    node(150pt, 76pt, [T3], r: big),
+    node(212pt, 44pt, [$t$]),
+    tag(36pt, 24pt, [5]),
+    tag(40pt, 39pt, [6]),
+    tag(36pt, 66pt, [2]),
+    tag(110pt, 9pt, [#inf]),
+    tag(95pt, 31pt, [#inf]),
+    tag(110pt, 49pt, [#inf]),
+    tag(110pt, 71pt, [#inf]),
+    tag(186pt, 24pt, [3]),
+    tag(184pt, 39pt, [4]),
+    tag(186pt, 66pt, [3]),
+    tag(110pt, 88pt, [grey: source side = what to take; thick: the cut, $2 + 3 + 4 = 9$], fill: soft, width: 220pt),
+  )
+}
 
 *Lower bounds.* This example finds the extremes among nonnegative
 flow values when the sum of the capacities is below $2^60$.

@@ -6,11 +6,33 @@
  *   on them.
  * Precondition: `P<ll>`; equal points are allowed (distance 0).
  * Time: $O(n log n)$.
+ * Interface:
+ *   `manhattan_mst(ps)` returns a `vector<array<ll, 3>>` of candidate
+ *     edges `{w, i, j}`: `i != j` are 0-based indices into `ps` and $w
+ *     = |x_i - x_j| + |y_i - y_j|$. The list is unsorted, may hold the
+ *     same pair more than once, and is empty for fewer than two points.
+ *     Some minimum spanning tree of the complete graph uses only these
+ *     edges. `ps` is not changed.
  * Usage:
  *   auto e = manhattan_mst(pts);
  *   sort(all(e)); // then Kruskal with a DSU
  * Tweak: Chebyshev distance $max(|Delta x|, |Delta y|)$: use the
  *   points $(x + y, x - y)$ and halve the weights.
+ * Example:
+ *   // Weight of the MST, with an inline DSU.
+ *   auto e = manhattan_mst(pts); // pts: vector<P<ll>>
+ *   sort(all(e));
+ *   vi par(sz(pts));
+ *   iota(all(par), 0);
+ *   auto find = [&](int v) {
+ *     while (par[v] != v) v = par[v] = par[par[v]];
+ *     return v;
+ *   };
+ *   ll total = 0;
+ *   for (auto [w, i, j] : e) {
+ *     int a = find(i), b = find(j);
+ *     if (a != b) par[a] = b, total += w; // tree edge i - j
+ *   }
  * Notes: Each point is joined to its nearest point in four of the
  *   eight octants, one of each opposite pair: if an MST edge leaves
  *   $p$ into octant $O$, it enters $q$ from the opposite octant, and

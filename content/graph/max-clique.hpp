@@ -6,6 +6,14 @@
  * Time: Exponential. Random graphs with edge probability 0.9:
  *   $n = 128$ in about 0.1 s, $n = 150$ (larger `B`) about 1 s.
  *   Sparser graphs are much faster.
+ * Interface:
+ *   `MaxClique::B` is `bitset<128>`, one row of the adjacency matrix: bit `v`
+ *     of `adj[u]` is 1 iff `u` and `v` are joined by an edge.
+ *   `MaxClique(adj).solve()` returns a `vi` of vertices, increasing, every
+ *     two of them joined by an edge, and as many as possible; any one such
+ *     set if there are several. `adj` is a `vector<B>` with one row per
+ *     vertex `0..n-1` and is not changed. For $n >= 1$ the result has at
+ *     least one vertex; for $n = 0$ it is empty.
  * Usage:
  *   vector<MaxClique::B> adj(n);
  *   adj[u][v] = adj[v][u] = 1;

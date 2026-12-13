@@ -6,6 +6,13 @@ Description: Minimum spanning tree of the complete graph on the
 Precondition: Integer tuples `(x, y, ...)`, $|x|, |y| <= 2^30$, at
   most $2^20$ points; equal points are allowed (distance 0).
 Time: $O(n log n)$; 1.4 s for $2 dot 10^5$ points.
+Interface:
+  `manhattan_mst(ps)` takes a list of integer points `(x, y)` (extra
+    fields are ignored) and returns `(total, tree)`. `tree` lists the $n
+    - 1$ edges `(i, j)` of one minimum spanning tree, as 0-based indices
+    into `ps`, in increasing order of weight; `total` is the sum of
+    $|x_i - x_j| + |y_i - y_j|$ over them. `(0, [])` for fewer than two
+    points. `ps` is not changed.
 Usage:
   total, tree = manhattan_mst(pts)
 Tweak: Chebyshev distance $max(|Delta x|, |Delta y|)$: use the

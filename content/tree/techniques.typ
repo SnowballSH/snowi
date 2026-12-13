@@ -2,11 +2,44 @@
 
 === Orders and paths
 #fact[Euler tour][Among the vertices of one depth sorted by `tin`,
-  the descendants of $v$ form a range.]
-#fact[Jump pointers][Over levels: store the ancestor $B$ levels
-  up (downwards: the `tin` range $B$ levels below) and split a
-  shift $t = t_1 B + t_0$ into $t_1$ big jumps and $t_0$ small
-  ones.]
+  the descendants of $v$ form a range.#full[ Keep `byd[d]`, the
+  `tin`s of the vertices at depth $d$ in increasing order. The
+  descendants of $v$ exactly $k$ levels below it are the entries of
+  `byd[depth[v] + k]` with value in `[tin[v], tin[v] + size[v])`:
+  two binary searches. `tree/hld` has all three arrays (use `pos`
+  as `tin`).]]
+#full[
+  #import "/typst/fig.typ": *
+  #let p = (
+    (60pt, 8pt),
+    (36pt, 26pt),
+    (22pt, 44pt),
+    (12pt, 62pt),
+    (32pt, 62pt),
+    (50pt, 44pt),
+    (90pt, 26pt),
+    (78pt, 44pt),
+    (102pt, 44pt),
+  )
+  #let par = (0, 0, 1, 2, 2, 1, 0, 6, 6)
+  #canvas(
+    226pt,
+    92pt,
+    region(3pt, 17pt, 56pt, 54pt),
+    ..range(1, 9).map(v => edge(p.at(v), p.at(par.at(v)))),
+    ..range(9).map(v => node(..p.at(v), str(v), stroke: if v in (2, 5, 7, 8) { 1pt + ink } else { 0.5pt + ink })),
+    tag(170pt, 22pt, [`byd[2]`]),
+    cells(144pt, 36pt, ([2], [5], [7], [8]), marks: ("0": tint, "1": tint)),
+    span(145pt, 169pt, 51pt, [below 1]),
+    place(dx: 0pt, dy: 74pt, box(width: 226pt, align(center)[
+      Vertices named by `tin`; grey: the subtree of $v = 1$, `tin` in
+      $[1, 6)$. Bold: depth 2. Its part below $v$ is a range of `byd[2]`.
+    ])),
+  )
+]
+#fact[Jump pointers][To shift $t$ levels, store the ancestor
+  $B$ levels up (downwards: the `tin` range $B$ levels below) and
+  take $t_1$ jumps of $B$ and $t_0$ steps, $t = t_1 B + t_0$.]
 #fact[Upward sequences][To compare the values read upwards from
   $u$ and from $v$ (root paths, `nxt` chains), store $h_k (v)$, the
   polynomial hash of the $2^k$ values from $v$ up (while the chain
@@ -24,6 +57,23 @@
   the labels on the path, both ends included,
   $A(u, v) plus.o A(v, r) plus.o A(r, u)$ is the median's label:
   every other vertex of the three paths lies on exactly two.]
+#full[
+  #import "/typst/fig.typ": *
+  #canvas(
+    200pt,
+    50pt,
+    edge((20pt, 12pt), (100pt, 12pt)),
+    edge((100pt, 12pt), (180pt, 12pt)),
+    edge((100pt, 12pt), (100pt, 40pt)),
+    node(20pt, 12pt, [$u$]),
+    node(60pt, 12pt, []),
+    node(100pt, 12pt, [$w$], fill: tint, stroke: 1pt + ink),
+    node(140pt, 12pt, []),
+    node(180pt, 12pt, [$v$]),
+    node(100pt, 40pt, [$r$]),
+    tag(160pt, 36pt, [$w$ is on $u - v$, $u - r$ and $v - r$], fill: soft, width: 100pt),
+  )
+]
 #fact[Path intersection][Paths $a - b$ and $c - d$: let $p, q$ be
   the two deepest of $"lca"(a, c)$, $"lca"(a, d)$, $"lca"(b, c)$,
   $"lca"(b, d)$. The paths meet iff $"dep"(p) >=
@@ -61,6 +111,37 @@ for i in range(n - 1, -1, -1):  # children before parents
     for j in range(i, i + h.size[v]):
       remove(at[j])",
 )
+#full[
+  You write `add(x)` and `remove(x)`, which put vertex `x` into the
+  global counts and take it out again, and `get()`, which reads the
+  statistic off the counts. When `get()` runs, the counts hold
+  exactly the subtree of `v`, which is `at[i .. i + size[v])`:
+  #import "/typst/fig.typ": *
+  #let w = 22pt
+  #let x0 = 14pt
+  #canvas(
+    226pt,
+    64pt,
+    cells(
+      x0,
+      12pt,
+      ([`v`], [`hv`], [], [], [], [], [], [], []),
+      w: w,
+      index: false,
+      marks: ("1": tint, "2": tint, "3": tint, "4": tint),
+    ),
+    tag(x0 + w / 2, 6pt, [`i`], fill: soft),
+    tag(x0 + 3 * w / 2, 6pt, [`i + 1`], fill: soft),
+    tag(x0 + 5 * w, 6pt, [`i + 1 + size[hv]`], fill: soft),
+    tag(x0 + 9 * w - 8pt, 6pt, [`i + size[v]`], fill: soft),
+    span(x0 + w + 1pt, x0 + 5 * w - 1pt, 27pt, [subtree of `hv`: still counted]),
+    span(x0 + 5 * w + 1pt, x0 + 9 * w - 1pt, 27pt, [light subtrees: `add` each]),
+    place(dx: 0pt, dy: 42pt, box(width: 226pt, align(center)[
+      A vertex is added once per light edge above it, at most
+      $log_2 n$ times, and once as `v`.
+    ])),
+  )
+]
 #fact[Merging segment trees][Dynamic segment trees over one value
   range (children made on demand, 0 = empty): `merge(a, b)` returns
   the other if one is 0, combines two leaves, else merges the
@@ -75,6 +156,24 @@ for i in range(n - 1, -1, -1):  # children before parents
   adds every other child $c$ entry by entry in $O(h_c + 1)$. Each
   chain is added once, so these costs sum to at most $n$: $O(n)$ in
   total.]
+#full[
+  #import "/typst/fig.typ": *
+  #let w = 20pt
+  #let x0 = 60pt
+  #canvas(
+    226pt,
+    62pt,
+    cells(x0, 12pt, ([], [], [], [], [], []), w: w, marks: ("1": tint, "2": tint, "3": tint, "4": tint, "5": tint)),
+    ..range(5).map(i => tag(x0 + (i + 1.5) * w, 27pt, text(size: 0.85em, str(i)), fill: soft)),
+    tag(28pt, 7pt, [depth below $v$], fill: soft),
+    tag(28pt, 27pt, [depth below $c$], fill: soft),
+    place(dx: 0pt, dy: 36pt, box(width: 226pt, align(center)[
+      One buffer for the chain through $v$ and its tallest child $c$
+      (here $h_v = 5$). Grey: the array of $c$. Entry $d$ of $c$ is
+      entry $d + 1$ of $v$, so $v$ only writes its own entry 0.
+    ])),
+  )
+]
 #fact[Tree knapsack][Merging the tables of two parts with $s_1$
   and $s_2$ vertices in $s_1 s_2$ steps costs $O(n^2)$ in total:
   each pair of vertices meets once, at its LCA. Tables capped at
@@ -86,9 +185,28 @@ for i in range(n - 1, -1, -1):  # children before parents
   $>= 0$), the eccentricity of $v$ is $max(d(a, v), d(b, v))$, and
   every diameter holds a center. ]Joining two trees by an edge of
   length $w$ between their centers (vertices of least eccentricity
-  $r$) gives the smallest diameter, $max(D_1, D_2, r_1 + w + r_2)$;
+  $r$) gives the smallest diameter, $max(D_1, D_2, r_1 + w + r_2)$.
   For an unweighted tree, $r = ceil(D \/ 2)$.#full[ Its centers
   are the middle one or two vertices of any diameter.]]
+#full[
+  #import "/typst/fig.typ": *
+  #canvas(
+    226pt,
+    68pt,
+    ..range(4).map(i => edge((40pt + i * 30pt, 10pt), (70pt + i * 30pt, 10pt))),
+    ..range(3).map(i => edge((55pt + i * 30pt, 40pt), (85pt + i * 30pt, 40pt))),
+    edge((100pt, 10pt), (85pt, 40pt), stroke: (thickness: 0.5pt, paint: ink, dash: "dashed")),
+    ..range(5).map(i => node(40pt + i * 30pt, 10pt, [], fill: if i == 2 { tint } else { white })),
+    ..range(4).map(i => node(55pt + i * 30pt, 40pt, [], fill: if i in (1, 2) { tint } else { white })),
+    tag(86pt, 25pt, [$w$]),
+    tag(196pt, 10pt, [$D_1 = 4$, $r_1 = 2$], fill: soft),
+    tag(196pt, 40pt, [$D_2 = 3$, $r_2 = 2$], fill: soft),
+    place(dx: 0pt, dy: 50pt, box(width: 226pt, align(center)[
+      Grey: centers. Joined with $w = 1$: diameter
+      $max(4, 3, 2 + 1 + 2) = 5$.
+    ])),
+  )
+]
 #fact[Centroid][With weights $w >= 0$ on the vertices, a vertex
   whose removal leaves parts of weight at most $W \/ 2$ minimises
   $sum_x w_x d(x, v)$ (unit weights: the sum of distances).]
@@ -160,14 +278,55 @@ for i in range(n - 1, -1, -1):  # children before parents
   $x$ with `tin` in a range (one branch of $v$, or the rest): a
   segment tree per centroid over its piece sorted by `tin`,
   $O(log^2 n)$ per query or update.]
-#fact[Kruskal reconstruction tree][Using only edges of weight
-  $<= x$: add edges by increasing weight; the union of roots $a$
+#fact[Kruskal reconstruction tree][For paths using only edges of
+  weight $<= x$: add edges by increasing weight; uniting roots $a$
   and $b$ creates a node $z$, parent of both, with $"val"(z) = w$.
   From $v$ with threshold $x$ one reaches exactly the leaves under
   its highest ancestor with $"val" <= x$ (binary lifting), and
   the bottleneck of $u$ and $v$ (the smallest possible largest
   edge on a path) is $"val"("lca"(u, v))$. Ids grow towards the
   root: decreasing ids are a top-down order.]
+#full[
+  #import "/typst/fig.typ": *
+  #canvas(
+    226pt,
+    84pt,
+    edge((20pt, 14pt), (70pt, 14pt)),
+    edge((70pt, 14pt), (70pt, 50pt)),
+    edge((70pt, 50pt), (20pt, 50pt)),
+    edge((20pt, 50pt), (20pt, 14pt), stroke: (thickness: 0.5pt, paint: soft, dash: "dashed")),
+    node(20pt, 14pt, [0]),
+    node(70pt, 14pt, [1]),
+    node(70pt, 50pt, [2]),
+    node(20pt, 50pt, [3]),
+    tag(45pt, 9pt, [2]),
+    tag(75pt, 32pt, [5]),
+    tag(45pt, 55pt, [3]),
+    tag(15pt, 32pt, [7], fill: soft),
+    arrow((84pt, 32pt), (102pt, 32pt)),
+    edge((166pt, 8pt), (140pt, 30pt)),
+    edge((166pt, 8pt), (192pt, 30pt)),
+    edge((140pt, 30pt), (128pt, 52pt)),
+    edge((140pt, 30pt), (152pt, 52pt)),
+    edge((192pt, 30pt), (180pt, 52pt)),
+    edge((192pt, 30pt), (204pt, 52pt)),
+    square-node(166pt, 8pt, [6]),
+    square-node(140pt, 30pt, [4]),
+    square-node(192pt, 30pt, [5]),
+    node(128pt, 52pt, [0]),
+    node(152pt, 52pt, [1]),
+    node(180pt, 52pt, [2]),
+    node(204pt, 52pt, [3]),
+    tag(188pt, 6pt, [`val` 5], fill: soft),
+    tag(121pt, 28pt, [`val` 2], fill: soft),
+    tag(213pt, 28pt, [`val` 3], fill: soft),
+    place(dx: 0pt, dy: 62pt, box(width: 226pt, align(center)[
+      Edge 0 - 3 (weight 7) joins nothing. From 0 with $x = 4$ the
+      highest ancestor with `val` $<= 4$ is node 4: 0 reaches
+      ${0, 1}$. Bottleneck of 1 and 2: `val[6]` $= 5$.
+    ])),
+  )
+]
 #lang-code(
   cpp: "// Leaves 0..n-1; es = {w, u, v} sorted by w. par = -1 at
 // roots of the forest.

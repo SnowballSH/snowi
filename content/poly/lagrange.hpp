@@ -1,29 +1,47 @@
 /**
  * Title: Lagrange interpolation
- * Description: `lagrange(y, x)` returns $f(x)$, where $f$ is the
- *   polynomial of degree below `sz(y)` with $f(i) = y_i$ for every
- *   index $i$. `interpolate(xs, ys)` returns the coefficients of the
- *   polynomial of degree below $n$ through $n$ points $(x_i, y_i)$,
- *   lowest degree first.
+ * Description: `lagrange(y, x)` returns $f(x)$ for the polynomial
+ *   $f$ of degree below `sz(y)` with $f(i) = y_i$ at
+ *   $i = 0, dots,$ `sz(y) - 1`. `interpolate(xs, ys)` returns the
+ *   coefficients of the polynomial of degree below $n$ through $n$
+ *   points $(x_i, y_i)$, lowest degree first.
  * Precondition: Arithmetic modulo the prime `MOD`; values in
  *   `[0, MOD)`. `lagrange`: `y` not empty, `sz(y)` $<=$ `MOD`, any
- *   `x` (reduced inside, so $x >= "MOD"$ is fine). `interpolate`:
- *   the `xs` are distinct and in `[0, MOD)`.
+ *   `x` (reduced inside, negative too). `interpolate`: the `xs`
+ *   are distinct and in `[0, MOD)`.
  * Time: $O(n)$ for `lagrange`, 0.06 s for $n = 10^6$; $O(n^2)$ for
  *   `interpolate`, 0.5 s for $n = 5000$.
+ * Interface:
+ *   `ll lagrange(const vl& y, ll x)` takes the samples `y[i]`
+ *     $= f(i)$ at the points $i = 0, 1, dots, d$, `d = sz(y) - 1`, and
+ *     returns $f(x)$ mod `MOD`, in `[0, MOD)`, for the one polynomial
+ *     $f$ of degree at most `d` through them. `x` is any `ll`:
+ *     negative, above `MOD`, or one of the sample points. A
+ *     polynomial of degree `d` needs `d + 1` samples; extra samples
+ *     do no harm.
+ *   `vl interpolate(const vl& x, const vl& y)` returns `c` with
+ *     `sz(x)` entries in `[0, MOD)` such that
+ *     $f(t) = sum_k$ `c[k]` $t^k$ has `f(x[i]) = y[i]` for every `i`.
+ *     The `x[i]` are distinct modulo `MOD`, in any order; `{}` for no
+ *     points.
+ *   `vl` is `vector<ll>`. Neither function changes its arguments.
  * Usage:
  *   ll s = lagrange({0, 1, 5, 14}, 10); // sum_(i <= 10) i^2: 385
  *   vl c = interpolate(xs, ys); // f(t) = sum_k c[k] t^k
  * Tweak: Nodes $a, a + h, a + 2h, dots$: evaluate at $(x - a) / h$
- *   (division mod `MOD`). An exact integer answer without a
- *   modulus: interpolate modulo two or three primes and combine by
- *   CRT; never in floating point.
+ *   (division mod `MOD`). An exact integer answer: interpolate
+ *   modulo two or three primes and combine by CRT; never in
+ *   floating point.
  * Example:
  *   // sum_(i = 1)^n i^k for n up to 1e18: degree k + 1, so k + 2
  *   // samples at 0, 1, ..., k + 1.
- *   vl y(k + 2);
+ *   int k = 3;
+ *   ll n = 1'000'000'000'000'000'000;
+ *   vl y(k + 2); // {0, 1, 9, 36, 100}
  *   rep(i, 1, k + 2) y[i] = (y[i - 1] + modpow(i, k)) % MOD;
- *   ll s = lagrange(y, n);
+ *   ll s = lagrange(y, n); // 938655393 = (n (n + 1) / 2)^2 mod MOD
+ *   // The parabola through (1, 2), (2, 5), (3, 10) is t^2 + 1:
+ *   vl c = interpolate({1, 2, 3}, {2, 5, 10}); // {1, 0, 1}
  * Notes: The answer is a polynomial in a huge parameter $K$ when a
  *   DP over values $0, dots, K$ only adds, multiplies and takes
  *   prefix sums: a prefix sum raises the degree by one, a product

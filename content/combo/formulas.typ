@@ -3,6 +3,7 @@
 $S(n, k)$ and $c(n, k)$ are Stirling numbers of the second and
 (unsigned) first kind, $x^(underline(k)) = x (x - 1) dots
 (x - k + 1)$ and $x^(overline(k)) = x (x + 1) dots (x + k - 1)$.
+Lists start at $n = 0$, triangles at $n = 1$.
 
 === Binomials
 - Upper indices:
@@ -32,6 +33,36 @@ $S(n, k)$ and $c(n, k)$ are Stirling numbers of the second and
   2j(w + 2)))$, $O(n\/w)$ nonzero terms. Grid paths to $(n, m)$,
   $m <= n$, never more ups than rights:
   $binom(n + m, m) - binom(n + m, m - 1)$.]
+#full[
+#import "/typst/fig.typ": *
+#let px(t) = 34pt + 19pt * t
+#let py(v) = 32pt - 7pt * v
+#let walk(vs, stroke) = for i in range(vs.len() - 1) {
+  edge((px(i), py(vs.at(i))), (px(i + 1), py(vs.at(i + 1))), stroke: stroke)
+}
+#canvas(
+  220pt,
+  78pt,
+  edge((px(0), py(0)), (px(8), py(0)), stroke: 0.4pt + soft),
+  edge((px(0), py(-1)), (px(8), py(-1)), stroke: (paint: soft, thickness: 0.4pt, dash: "dashed")),
+  walk((-3, -2, -1), (paint: ink, thickness: 0.8pt, dash: "dotted")),
+  walk((1, 0, -1, 0, 1, 2, 1, 2, 3), 0.8pt + ink),
+  node(px(0), py(1), [], r: 1.5pt, fill: ink),
+  node(px(0), py(-3), [], r: 1.5pt, fill: ink),
+  node(px(2), py(-1), [], r: 1.5pt, fill: white),
+  node(px(8), py(3), [], r: 1.5pt, fill: ink),
+  tag(px(0) - 10pt, py(1), [$a$]),
+  tag(px(0) - 16pt, py(-3), [$-a - 2$]),
+  tag(px(8) + 9pt, py(3), [$b$]),
+  tag(px(8) + 9pt, py(0), [0], fill: soft),
+  tag(px(8) + 11pt, py(-1), [$-1$], fill: soft),
+  place(dx: 0pt, dy: 58pt, box(width: 220pt, align(center)[
+    A walk from $a$ to $b$ that goes below 0: mirror the part before
+    its first visit to $-1$. The bad walks are all walks from
+    $-a - 2$ to $b$, $W(a + b + 2)$ of them.
+  ])),
+)
+]
 #full[#fact[Sticky walk][$x_0 = 0$, $x_t = max(0, x_(t - 1) + s_t)$
   for steps $s_t = plus.minus 1$ (Kadane: $max_t x_t$ is the largest
   subarray sum, empty allowed). The free walk $y$ from 0 that steps
@@ -70,7 +101,7 @@ $S(n, k)$ and $c(n, k)$ are Stirling numbers of the second and
   p(n - g_(-k)))$, $g_k = k (3k - 1)\/2$, $p(m < 0) = 0$. Exactly
   $k$ parts:
   $p_k (n) = p_(k - 1) (n - 1) + p_k (n - k)$. Distinct parts and
-  odd parts are equinumerous.#full[ In an $a times b$ box (at most
+  odd parts: equally many.#full[ In an $a times b$ box (at most
   $a$ parts, each at most $b$) $k$ has $[q^k] binom(a + b, a)_q$
   partitions, $binom(a + b, a)_q =
   product_(i = 1)^a (1 - q^(b + i)) \/ (1 - q^i)$. The $c$-subsets
@@ -80,8 +111,8 @@ $S(n, k)$ and $c(n, k)$ are Stirling numbers of the second and
 
 === Twelvefold way
 #block(breakable: false)[
-$n$ balls into $k$ boxes; L = labelled, U = identical. $p_k (n)$ =
-partitions of $n$ into exactly $k$ parts. With $k = 0$ boxes every
+$n$ balls into $k$ boxes; L = labelled, U = identical. $p_k (n)$:
+partitions of $n$ into $k$ parts. With $k = 0$ boxes every
 count is $[n = 0]$; the U, L binomials assume $k >= 1$.
 #table(
   columns: 4,
@@ -95,7 +126,7 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
 
 === Permutations and tableaux
 #fact[Derangements][$D_n = (n - 1)(D_(n - 1) + D_(n - 2))$
-  $= n D_(n - 1) + (-1)^n approx n!\/e$, starting 1, 0, 1, 2, 9, 44,
+  $= n D_(n - 1) + (-1)^n approx n!\/e$: 1, 0, 1, 2, 9, 44,
   265, 1854, 14833. Exactly $k$ fixed points: $binom(n, k) D_(n - k)$.]
 #fact[Eulerian][$A(n, k)$: permutations with $k$ descents.
   $A(n, k) = (k + 1) A(n - 1, k) + (n - k) A(n - 1, k - 1)$; rows 1;
@@ -139,12 +170,26 @@ count is $[n = 0]$; the U, L binomials assume $k >= 1$.
   increasing subsequences cover at most $lambda_1 + dots + lambda_k$
   elements, and some reach it; for decreasing ones, the $k$ longest
   columns. Involutions biject with
-  single tableaux, fixed points = number of odd-length columns.]
+  single tableaux, fixed points = odd-length columns.]
+#full[
+#import "/typst/fig.typ": *
+#canvas(
+  220pt,
+  52pt,
+  cells(84pt, 4pt, ([6], [4], [3], [1]), index: false, marks: ("1": tint, "2": tint, "3": tint)),
+  cells(84pt, 14pt, ([4], [2], [1]), index: false, marks: ("1": tint)),
+  cells(84pt, 24pt, ([1],), index: false),
+  place(dx: 0pt, dy: 38pt, box(width: 220pt, align(center)[
+    Hook lengths of $lambda = (4, 3, 1)$; the hook of the top row's 4
+    is shaded. $f^lambda = 8! \/ (6 dot 4 dot 3 dot 4 dot 2) = 70$.
+  ])),
+)
+]
 #fact[Tree orders][Orders of the vertices of a rooted forest with
-  every vertex before its descendants: $n! \/ product_v "size"(v)$.]
+  each before its descendants: $n! \/ product_v "size"(v)$.]
 #fact[Square roots][$q = p^2$ for some permutation $p$ iff for
   every even $L$ the number of $L$-cycles of $q$ is even (squaring
-  keeps an odd cycle and splits an even one in two halves). So the
+  keeps an odd cycle and splits an even one in two). So the
   reversal $i -> n + 1 - i$ is a square iff $n mod 4 in {0, 1}$.]
 
 === Inclusion-exclusion and inversion

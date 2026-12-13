@@ -1,16 +1,39 @@
 """
 Title: Tree isomorphism
-Description: Canonical ids (AHU), equal iff isomorphic.
-  `rooted(adj, r)`: the id of every subtree, rooted at `r`.
-  `unrooted(adj)`: the smallest id over the one or two
-  `centers(adj)`, the middle vertices of every longest path. `par`
-  holds the parents from the last `rooted` call. Ids are 1, 2, ...
-  in order of first appearance.
+Description: Canonical ids (AHU): equal iff the trees are
+  isomorphic. `rooted(adj, r)` returns the id of each vertex's
+  subtree, rooted at `r`. `unrooted(adj)` returns the smallest id
+  over the one or two `centers(adj)`, the middle of every longest
+  path. `par` holds the parents from the last `rooted` call. Ids
+  count up from 1.
 Precondition: `adj` holds both directions of the $n - 1$ edges of
   a tree on vertices `0..n-1`, $n >= 1$. Compare only ids from the
   same `TreeHash` object.
 Time: $O(n log n)$ per call; memory $O(n)$ per tree hashed. PyPy,
   $n = 2 dot 10^5$: about 0.3 s per call.
+Interface:
+  `th = TreeHash()` knows no shapes yet. It remembers every shape it
+    has seen, so use one object for all the trees you compare;
+    ids from different objects are unrelated.
+  `th.rooted(adj, r)` returns a list `ids` with one entry per vertex:
+    `ids[v]` stands for the subtree of `v` when the tree is rooted
+    at `r`, and `ids[r]` for the whole rooted tree. Two subtrees,
+    of the same or of different calls, get the same id exactly
+    when they are isomorphic as rooted trees (root to root; the
+    order of the children does not matter). A leaf always has
+    id 1. `adj[v]` lists the neighbours of `v`.
+  `th.unrooted(adj)` returns one id: two trees get the same one
+    exactly when they are isomorphic as unrooted trees. It is the
+    smaller of `rooted(adj, c)[c]` over the centers `c`.
+  `th.centers(adj)` returns a list with the one or two vertices whose
+    largest distance to another vertex is smallest. Two centers
+    are adjacent. A single vertex is its own center.
+  `th.par[v]` is the parent of `v` in the latest `rooted` call, and
+    -1 for its root. `unrooted` calls `rooted` too: after it,
+    `par` is rooted at the last vertex of `centers(adj)`.
+  `th.ids` maps a sorted list of child ids to the id of that
+    shape; `len(th.ids)` is the number of shapes seen and the
+    largest id.
 Usage:
   th = TreeHash()  # one object for all trees compared
   ids = th.rooted(adj, r)  # ids[v]: subtree of v
