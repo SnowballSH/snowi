@@ -24,9 +24,11 @@
  *   `T fin(T acc, int v)` adds the vertex itself: `acc` is the merge of
  *     everything lifted into `v`, and the result is the finished value of
  *     `v` with those parts hanging below it (count `v`, add its weight).
- *   `rr.dp[v]` includes every neighbor. To send a value from `v` to
- *     `u`, skip the contribution from `u`, call `fin` at `v`, then
- *     `lift` the result across the edge to `u`.
+ *   `rr.dp[v]` is the value of the whole tree rooted at `v`:
+ *     `fin(acc, v)` with `acc` merged over every neighbor's side. To
+ *     send a value from `v` to `u` instead, skip the contribution
+ *     from `u`, call `fin` at `v`, then `lift` the result across the
+ *     edge to `u`.
  *   `rr.par[v]` is the parent of `v` in the tree rooted at 0, and -1
  *     for vertex 0.
  *   `rr.dn[v]` is `lift(x, v, p)` with `p = par[v]` and `x` the value
