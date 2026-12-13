@@ -2,7 +2,7 @@
 #let g = 5.5pt
 #canvas(
   214pt,
-  70pt,
+  82pt,
   region(4pt, 4pt, 70pt, 50pt),
   region(96pt, 4pt, 70pt, 50pt),
   region(182pt, 4pt, 28pt, 50pt),
@@ -23,4 +23,5 @@
   tag(39pt, 62pt, [`comp = 1`]),
   tag(131pt, 62pt, [`comp = 0`]),
   tag(196pt, 62pt, [`comp = 2`]),
+  tag(107pt, 76pt, [Edge $2 -> 3$ goes from component 1 to 0. Topological order: 2, 1, 0.], width: 214pt),
 )

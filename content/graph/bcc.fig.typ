@@ -28,7 +28,7 @@
   tag(52pt, 36pt, [bridge], fill: soft),
   tag(84pt, 22pt, [0], fill: soft),
   tag(84pt, 38pt, [0], fill: soft),
-  tag(119pt, 15pt, [$-1$], fill: soft),
+  tag(106pt, 8pt, [loop: $-1$], fill: soft),
   wide(56pt, 68pt, [`comp[e]` on edges; `cut[v]` shaded]),
   // the block-cut forest
   edge((132pt, 12pt), (147pt, 30pt)),

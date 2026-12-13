@@ -236,16 +236,16 @@ small inputs, $n = 1, 2, 3$ included.
   edge((52pt, 28pt), ring(52pt, 28pt, 0, 7)),
   ..range(7).map(k => node(..ring(52pt, 28pt, k, 7), [#k], r: 4.5pt)),
   node(52pt, 28pt, [7], r: 4.5pt, fill: tint),
-  tag(52pt, 60pt, [Round robin, $n = 8$, round 0;], width: 110pt),
-  tag(52pt, 68pt, [round $r$: turn the chords by $r$ places], fill: soft, width: 110pt),
+  tag(52pt, 60pt, [Round 0 of 7. Keep 7 fixed.], width: 110pt),
+  tag(52pt, 68pt, [Rotate by one slot per round.], fill: soft, width: 110pt),
   // zigzag Hamiltonian path in K_8
   ..range(7).map(t => edge(
     ring(166pt, 28pt, (0, 1, 7, 2, 6, 3, 5, 4).at(t), 8),
     ring(166pt, 28pt, (0, 1, 7, 2, 6, 3, 5, 4).at(t + 1), 8),
   )),
   ..range(8).map(k => node(..ring(166pt, 28pt, k, 8), [#k], r: 4.5pt)),
-  tag(166pt, 60pt, [Zigzag path 0, 1, 7, 2, 6, 3, 5, 4 in $K_8$;], width: 110pt),
-  tag(166pt, 68pt, [path $i$: turn it by $i$ places, $i < 4$], fill: soft, width: 110pt),
+  tag(166pt, 60pt, [Zigzag: `0 1 7 2 6 3 5 4`], width: 110pt),
+  tag(166pt, 68pt, [Rotate by 0, 1, 2, 3 slots.], fill: soft, width: 110pt),
 )
 #fact[Tournament scores][Which out-degree lists occur: Landau
   (_Graph theory facts_). To build one, the vertex with the

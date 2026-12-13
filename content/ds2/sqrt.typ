@@ -27,7 +27,7 @@ time) are in _Offline techniques_.
   span(41pt, 71pt, 27pt, [one by one]),
   span(73pt, 135pt, 27pt, [whole block: tag]),
   span(137pt, 183pt, 27pt, [one by one]),
-  tag(112pt, 40pt, width: 224pt, [$n = 12$, $B = 4$, an operation on positions 2 to 10: blocks 0 and 2 are rebuilt.]),
+  tag(112pt, 40pt, width: 224pt, [Update `[2, 11)`. Rebuild blocks 0 and 2. Tag block 1.]),
 )
 ]
 #fact[Sorted blocks][Range add and "count values `>= x` in

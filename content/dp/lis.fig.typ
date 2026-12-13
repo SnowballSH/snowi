@@ -11,6 +11,6 @@
     "7": tint,
   )),
   place(dx: 0pt, dy: 25pt, box(width: 216pt, align(center)[
-    `lis(a)` = #cpp[`{1, 2, 4, 7}`]#py[`[1, 2, 4, 7]`]: the values 1, 4, 5, 6.
+    `lis(a)` gives indices #cpp[`{1, 2, 4, 7}`]#py[`[1, 2, 4, 7]`]. Values: $1 < 4 < 5 < 6$.
   ])),
 )

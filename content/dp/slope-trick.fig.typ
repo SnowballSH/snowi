@@ -24,7 +24,6 @@
   span(34pt, 86pt, base + 15pt, [`L`]),
   span(130pt, 182pt, base + 15pt, [`R`]),
   place(dx: 0pt, dy: 92pt, box(width: 216pt, align(center)[
-    $f$ with `L` = ${l_1, l_2}$ and `R` = ${r_1, r_2}$: the slope
-    changes by 1 at each point.
+    Each breakpoint raises the slope by 1. Every $x in [l_2,r_1]$ minimizes $f$.
   ])),
 )

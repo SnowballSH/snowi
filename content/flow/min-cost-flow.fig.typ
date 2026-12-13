@@ -21,6 +21,7 @@
   tag(172pt, 8pt, [unit 1: 0 1 3, cost 2], width: 110pt),
   tag(172pt, 18pt, [unit 2: 0 1 2 3, cost 3], width: 110pt),
   tag(172pt, 28pt, [unit 3: 0 2 3, cost 6], width: 110pt),
-  tag(172pt, 42pt, [`max_flow(0, 3, k)` for $k = 1, 2, 3$:], width: 116pt, fill: soft),
-  tag(172pt, 52pt, [(1, 2), (2, 5), (3, 11)], width: 110pt),
+  tag(172pt, 42pt, [Fresh graph for each $k = 1, 2, 3$], width: 116pt, fill: soft),
+  tag(172pt, 51pt, [`max_flow(0, 3, k)` returns]),
+  tag(172pt, 61pt, [(1, 2), (2, 5), (3, 11)], width: 110pt),
 )

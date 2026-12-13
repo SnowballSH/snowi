@@ -3,8 +3,8 @@
 #canvas(
   200pt,
   76pt,
-  edge((60pt, 12pt), (140pt, 12pt)),
-  edge((60pt, 54pt), (140pt, 54pt)),
+  edge((60pt, 12pt), (140pt, 12pt), stroke: 1.2pt + ink),
+  edge((60pt, 54pt), (140pt, 54pt), stroke: 1.2pt + ink),
   edge((60pt, 12pt), (140pt, 54pt)),
   edge((60pt, 54pt), (140pt, 12pt)),
   node(60pt, 12pt, [0]),
@@ -17,5 +17,5 @@
   tag(90pt, 45pt, [0]),
   tag(28pt, 33pt, [left `u`], fill: soft),
   tag(172pt, 33pt, [right `v`], fill: soft),
-  wide(100pt, 70pt, [`col[e]` on each edge; `L = R = 2`]),
+  wide(100pt, 70pt, [Each color forms a matching. Bold: `col[e] = 1`.]),
 )

@@ -39,7 +39,7 @@
   node(..n1, [1]),
   node(..n2, [2]),
   node(..n3, [3]),
-  node(..n4, [4]),
+  node(..n4, [4], fill: tint),
   tag(50pt, 7pt, [`a`]),
   tag(102pt, 7pt, [`b`]),
   tag(154pt, 7pt, [`b`]),
@@ -55,6 +55,6 @@
   tag(x - 18pt, 103pt, [`cnt[v]`]),
   cells(x, 98pt, ([3], [1], [1], [1], [2]), w: w, index: false),
   place(dx: 0pt, dy: 112pt, box(width: 220pt, align(center)[
-    `s = abb`. Solid: #cpp[`next`]#py[`nxt`], and dashed: `link`. State 4 is a clone.
+    `abb` after `count()`. Solid: #cpp[`next`]#py[`nxt`]. Dashed: `link`. Clone 4 counts both `b`s.
   ])),
 )

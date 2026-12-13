@@ -3,7 +3,7 @@
 #let g = 5.5pt
 #canvas(
   210pt,
-  100pt,
+  110pt,
   arrow((40pt, 10pt), (16pt, 34pt), gap: g),
   arrow((40pt, 10pt), (64pt, 34pt), gap: g),
   arrow((14pt, 34pt), (38pt, 58pt), gap: g),
@@ -30,4 +30,5 @@
   node(134pt, 70pt, [5]),
   tag(134pt, 82pt, [`idom = -1`], fill: soft),
   wide(160pt, 94pt, [tree: edges `idom[v]` $->$ `v`]),
+  tag(105pt, 105pt, [Every path from 0 to 4 visits 3. Vertex 5 is unreachable.], width: 210pt),
 )

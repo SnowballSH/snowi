@@ -27,5 +27,5 @@
     w: 20pt,
   ),
   note(22pt, [After `ntt(a)` with `n = 8`, `a[i]` is the value at this power of $w$:]),
-  note(31pt, [bit-reversed order, e.g. $i = 3 = 011_2$ holds $w^6$, $6 = 110_2$.]),
+  note(31pt, [Reverse the bits: $3 = 011_2 -> 110_2 = 6$, so `a[3]` holds $f(w^6)$.]),
 )]

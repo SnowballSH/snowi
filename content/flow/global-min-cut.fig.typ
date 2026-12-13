@@ -6,7 +6,7 @@
   edge((14pt, 10pt), (14pt, 40pt)),
   edge((14pt, 10pt), (50pt, 25pt)),
   edge((14pt, 40pt), (50pt, 25pt)),
-  edge((50pt, 25pt), (112pt, 25pt)),
+  edge((50pt, 25pt), (112pt, 25pt), stroke: 1.2pt + ink),
   edge((112pt, 25pt), (148pt, 10pt)),
   edge((112pt, 25pt), (148pt, 40pt)),
   edge((148pt, 10pt), (148pt, 40pt)),
@@ -25,5 +25,5 @@
   tag(154pt, 25pt, [2]),
   tag(192pt, 19pt, [`cut = 1`]),
   tag(192pt, 30pt, [gray: `side`]),
-  tag(80pt, 52pt, [`w[2][3] = w[3][2] = 1` is the only edge cut], fill: soft, width: 160pt),
+  tag(80pt, 52pt, [Count edge 2–3 once, even though `w` is symmetric.], fill: soft, width: 160pt),
 )

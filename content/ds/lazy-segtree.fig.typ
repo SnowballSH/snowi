@@ -18,7 +18,7 @@
   edge((22pt, 27pt), (190pt, 27pt)),
   arrow((190pt, 27pt), (190pt, 16pt)),
   tag(106pt, 33pt, [`composition(f, g)`]),
-  note(42pt, [Here `f(s)` is short for `mapping(f, s)`.]),
+  note(42pt, [If `g` adds 3 and `f` doubles, the result is $2(s+3)$, not $2s+3$.]),
 )
 #v(2pt)
 #canvas(
@@ -29,6 +29,6 @@
   slot(108pt, 10pt, 76pt, [`d[v]`, `lz[v]`], fill: tint),
   slot(56pt, 34pt, 76pt, [`d[2v]`, `lz[2v]`]),
   slot(160pt, 34pt, 76pt, [`d[2v+1]`, `lz[2v+1]`]),
-  note(45pt, [`lz[v]` is already inside `d[v]`. A push gives it to both children:]),
-  note(53pt, [`mapping` on their `d`, and `composition(lz[v], old)` on their `lz`.]),
+  note(45pt, [`d[v]` already includes `lz[v]`. Push to each child with `mapping`.]),
+  note(53pt, [For an internal child, store `composition(lz[v], old)` as its tag.]),
 )

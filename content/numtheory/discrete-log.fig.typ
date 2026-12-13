@@ -19,6 +19,6 @@
   tag(xs.at(3), y + 13pt, [3, 5, 7, ..], fill: soft),
   tag(194pt, y, [cycle], fill: soft, width: 30pt),
   tag(50pt, y - 11pt, [tail], fill: soft),
-  tag(108pt, 47pt, [$2^x mod 12$: each arrow multiplies by `a` = 2. `discrete_log(2, 8, 12)` = 3,], width: 216pt),
-  tag(108pt, 56pt, [the first visit. 1 and 2 are never seen again; 3 is never reached: −1.], width: 216pt),
+  tag(108pt, 47pt, [Double modulo 12. The first visit to 8 is at $x = 3$.], width: 216pt),
+  tag(108pt, 56pt, [`discrete_log(2, 8, 12) = 3`. Target 3 is unreachable, so return −1.], width: 216pt),
 )

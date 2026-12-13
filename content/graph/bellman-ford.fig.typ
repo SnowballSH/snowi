@@ -3,7 +3,7 @@
 #let g = 5.5pt
 #canvas(
   222pt,
-  52pt,
+  62pt,
   region(76pt, 4pt, 104pt, 44pt),
   arrow((12pt, 18pt), (50pt, 18pt), gap: g),
   arrow((50pt, 18pt), (90pt, 18pt), gap: g),
@@ -25,4 +25,5 @@
   tag(50pt, 32pt, [4]),
   tag(128pt, 40pt, [`dist =` #cpp[`LLONG_MIN`]#py[`-INF`]]),
   tag(206pt, 32pt, [#cpp[`LLONG_MAX`]#py[`INF`]]),
+  tag(111pt, 56pt, [The cycle costs $2 - 3 = -1$. Every shaded distance is unbounded below.], width: 222pt),
 )

@@ -14,6 +14,6 @@
   label(55pt, [`hi[i]`]),
   cells(x0 + w, 39pt, (100, 50, 33, 25, 20, 16, 14, 12, 11, 10).map(str), w: w, first: 1, marks: range(10).map(i => (str(i), tint)).to-dict()),
   cells(x0 + w, 50pt, (25, 15, 11, 9, 8, 6, 6, 5, 5, 4).map(str), w: w, index: false),
-  tag(108pt, 73pt, [#cpp[`PrimeCount pc(100)`]#py[`pc = PrimeCount(100)`], `r` = 10. `pc(v)` is `lo[v]` for `v <= r`, else #cpp[`hi[n / v]`]#py[`hi[n // v]`]:], width: 216pt),
-  tag(108pt, 83pt, [right only for `v` in the top row or a shaded cell.], width: 216pt),
+  tag(108pt, 73pt, [For `n = 100`, use `lo[v]` for `v <= 10`. Larger `v` must be shaded.], width: 216pt),
+  tag(108pt, 83pt, [Example: `pc(33) = hi[3] = 11` because $floor(100 / 3) = 33$.], width: 216pt),
 )

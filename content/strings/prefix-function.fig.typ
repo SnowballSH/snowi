@@ -12,6 +12,6 @@
   span(x + 1pt, x + 3 * w - 1pt, 34pt, [`s[0, 3)`]),
   span(x + 3 * w + 1pt, x + 6 * w - 1pt, 34pt, [`s[3, 6)`]),
   place(dx: 0pt, dy: 49pt, box(width: 216pt, align(center)[
-    `pi[5] = 3`: `aba` is the longest prefix of `s` that also ends at 5.
+    `pi[5] = 3`. The longest proper border of `abaaba` is `aba`.
   ])),
 )

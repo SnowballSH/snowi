@@ -98,9 +98,9 @@ $M_1$ and $M_2$ on the same ground set. $S$ grows by one per round:
   tag(42pt, 19pt, [$M_2$]), tag(87pt, 19pt, [$M_1$]), tag(132pt, 19pt, [$M_2$]), tag(177pt, 19pt, [$M_1$]),
   tag(30pt, 8pt, [source: $S + y_1$ in $M_1$], fill: soft, width: 80pt),
   tag(190pt, 8pt, [sink: $S + y_3$ in $M_2$], fill: soft, width: 80pt),
-  tag(110pt, 41pt, [shaded squares: in $S$. An arc labeled $M_j$ joins $x$ and $y$],  fill: soft, width: 220pt),
-  tag(110pt, 50pt, [(in either direction) when $S - x + y$ is independent in $M_j$.], fill: soft, width: 220pt),
-  tag(110pt, 60pt, [Flipping the path gives $S - x_1 - x_2 + y_1 + y_2 + y_3$, one element larger.], fill: soft, width: 220pt),
+  tag(110pt, 41pt, [For $x in S$ (square), $y in.not S$ (circle), test $S - x + y$.],  fill: soft, width: 220pt),
+  tag(110pt, 50pt, [If independent in $M_1$, draw $x -> y$. In $M_2$, draw $y -> x$.], fill: soft, width: 220pt),
+  tag(110pt, 60pt, [Flip this shortest path: remove $x_1,x_2$ and add $y_1,y_2,y_3$.], fill: soft, width: 220pt),
 )
 ]
 - At most $r + 1$ rounds of $O(r n)$ oracle calls: $O(r^2 n)$ calls

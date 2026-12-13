@@ -3,10 +3,10 @@
 // from the top-left corner of the canvas. Draw edges before nodes:
 // later items cover earlier ones.
 
-#let ink = luma(40)
-#let soft = luma(120)
-#let tint = luma(225)
-#let fig-size = 6.5pt
+#let ink = luma(28)
+#let soft = luma(82)
+#let tint = luma(214)
+#let fig-size = 6.8pt
 // Figures are drawn at full size and printed slightly smaller.
 #let fig-scale = 88%
 
@@ -15,7 +15,8 @@
   width: width,
   height: height,
   {
-    set text(size: fig-size)
+    set text(size: fig-size, fill: ink, hyphenate: false)
+    set par(justify: false)
     show raw: set text(size: fig-size)
     for item in items.pos() { item }
   },
@@ -74,7 +75,7 @@
     let fill = marks.at(str(i), default: white)
     place(dx: x + i * w, dy: y, rect(width: w, height: h, fill: fill, stroke: 0.5pt + ink))
     tag(x + i * w + w / 2, y + h / 2, value)
-    if index { tag(x + i * w + w / 2, y - 5pt, text(size: 0.85em, str(first + i)), fill: soft) }
+    if index { tag(x + i * w + w / 2, y - 5pt, text(size: 0.95em, str(first + i)), fill: soft) }
   }
 }
 

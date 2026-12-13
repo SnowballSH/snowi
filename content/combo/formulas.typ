@@ -57,9 +57,8 @@ Lists start at $n = 0$, triangles at $n = 1$.
   tag(px(8) + 9pt, py(0), [0], fill: soft),
   tag(px(8) + 11pt, py(-1), [$-1$], fill: soft),
   place(dx: 0pt, dy: 58pt, box(width: 220pt, align(center)[
-    A walk from $a$ to $b$ that goes below 0: mirror the part before
-    its first visit to $-1$. The bad walks are all walks from
-    $-a - 2$ to $b$, $W(a + b + 2)$ of them.
+    Reflect the prefix up to the first visit to $-1$ (dotted).
+    Bad walks correspond to walks from $-a - 2$ to $b$.
   ])),
 )
 ]

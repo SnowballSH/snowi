@@ -1,5 +1,5 @@
 #import "/typst/fig.typ": *
-#let dim = 0.5pt + luma(190)
+#let dim = 0.5pt + luma(155)
 #canvas(
   228pt,
   93pt,
@@ -33,7 +33,7 @@
   node(44pt, 40pt, [0]),
   node(66pt, 40pt, [1], fill: tint, stroke: 1pt + ink),
   node(88pt, 40pt, [2]),
-  node(110pt, 40pt, text(fill: luma(170))[3], stroke: dim),
+  node(110pt, 40pt, text(fill: luma(125))[3], stroke: dim),
   node(132pt, 40pt, [4]),
   node(154pt, 40pt, [5], fill: tint, stroke: 1pt + ink),
   node(176pt, 40pt, [6]),
@@ -50,13 +50,13 @@
   edge((132pt, 62pt), (154pt, 62pt), stroke: dim),
   edge((154pt, 62pt), (176pt, 62pt), stroke: dim),
   node(44pt, 62pt, [0], fill: tint, stroke: 1pt + ink),
-  node(66pt, 62pt, text(fill: luma(170))[1], stroke: dim),
+  node(66pt, 62pt, text(fill: luma(125))[1], stroke: dim),
   node(88pt, 62pt, [2], fill: tint, stroke: 1pt + ink),
-  node(110pt, 62pt, text(fill: luma(170))[3], stroke: dim),
+  node(110pt, 62pt, text(fill: luma(125))[3], stroke: dim),
   node(132pt, 62pt, [4], fill: tint, stroke: 1pt + ink),
-  node(154pt, 62pt, text(fill: luma(170))[5], stroke: dim),
+  node(154pt, 62pt, text(fill: luma(125))[5], stroke: dim),
   node(176pt, 62pt, [6], fill: tint, stroke: 1pt + ink),
   tag(205pt, 62pt, [0]),
-  tag(114pt, 78pt, [boxes: pieces; bold: their centroids], fill: soft),
+  tag(114pt, 78pt, [Each box splits at its bold centroid.], width: 210pt, fill: soft),
   tag(114pt, 87pt, [`par = [1, 3, 1, -1, 5, 3, 5]`]),
 )

@@ -20,6 +20,6 @@
   tag(104pt, 2pt, [`c`]),
   tag(34pt, 26pt, [seen from outside:], fill: soft),
   tag(34pt, 34pt, [counterclockwise], fill: soft),
-  tag(182pt, 26pt, [the normal points], fill: soft),
-  tag(182pt, 34pt, [at the viewer], fill: soft),
+  tag(182pt, 26pt, [$(b-a) times (c-a)$], fill: soft),
+  tag(182pt, 34pt, [points toward you], fill: soft),
 )

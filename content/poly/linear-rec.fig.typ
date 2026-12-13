@@ -23,6 +23,6 @@
   up(0, [`c[2]`]),
   up(1, [`c[1]`]),
   up(2, [`c[0]`]),
-  note(44pt, [$s_i =$ `c[0]` $s_(i - 1) +$ `c[1]` $s_(i - 2) +$ `c[2]` $s_(i - 3)$: `c[0]` goes with the newest term.]),
-  note(53pt, [Fibonacci is #cpp[`c = {1, 1}`]#py[`c = [1, 1]`]; $s_i = 3 s_(i - 1) - s_(i - 2)$ is #cpp[`c = {3, MOD - 1}`]#py[`c = [3, MOD - 1]`].]),
+  note(44pt, [$s_i =$ `c[0]` $s_(i - 1) +$ `c[1]` $s_(i - 2) +$ `c[2]` $s_(i - 3)$. Pair `c[0]` with the latest term.]),
+  note(53pt, [For $s_i = 3 s_(i - 1) - s_(i - 2)$, use #cpp[`c = {3, MOD - 1}`]#py[`c = [3, MOD - 1]`].]),
 )

@@ -12,6 +12,6 @@
   span(x + 6 * w + 1pt, x + 8 * w - 1pt, 24pt, [$w_3$]),
   span(x + 8 * w + 1pt, x + 9 * w - 1pt, 24pt, [$w_4$]),
   place(dx: 0pt, dy: 37pt, box(width: 216pt, align(center)[
-    `duval(s)` $=$ `{0, 3, 6, 8}`, the gray cells; the smallest suffix is `s[8, 9)`.
+    `duval(s)` gives starts 0, 3, 6, 8. Factors: `abb = abb > ab > a`.
   ])),
 )

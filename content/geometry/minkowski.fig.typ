@@ -8,7 +8,7 @@
 }
 #canvas(
   225pt,
-  58pt,
+  68pt,
   poly(14pt, 40pt, ((0, 0), (2, 0), (0, 1))),
   tag(30pt, 48pt, [`a`]),
   tag(62pt, 30pt, [$+$]),
@@ -22,4 +22,5 @@
   tag(152pt, 3pt, [3]),
   tag(128pt, 5pt, [4]),
   tag(158pt, 52pt, [`minkowski(a, b)`], fill: soft),
+  tag(112pt, 63pt, [Parallel bottom edges combine into one edge of length $2 + 1 = 3$.], width: 225pt),
 )

@@ -27,8 +27,8 @@
   label(83pt, [level `h = 0`]),
   row(78pt, (1, 1, 5, 4, 3, 6), 0),
   after(83pt, [`zeros[0] = 2`]),
-  note(94pt, [`a = 5 1 4 1 3 6`. Row `h` is the order in which level `h` stores the]),
-  note(102pt, [values; shaded cells have bit `h` set. The unshaded cells, then the]),
-  note(110pt, [shaded ones, each group in its old order, form the next row. The]),
-  note(118pt, [values of `a[1, 5)` stay together: one range for each value of the bit.]),
+  note(94pt, [Shaded values have bit `h` set. To get the next row, move them]),
+  note(102pt, [after the others, preserving order within both groups.]),
+  note(110pt, [For `kth(1, 5, 2)`, three values have bit 2 clear: 1, 1, 3.]),
+  note(118pt, [Since `2 < 3`, follow `[0, 3)` with rank 2. The result is 3.]),
 )
